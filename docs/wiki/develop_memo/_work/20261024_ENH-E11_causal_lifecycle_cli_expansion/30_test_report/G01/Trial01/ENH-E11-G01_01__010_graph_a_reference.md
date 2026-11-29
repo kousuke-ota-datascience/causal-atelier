@@ -39,3 +39,11 @@
 **T3 事前登録案の残項目。** 独立 Reviewer が参照と DGP 候補の適用性、必須 Hard/conditional/N/A cells、型と層別、独立 seed 範囲、R・計算予算・停止規定を確定する必要がある。凍結07の Bonferroni `alpha_j=.05/K` と replicate-level の事前指定判定を確定し、Pilot seed を除いた別の確定入力で実測する。07の候補しきい値と今回の探索結果を正式判定値へ昇格していない。正式な B05 受領、T3 事前登録確定・定量実測は未完。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`BLOCKED`（AC-04、GRAPH01/03、METH-P106、B05/T3）。Gaussian・二値の観測/潜在 collider と mediator の CI、潜在 DAG の24 pair/conditioning 対照、PAG 参照の適用性を再確認。旧 Pilot と同じ18セルを各100反復で追試し、fixture SHA と結果カウントが全セル一致。n=2048 で exact PAG は O 96/94/94、L 93/95/95、M 96/94/94（CI順 Fisher Z/χ²/G²）。K=33 は計画値。正式 B05 の参照・証拠受入、T3 の正確な事前登録・別の Owner 発行による実行承認と正式測定は確認できなかった。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

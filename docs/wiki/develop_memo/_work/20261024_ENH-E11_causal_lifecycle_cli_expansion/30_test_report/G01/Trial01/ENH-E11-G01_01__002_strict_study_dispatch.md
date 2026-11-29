@@ -29,3 +29,11 @@ B02 の実 Python 3.12 Draft 2020-12 validator で、Question/Design/Method Conf
 [実測出力](independent_raw_evidence.md) · [再実行用資料](independent_probe_inputs.md)
 
 検証対象に対する production code、repo tests、migration、依存定義、凍結契約の変更は0件。
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-01/05、SPEC01–04、RUN03/04）。実 JSON/YAML と公開 Study、Question/Design/Method を Python 3.12 の Draft 2020-12 で再検証。旧版、重複、いずれかの identity・Design 列順の不一致は typed 拒否。実 CLI で exit 2 と staging なしを観測。指定形式の G01 対象 B02 を再実測した。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

@@ -68,3 +68,11 @@ Linux WSL2 kernel 6.18.58.1、実効 UID 1000、候補と物理試験の root �
 実測 Python 3.12.16、pytest 9.0.3、causal-learn 0.1.4.8、ext4、EUID 1000。ロック SHA-256 と環境 fingerprint は前回と一致。旧実装 07 の状態表示は履歴として保持した。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`。Owner 272/273、正式09、現行の Completion Report の `READY_FOR_TEST` と唯一の置換候補を照合。旧 P01→P05→旧候補→改訂凍結→限定 S11→修正 P01 の祖先鎖を確認した。現行 07 は凍結点・候補・開始 HEAD で同一 blob。候補から開始 HEAD への差分は P01 status/checkpoint と Completion Report の3文書。旧候補から実装差分は許可された `_number` 本体・Decimal import と新規テスト1件で、source AST、public Schema、lock と旧回帰対象を照合した。既存の detached 修正候補で実行前後とも porcelain は空。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

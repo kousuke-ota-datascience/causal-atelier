@@ -27,3 +27,11 @@
 [実測出力](independent_raw_evidence.md) · [再実行用資料](independent_probe_inputs.md)
 
 検証対象に対する production code、repo tests、migration、依存定義、凍結契約の変更は0件。
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-01/03、REF01–04、PUB06、READ07、PRIV03/06）。実 ext4/non-root で unsafe ContentRef、FD/inode 置換、symlink/hardlink、hash/owner/mode、tmpfs/root 拒否の適用ケースを全 G01 と個別 Reader で再実行。physical input を受けなかった CLI の typed exit 3 と未公開を確認した。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

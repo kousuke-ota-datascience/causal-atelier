@@ -37,3 +37,11 @@ BLOCKED の範囲は AMD-003 の全 state （PREPARING/PUBLISHING/COMMITTED/INDE
 **追補判定 — PASS。** 既存の物理 ext4 競合・SIGKILL・syscall fault 証跡を再利用。今回、実 stage の VALIDATING で正規の abort が FD を閉じ、private residue を隔離した。PREPARING/PUBLISHING は実遷移内のフック、COMMITTED/INDETERMINATE/ABORTED は遷移結果で facade abort を拒否した。独立保持の A/B token 交換および null token で両 session の STAGING 状態・FD・バイトと既存 final を保持した。publish 前 EXDEV と rename 後 fsync EIO では CLI は型付き exit 5、Application abort は0。後者では final Marker が物理的に存在したが応答は `PUBLICATION_INDETERMINATE`、成功応答は0。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-03/06、PUB01–05/07–09、AMD-002/003）。実 ext4 の同時 no-clobber、rename 前後 SIGKILL と syscall fault、post-rename indeterminate を再実行。STAGING/VALIDATING の正当 abort、無効 state と異なる token/root 等の拒否で、FD、保存済み final と staged bytes の扱いを確認。publish 前後の異常経路で成功誤報と Application の再 abort は0。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

@@ -35,3 +35,11 @@
 **追補判定 — 改訂範囲で PASS。** BK=null の実 FCI を CLI から実行して JSON `COMPLETED / NOT_EVALUATED` を確認。既存の actual Graph-positive bytes、inventory、provenance と実 Reader 証拠を再利用した。synthetic negative は real ext4 で atomic publish し、exact diagnostics、Graph/Result null、Effect なし、Status reasons と Reader の request hash 一致を確認した。技術 code を diagnostics に入れ、Descriptor と Marker の hash を更新しても拒否された。stage、Graph key/SHA/MIME、Status、Privacy、rename/fsync を制御した CLI fault はすべて技術的 FAILED / NOT_EVALUATED。実科学 `SCI_NO_ADMISSIBLE_PAG` の生成は別エンハンスへ延期。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-05/06、RUN01、MAN03/04、GRAPH01、DISC01–03）。実 BK=null Graph-positive と実 ext4/Reader の strict synthetic negative envelope を再検証した。技術的失敗を `SCI_NO_ADMISSIBLE_PAG` へ変換せず、誤分類 Byte control は Reader が typed 拒否。Effect なしと Science `NOT_EVALUATED` を観測。真正 negative の提供は既存 AMD の延期範囲。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

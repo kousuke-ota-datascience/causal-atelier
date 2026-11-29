@@ -27,3 +27,11 @@
 [実測出力](independent_raw_evidence.md) · [再実行用資料](independent_probe_inputs.md)
 
 検証対象に対する production code、repo tests、migration、依存定義、凍結契約の変更は0件。
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-02、GRAPH01、MAN01–03、S09-JCS-01）。置換候補の新規テストは旧ソースの precision=6 で期待通り失敗し、置換候補で通過。期待 `{"alpha":0.123456789}` の SHA-256 は `55968803059efe675dcd30f924acdb2ab19a2cb9e6061cd18ed4feea0c2e9231`。4種類の Decimal 設定、flags/traps の不変性、RFC 8785 の16境界・tie case、凍結7正例/7負例を実測。旧バンドルを制限 context で再検証しても記録済み物理 hash に一致した。S09-JCS-01 の修正は独立確認済み。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

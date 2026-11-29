@@ -35,3 +35,11 @@ AMD-001–003 の独立 fault control で check-only/失敗 begin 前 abort 0、
 **追補判定 — PASS。** stage、Graph key/SHA/MIME、Status、Privacy の個別 fault は全て成功 begin 後に元の tuple で Application abort 1回、typed exit 3/4/5、Marker と final run 0。Application publish 以降は abort 0。Status/Privacy で Publisher が先に cleanup 済みの際は追加の非秘密 cleanup 診断が出たが、元の exit 分類を保持した。stale root inode の置換を実 ext4 で行い、同一パスでも seal を拒否し Marker 0を確認した。既存の check-only 零書込、Decision 各 field、Privacy 再評価、CLI exit 2〜5、runtime/Factory/cleanup fault 証跡を再利用。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-03/05/06、RUN07、PUB07、PRIV01–06、READ03）。実 check-only の零書込、row flag/stale root/Decision field 拒否、evidence・stage・privacy・publish 障害時の正しい exit 2–5 と no false success を再確認。公開後の不定状態は成功誤報0、識別用の型付き非秘密診断だけ。旧試行と改訂後の実 ext4 を対象にした。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

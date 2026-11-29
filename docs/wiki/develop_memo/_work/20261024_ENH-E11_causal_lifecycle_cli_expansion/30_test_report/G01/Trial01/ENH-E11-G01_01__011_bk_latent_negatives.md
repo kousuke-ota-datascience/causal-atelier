@@ -37,3 +37,11 @@
 G01 CLI では空 BK と矛盾 BK を fixture の Study/Design に設定し、双方で exit 4、`BACKEND_SEMANTICS_UNVERIFIED`、JSON 1行、node 名漏洩なし、FCI fit 0、stage 0。BK-positive 利用可能化は延期。包括的な独立 B05 受入は010で引き続き BLOCKED。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-04、GRAPH03、METH-P106、改訂後の BK 範囲）。同一共分散の latent/direct 非識別性と BK orientation hazard を実有効 FCI の isolated stage で確認。禁止逆向きでも Z端点が強制 TAIL でない対照で、実 Backend の TAIL 確定と stdout 3行を実測。G01 CLI では空・矛盾 BK の双方を fit 前に exit 4、staging なし、JSON 1行に制限。BK-positive は延期。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

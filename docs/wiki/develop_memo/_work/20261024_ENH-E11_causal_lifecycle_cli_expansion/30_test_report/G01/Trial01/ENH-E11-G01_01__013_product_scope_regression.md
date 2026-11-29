@@ -55,3 +55,11 @@ AMD-004 のテスト差分は許可された分類関数だけ。旧5件+Local 1
 旧 Product の実測268件と AMD-004 の正負例を再利用。候補・テスト・fixture・lock・関連受入条件は同一。LightGBM の既存 FAIL と `TD-G01-LEGACY-DEPENDENCY-GUARD-01 = OPEN`、navigation 対象外判定を維持。`DEFERRED_PRODUCT_POLICY_BRIDGE = UNFULFILLED / DEFERRED_TO_G10_P05`。G10_999 が独立受入を行う。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-05/06、RUN06、PUB10、MAN06、READ06、EFF05、AMD-004）。Local 単一 Policy と immutable registry、旧 Product/Scientific Core の対象回帰を再実行。全 G01 を含む274 passed / 2 deselected / 11 warnings / exit 0。LightGBM ガードは pre-P01 baseline と候補でそれぞれ exit 1、同じ宣言に対する既存 FAIL。旧新 TOML/lock・到達範囲に新規依存なし、TD は OPEN。navigation の test/frontend 入力と影響閉包は不変。記録270に基づき2 node のみ分離し、因果 Runtime operation stage/input matrix は実行。Bridge は G10/P05 へ移管した `UNFULFILLED` のまま。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

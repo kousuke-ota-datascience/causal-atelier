@@ -1,54 +1,56 @@
-# ENH-E11 G01 Trial 01 Test Item 999 — 改訂受入契約による再判定
+# ENH-E11 G01 Trial 01 Test Item 999 — 置換候補の独立判定
 
 | 項目 | 記録 |
 | --- | --- |
 | Gate Decision | **BLOCKED** |
 | Blocker code | `BLOCKED_PREREQUISITE` |
-| 昇格 | `PROMOTION_NOT_ALLOWED` |
-| 検証日 | 2026-11-25（JST） |
-| 開始 HEAD / Owner 記録271 | `47ccfd142a435baaa8e6518322b3ef3bf0e04a6c` |
-| 固定候補 / 実行 HEAD | `72bcd6acaab6caf48827bf2bb6cd5e249afd658b` |
-| 改訂受入凍結 SHA | `211f8b75245b849c2a4b2c057d656ef191df4d28` |
-| 改訂 Gate 07 blob | `aec107e27c8a17e550b96c25b6b1a2ab6eabc38a` |
-| 前回独立検証コミット | `f7d881597a7543b21df4751f466572b38c1cda34` |
+| 昇格可否 | `PROMOTION_NOT_ALLOWED` |
+| 検証日 | 2026-11-29（JST） |
+| 開始 HEAD | `b0a6b94ee8d43299d216638e8cbca267130c9e49` |
+| 置換 Fixed Trial Candidate / 実行 HEAD | `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96` |
+| 旧固定候補 / 独立判定 | `72bcd6acaab6caf48827bf2bb6cd5e249afd658b` / `2e56c2a04f4d11d10fdcb7b3ad5c148ab6747d91` |
+| 現行 S10 / 限定 S11 | `4a355403c2a66a76a6e2965e16fdf7637258e33e` / `af304408e6daa37d395e0dc6ca2ba0c173cadd65` |
+| 現行 Gate 07 blob | `88482fe1f1517a20875657d14011209985cb296f` |
 
-Owner 記録271に従い、旧実装 S10/S11 は候補の出自に、改訂凍結 Gate 07 は今回の受入判定に使用した。固定候補の source/test/fixture/Schema/lock と Python 3.12 実行環境を照合し、適用可能な既存証拠を再利用した。前回判定は `git show f7d881597a7543b21df4751f466572b38c1cda34:docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/30_test_report/G01/Trial01/ENH-E11-G01_01__999_gate_decision.md` で参照できる。 [001](ENH-E11-G01_01__001_candidate_identity.md) · [改訂 Gate 07](../../../10_enhance_instruction/G01/07_Ariadne_ENH-E11_G01_test_instruction.md) · [追補実測証拠](independent_acceptance_001_supplement.md)
+Owner 記録272/273の限定認可、現行 Gate 07/正式09と Completion Report を照合し、固定候補そのものを clean detached HEAD で検証した。前回の 999 は旧独立証拠コミットで参照でき、以前の各 Item 記述も履歴として保持している。 [改訂 Gate 07](../../../10_enhance_instruction/G01/07_Ariadne_ENH-E11_G01_test_instruction.md) · [正式09](../../../10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-003_Gate_Contract_Amendment.md) · [Owner 記録273](../../../00_enhance_background/Revised_requirements_definition_documents/combined_review/273_20261125_g01_p01_003_s11_owner_authorization.md) · [独立実測証跡](independent_p01_003_replacement_evidence.md)
 
 ## Test Item 判定
 
-| Item | 判定 | 根拠 |
+| Item | 観測対象 | 置換候補の結果 |
 | --- | --- | --- |
-| [001](ENH-E11-G01_01__001_candidate_identity.md) | PASS | 改訂受入 Authority、固定候補、実装 S10/S11 を再照合 |
-| [002](ENH-E11-G01_01__002_strict_study_dispatch.md) | PASS | Strict Study / dispatch の適用可能な証拠を再利用 |
-| [003](ENH-E11-G01_01__003_contentref_root.md) | PASS | ContentRef / TrustedRoot の適用可能な証拠を再利用 |
-| [004](ENH-E11-G01_01__004_graph_pag_fidelity.md) | PASS | PAG 形式保持の適用可能な証拠を再利用 |
-| [005](ENH-E11-G01_01__005_canonical_jcs.md) | PASS | JCS / SHA-256 の適用可能な証拠を再利用 |
-| [006](ENH-E11-G01_01__006_atomic_publish.md) | PASS | abort state / session binding / 実 FS の publish fault |
-| [007](ENH-E11-G01_01__007_bundle_readback.md) | PASS | Manifest Factory / Reader の個別負例 |
-| [008](ENH-E11-G01_01__008_discover_only_envelope.md) | PASS | 実 Graph-positive と実 FS の synthetic envelope、技術失敗の拒否 |
-| [009](ENH-E11-G01_01__009_fci_api_eligibility.md) | PASS | Fisher Z 数値・fit 0 の残件と既存 B02/B04 |
-| [010](ENH-E11-G01_01__010_graph_a_reference.md) | BLOCKED | 独立導出の参照と探索 Pilot を得た。正式 B05/T3 は未充足 |
-| [011](ENH-E11-G01_01__011_bk_latent_negatives.md) | PASS | 不可識別性・BK hazard・実 CLI pre-FCI 拒否 |
-| [012](ENH-E11-G01_01__012_cli_error_privacy.md) | PASS | Privacy / AMD-001–003 の故障経路 |
-| [013](ENH-E11-G01_01__013_product_scope_regression.md) | PASS | Local 単一 Policy と既存 Product 回帰 |
+| [001](ENH-E11-G01_01__001_candidate_identity.md) | 候補同一性・承認鎖 | PASS |
+| [002](ENH-E11-G01_01__002_strict_study_dispatch.md) | Strict Study・dispatch | PASS |
+| [003](ENH-E11-G01_01__003_contentref_root.md) | ContentRef・TrustedRoot | PASS |
+| [004](ENH-E11-G01_01__004_graph_pag_fidelity.md) | PAG・typed provenance | PASS |
+| [005](ENH-E11-G01_01__005_canonical_jcs.md) | Canonical JCS・S09-JCS-01 | PASS |
+| [006](ENH-E11-G01_01__006_atomic_publish.md) | Atomic publish・abort state | PASS |
+| [007](ENH-E11-G01_01__007_bundle_readback.md) | Bundle readback・Factory | PASS |
+| [008](ENH-E11-G01_01__008_discover_only_envelope.md) | DISCOVER-only envelope | PASS |
+| [009](ENH-E11-G01_01__009_fci_api_eligibility.md) | FCI API・数値適格性 | PASS |
+| [010](ENH-E11-G01_01__010_graph_a_reference.md) | 独立 GRAPH-A / B05 / T3 | BLOCKED |
+| [011](ENH-E11-G01_01__011_bk_latent_negatives.md) | BK・潜在非識別性 | PASS |
+| [012](ENH-E11-G01_01__012_cli_error_privacy.md) | CLI errors・Privacy | PASS |
+| [013](ENH-E11-G01_01__013_product_scope_regression.md) | Product・Scientific Core 保護回帰 | PASS |
 
 ## Acceptance Criteria と最終ブロッカー
 
 | AC | 判定 | 根拠 |
 | --- | --- | --- |
-| AC-01 | PASS | Study・ContentRef・strict schema / parser と FCI 適格性。 |
-| AC-02 | PASS | PAG 形式・Local Graph identity・JCS と digest。 |
-| AC-03 | PASS | 実 ext4 no-clobber、独立 Reader、Privacy、abort と障害の個別対照。 |
-| AC-04 | BLOCKED | 実 Python 3.12 の B02/B04、数値境界、非 null BK 拒否を確認。正式な独立 B05 の科学参照受入と T3 が未充足。 |
-| AC-05 | PASS | 実 Graph-positive、synthetic envelope と旧 Product 回帰。 |
-| AC-06 | BLOCKED | 固定候補・受入 Authority の照合は PASS。改訂契約を対象とする独立 S09 完了記録を確認できなかった。 |
+| AC-01 | PASS | Strict Study・Method・ContentRef と実 Python 3.12 Schema。 |
+| AC-02 | PASS | PAG 形式・identity と JCS バイト列。precision=6 の失敗を旧版で再現し、置換候補では回避。 |
+| AC-03 | PASS | 実 ext4 の no-clobber・Privacy・Reader、通常/制限 context の相互読取り、旧バンドルの byte 保存と不整合を拒否。 |
+| AC-04 | BLOCKED | 3 CI の実 API と適格性、非 null BK の拒否を確認。正式独立 B05 の参照・科学証拠の受入と T3 が未充足。 |
+| AC-05 | PASS | 実 Graph-positive、strict synthetic negative と旧 Product の対象回帰。 |
+| AC-06 | BLOCKED | 001 と JCS 修正の独立再確認は PASS。独立 S09 全体の正式受入と、全科学証跡が未充足。 |
 
-**Reviewer 判断待ち。** 独立に導出した観測／潜在 collider の MAG/PAG 参照、BK hazard と探索的 T2 を添付した。正式 B05 には参照・DGP の適用性と科学的受入範囲の独立レビューが必要。T3 は必須セル・K/R・独立 seed・計算予算・判定規定の事前登録確定および実測が未実施。改訂 Gate 07 に対する独立 S09 も未完。 [010](ENH-E11-G01_01__010_graph_a_reference.md) · [011](ENH-E11-G01_01__011_bk_latent_negatives.md)
+S09-JCS-01 は旧・新の独立対照、RFC の既知値と caller context 不変、実 ext4 の旧・新 readback で修正を確認した。独立 S09 全体の正式判定にはこの実測を反映する必要がある。
 
-## Scope / protected regression / Transition Debt
+010では正確な CI・faithfulness と MAG/PAG の参照を見直し、補足 T2 は旧と同じデータ18セルで再実行した。全セルの fixture SHA と outcome count が一致。B05 の正式受入は未確認。T3 の K=33 は計画値の承認に限られ、別途承認された事前登録と正式測定が揃うまで BLOCKED。T3 は未実行。 [010](ENH-E11-G01_01__010_graph_a_reference.md)
 
-- `DEFERRED_PRODUCT_POLICY_BRIDGE = UNFULFILLED / DEFERRED_TO_G10_P05`。実装は G10/P05、独立受入は G10_999。今回の G01 は Local 単一 Policy と旧 Product 回帰で評価した。
-- BK 利用可能化と実 `SCI_NO_ADMISSIBLE_PAG` 生成は別エンハンスへ延期。試験済みの非 null BK 拒否と synthetic envelope を改訂受入範囲として評価した。
-- 既存の必須PASS回帰集合 268件と AMD-004 controls を再利用。LightGBM ガードは `PRE_EXISTING_FAILURE`、`TD-G01-LEGACY-DEPENDENCY-GUARD-01 = OPEN`。Navigation は `OUT_OF_SCOPE_FOR_G01` と前回の Node 未検出履歴を保持した。 [013](ENH-E11-G01_01__013_product_scope_regression.md)
+## Protected regression / Transition Debt
 
-`PROMOTION_NOT_ALLOWED` を維持する。
+選定必須集合の実測は **274 passed / 2 deselected / 11 warnings / exit 0**。LightGBM 依存ガードは旧 baseline と置換候補で同じ FAILを再現して `PRE_EXISTING_FAILURE`。 `TD-G01-LEGACY-DEPENDENCY-GUARD-01=OPEN`。Navigation の入力不変・影響範囲外を再確認し、履歴の Node 未検出は保持。旧因果 Runtime operation stage/input matrix は対象集合に含めた。 [013](ENH-E11-G01_01__013_product_scope_regression.md)
+
+Bridge は `UNFULFILLED / DEFERRED_TO_G10_P05`、BK-positive と真正な `SCI_NO_ADMISSIBLE_PAG` の生成は既存の延期範囲。G01 は Local 単一 Policy・非 null BK 拒否と synthetic envelope の該当対照を再検証した。 [Owner 記録271](../../../00_enhance_background/Revised_requirements_definition_documents/combined_review/271_20261124_g01_acceptance_001_owner_freeze.md)
+
+`PROMOTION_NOT_ALLOWED` を維持する。実装・テスト・凍結契約への変更は0件。

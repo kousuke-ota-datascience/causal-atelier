@@ -37,3 +37,11 @@ B02/B04 の上記実行は PASS。G01-07-08 の独立数値負例全体は BLOCK
 **追補判定 — PASS。** 既存の実 fit、各 CI の正負例と exhaustive screening、条件数・左右残差の閾値比較を再利用。逆演算の LinAlgError、nonfinite inverse、`abs(partial_r)=1`、1超、計算が非有限となる場合の単独 fault を実行し、各 `ELIGIBILITY_UNRESOLVED`、FCI 呼出0、artifact writes 0。partial の個別テストは残差 gate を通過させる fault controls であり、物理的な相関行列と解釈しない。独立に構成した正規3列・n=5（最大 |S|+4）では6組を検査して適格。近接特異の2×2相関は有限逆行列を持つが、独立計算の condition×eps は約 4.44e-4 で上限1e-6を超える。前回の候補パスの同種入力の拒否も保持。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-01/04、CAP01/04/05、METH-P106）。Python 3.12.16・causal-learn 0.1.4.8 の API fingerprint と `node_names`、3 CI の実 fit を確認。Fisher Z の float64/count/condition/残差/partial と NaN Parquet、discrete E=5/E<5 と宣言域を再測定。技術的不適格は fit と artifact writes 0。FCI 統計的真値の判定は010。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)

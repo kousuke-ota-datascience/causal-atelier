@@ -39,3 +39,11 @@ READ/MAN の BLOCKED は、実 Reader で未実測の独立 cross-wire 変種（
 実 stage の six-field descriptor を基に `ManifestBuildEvidence` を構築し、入力 Status を後から変更しても Factory の正規出力は元の Manifest bytes と一致した。malformed descriptor、fabricated SHA、Graph の bare key / MIME、runtime 欠損 / 不正、Status ID 不一致、技術 code の科学理由化を拒否し、stage の Marker と final run は0。
 
 [追補の exact commands・実測出力・再現コード](independent_acceptance_001_supplement.md)
+
+## 2026-11-29 置換候補での独立再検証
+
+対象 `ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96`。受入契約は G01 07 を含む S10 `4a355403c2a66a76a6e2965e16fdf7637258e33e`。
+
+`PASS`（AC-03/05/06、MAN01–05、READ01–05/07、PUB07–09、AMD-001）。旧候補で通常 context の分数付き Study を公開。置換候補は制限 context でそのバンドル を再利用し、変更要求は `RUN_ID_CONFLICT` / exit 5。丸め不整合は `ARTIFACT_HASH_MISMATCH`。各操作の前後で全5ファイルの bytes を比較。置換候補同士の通常/変更 context の相互読取りと、actual Schema、Factory 拒否、Status/Manifest/Marker と symlink/unsafe ref の負例も再実行。
+
+[実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)
