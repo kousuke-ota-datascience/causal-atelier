@@ -1,0 +1,280 @@
+{
+  "caps": {
+    "aggregate_cpu_seconds": 144000,
+    "cpu_affinity_count": 1,
+    "global_stop_reserve_seconds": 15,
+    "max_ram_bytes": 1073741824,
+    "max_swap_bytes": 0,
+    "parallel": 1,
+    "per_attempt_timeout_seconds": 15,
+    "wall_seconds": 151200
+  },
+  "cells": [
+    {
+      "ci": "fisherz",
+      "dgp": "O",
+      "distribution": "G",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "chisq",
+      "dgp": "O",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "gsq",
+      "dgp": "O",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "fisherz",
+      "dgp": "L",
+      "distribution": "G",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "chisq",
+      "dgp": "L",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "gsq",
+      "dgp": "L",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "ci": "fisherz",
+      "dgp": "M",
+      "distribution": "G",
+      "hard": [
+        "EP",
+        "R",
+        "F"
+      ]
+    },
+    {
+      "ci": "chisq",
+      "dgp": "M",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F"
+      ]
+    },
+    {
+      "ci": "gsq",
+      "dgp": "M",
+      "distribution": "D",
+      "hard": [
+        "EP",
+        "R",
+        "F"
+      ]
+    }
+  ],
+  "execution": "OWNER_GRANT_PENDING",
+  "fci": {
+    "alpha": 0.05,
+    "background_knowledge": null,
+    "bootstrap": 0,
+    "depth": -1,
+    "max_path_length": -1
+  },
+  "gate07_blob": "88482fe1f1517a20875657d14011209985cb296f",
+  "identity": {
+    "abi": "fb317b20b82d6490b5765b808de14b8847157b10698cd34683e47eba0b63f5d1",
+    "environment": {
+      "blas": [
+        {
+          "filepath_basename": "libopenblasp-r0-01191904.3.27.so",
+          "internal_api": "openblas",
+          "library_sha256": "9b91f6ba8fdba9cf7682371fda53bb228763bd5073ff824edbc4b81e2ddc46bc",
+          "num_threads": 1,
+          "version": "0.3.27"
+        },
+        {
+          "filepath_basename": "libscipy_openblas64_-56d6093b.so",
+          "internal_api": "openblas",
+          "library_sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a",
+          "num_threads": 1,
+          "version": "0.3.29"
+        }
+      ],
+      "candidate": "ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "fs": "ext4",
+      "installed_wheel_content_sha256": {
+        "causal-learn": "a812aa98df2758e570504117cf035a7da03d9e15aeb2ed85a167ea516c3ebaf0",
+        "numpy": "35fd55b0eebcf315cc40ac2f87efdbcdb1f34898e531ef761c247d2a36ff4fdc",
+        "scipy": "04516380ac21370f79344f09f9084b6c00705603e109a816e0f82461280bdc0a"
+      },
+      "lock_git_blob": "2b83110e86b26b7969fbddf8f98a727370ae19f7",
+      "lock_sha256": "1d92a472fc3c750c90458a40ae5a09ba3feefbd3d99eee61b0cdbff00d31cffb",
+      "packages": {
+        "causal-learn": "0.1.4.8",
+        "numpy": "2.2.6",
+        "scipy": "1.13.1"
+      },
+      "platform": "6.18.58.1-microsoft-standard-WSL2",
+      "production_src_tree": "4dbcfa3368ec79390cfa4a5fcdad58cd6864f231",
+      "python": "3.12.16",
+      "python_executable_sha256": "e74c565bbccaaf3c2ec6527962890418ab6fe740c19129b02ae1b7effc322230",
+      "threads": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "runner_files": {
+      "t3_product_attempt.py": "b872693d59bbd60a584a0fd72ddee63b1f30b87227eb9c7adec5522b9ac97e33",
+      "t3_protocol.py": "f0020a6b208c2c259c8277ec45d96511fc98427cad4f94e1b0adfc0d640269de",
+      "t3_review_checks.py": "8d5116f94ea01116dbedad4fde1f1adee8e8957a9018efe26f312a21a159ec6f",
+      "t3_runner.py": "de80ac1fb7d9fd04608ab756edf7716d045df724dbc6fc144a15fbdaa0aad660"
+    }
+  },
+  "k": 33,
+  "n": 2048,
+  "owner_record": {
+    "dec_t3_01": "A",
+    "dec_t3_02": "A",
+    "git_blob": "27a3b33b3a62fc7d48d4a1528e10ea29035ffcce",
+    "number": 274
+  },
+  "planned_attempts": 54000,
+  "preflight": {
+    "cost": {
+      "attempt_cpu_s": {
+        "max_seconds": 2.8886509999999994,
+        "mean_seconds": 2.5768198888888887,
+        "projected_max_hours": 43.329764999999995,
+        "projected_mean_hours": 38.65229833333333
+      },
+      "attempt_wall_s": {
+        "max_seconds": 2.916731819001143,
+        "mean_seconds": 2.6073289541113303,
+        "projected_max_hours": 43.75097728501714,
+        "projected_mean_hours": 39.10993431166995
+      }
+    },
+    "formal_attempts": 0,
+    "ineligible": 1,
+    "results": {
+      "preflight_analytic.json": "36518b5274b1b1acb6b4b88df692891ea18cdbc8b437c7fefba918d0905bca07",
+      "preflight_attempts.jsonl": "75181359705381dde16888df5dd4cf320c795ee8e46d6cc245ff56154571a9cd",
+      "preflight_resource_controls.json": "31129ec0e864240c2279367c32206a93d2c389087880a8d9dce8f2c87d7ec336",
+      "preflight_summary.json": "5d1e80e58eff7d459a39a95bab5e7f214a5a13b2531506c008fe56d90f057b73"
+    },
+    "rows": 11,
+    "timeout": 1,
+    "valid": 9
+  },
+  "r": 6000,
+  "reference_nodes": [
+    "obs Z",
+    "obs X",
+    "obs Y"
+  ],
+  "registration": "ENH-E11-G01-Trial01-T3-v1",
+  "rng": {
+    "digest": "SHA-256",
+    "encoding": "UTF-8",
+    "entropy": "8 uint32 little-endian",
+    "formal_root": 2026120101,
+    "generator": "SeedSequence / PCG64DXSM",
+    "key": "G01|T3-v1|2026120101|DGP|distribution|2048|replicate|data",
+    "pilot_roots": {
+      "direct_seed_interval": [
+        73000,
+        73099
+      ],
+      "sha_root": 2026112501
+    },
+    "preflight_root": 99107,
+    "replicate_ids": [
+      0,
+      5999
+    ],
+    "shared_binary_input": true
+  },
+  "statistics": {
+    "assumptions": {
+      "A": 0.9,
+      "EP": 0.9,
+      "F": 0.08,
+      "R": 0.95
+    },
+    "design": {
+      "design_mcse": {
+        "0.08": 0.003502380143083653,
+        "0.9": 0.0038729833462074164,
+        "0.95": 0.00281365716935569
+      },
+      "f_power": 0.9922176078910059,
+      "family_lower": 0.9299584710190529,
+      "min_r": 5723,
+      "pass_cutoffs": [
+        4892,
+        531
+      ]
+    },
+    "ep_r_a": {
+      "fail_max": 4708,
+      "pass_min": 4892,
+      "threshold": 0.8
+    },
+    "f": {
+      "fail_min": 669,
+      "pass_max": 531,
+      "threshold": 0.1
+    },
+    "method": "one-sided Wilson plus exact binomial guard; all Hard comparisons must pass",
+    "single_tail_alpha": {
+      "denominator": 660,
+      "numerator": 1
+    },
+    "z": 2.9646471260225313
+  },
+  "verdicts": {
+    "B05_REFERENCE_AND_SCOPE": "PASS",
+    "S09": "PASS",
+    "T3": "NOT_RUN"
+  }
+}

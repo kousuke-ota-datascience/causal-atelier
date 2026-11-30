@@ -1,0 +1,660 @@
+{
+  "cells": {
+    "L-chisq": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.686112999999999,
+        "max_wall_s": 2.7226843210009974,
+        "wall_s": 2.7226843210009974
+      }
+    },
+    "L-fisherz": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.8886509999999994,
+        "max_wall_s": 2.916731819001143,
+        "wall_s": 2.916731819001143
+      }
+    },
+    "L-gsq": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.6872819999999997,
+        "max_wall_s": 2.7164243740007805,
+        "wall_s": 2.7164243740007805
+      }
+    },
+    "M-chisq": {
+      "attempted": 2,
+      "contract_violations": 0,
+      "counts": {
+        "EP": 1,
+        "F": 1,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "circle_retention": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "exact_skeleton": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "precision": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "recall": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 2,
+      "reasons": {
+        "UNSUPPORTED_COMBINATION": 1
+      },
+      "status": {
+        "TECHNICAL_FAILURE": 1,
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.542625000000001,
+        "max_wall_s": 2.1448794650004857,
+        "wall_s": 2.552948473001379
+      }
+    },
+    "M-fisherz": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.5186519999999994,
+        "max_wall_s": 2.565493174999574,
+        "wall_s": 2.565493174999574
+      }
+    },
+    "M-gsq": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "EP": 0,
+        "F": 1,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 0.6666666666666666,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.532162999999997,
+        "max_wall_s": 2.5615549879985338,
+        "wall_s": 2.5615549879985338
+      }
+    },
+    "O-chisq": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.3146630000000004,
+        "max_wall_s": 2.3495992420012044,
+        "wall_s": 2.3495992420012044
+      }
+    },
+    "O-fisherz": {
+      "attempted": 2,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 1,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "circle_retention": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "exact_skeleton": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "precision": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "recall": {
+          "mcse": 0.5,
+          "mean": 0.5,
+          "n": 2
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 1,
+      "planned": 2,
+      "reasons": {
+        "TIMEOUT": 1
+      },
+      "status": {
+        "TIMEOUT": 1,
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.8248019999999996,
+        "max_wall_s": 2.824199814998792,
+        "wall_s": 3.826457320998088
+      }
+    },
+    "O-gsq": {
+      "attempted": 1,
+      "contract_violations": 0,
+      "counts": {
+        "A": 1,
+        "EP": 1,
+        "F": 0,
+        "R": 1
+      },
+      "diagnostics": {
+        "EP": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "circle_retention": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "exact_skeleton": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "fpr": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "perfect_precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "precision": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "recall": {
+          "mcse": null,
+          "mean": 1.0,
+          "n": 1
+        },
+        "unsupported_arrow": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        },
+        "unsupported_tail": {
+          "mcse": null,
+          "mean": 0.0,
+          "n": 1
+        }
+      },
+      "eligible": 1,
+      "eligible_unknown": 0,
+      "planned": 1,
+      "reasons": {},
+      "status": {
+        "VALID_PAG": 1
+      },
+      "timing": {
+        "cpu_s": 2.6456440000000008,
+        "max_wall_s": 2.6643933880004624,
+        "wall_s": 2.6643933880004624
+      }
+    }
+  },
+  "complete": true,
+  "design": {
+    "design_mcse": {
+      "0.08": 0.003502380143083653,
+      "0.9": 0.0038729833462074164,
+      "0.95": 0.00281365716935569
+    },
+    "f_power": 0.9922176078910059,
+    "family_lower": 0.9299584710190529,
+    "min_r": 5723,
+    "pass_cutoffs": [
+      4892,
+      531
+    ]
+  },
+  "resource": {
+    "aggregate_rss_bytes": 127160320,
+    "aggregate_rss_peak_bytes": 420884480,
+    "cgroup_memory_peak_bytes": 256700416,
+    "cpu_s": 26.944687,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "process_rss_peak_bytes": 221671424,
+    "wall_s": 28.213175677001345
+  },
+  "status": "SMOKE_COMPLETE"
+}

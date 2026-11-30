@@ -1,0 +1,87 @@
+{
+  "check": {
+    "caps": {
+      "aggregate_cpu_seconds": 172800,
+      "cpu_affinity_count": 1,
+      "global_stop_reserve_seconds": 15,
+      "max_ram_bytes": 1073741824,
+      "max_swap_bytes": 0,
+      "parallel": 1,
+      "per_attempt_timeout_seconds": 15,
+      "wall_seconds": 180000
+    },
+    "resource": {
+      "aggregate_rss_bytes": 126717952,
+      "aggregate_rss_peak_bytes": 386211840,
+      "cgroup_memory_peak_bytes": 593903616,
+      "cpu_s": 3.417718,
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "process_rss_peak_bytes": 218550272,
+      "wall_s": 4.552033162999578
+    },
+    "status": "IDENTITY_VERIFIED"
+  },
+  "exit_code": 0,
+  "formal_attempts": 0,
+  "identity": {
+    "abi": "fb317b20b82d6490b5765b808de14b8847157b10698cd34683e47eba0b63f5d1",
+    "environment": {
+      "blas": [
+        {
+          "filepath_basename": "libopenblasp-r0-01191904.3.27.so",
+          "internal_api": "openblas",
+          "library_sha256": "9b91f6ba8fdba9cf7682371fda53bb228763bd5073ff824edbc4b81e2ddc46bc",
+          "num_threads": 1,
+          "version": "0.3.27"
+        },
+        {
+          "filepath_basename": "libscipy_openblas64_-56d6093b.so",
+          "internal_api": "openblas",
+          "library_sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a",
+          "num_threads": 1,
+          "version": "0.3.29"
+        }
+      ],
+      "candidate": "ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "fs": "ext4",
+      "installed_wheel_content_sha256": {
+        "causal-learn": "a812aa98df2758e570504117cf035a7da03d9e15aeb2ed85a167ea516c3ebaf0",
+        "numpy": "35fd55b0eebcf315cc40ac2f87efdbcdb1f34898e531ef761c247d2a36ff4fdc",
+        "scipy": "04516380ac21370f79344f09f9084b6c00705603e109a816e0f82461280bdc0a"
+      },
+      "lock_git_blob": "2b83110e86b26b7969fbddf8f98a727370ae19f7",
+      "lock_sha256": "1d92a472fc3c750c90458a40ae5a09ba3feefbd3d99eee61b0cdbff00d31cffb",
+      "packages": {
+        "causal-learn": "0.1.4.8",
+        "numpy": "2.2.6",
+        "scipy": "1.13.1"
+      },
+      "platform": "6.18.58.1-microsoft-standard-WSL2",
+      "production_src_tree": "4dbcfa3368ec79390cfa4a5fcdad58cd6864f231",
+      "python": "3.12.16",
+      "python_executable_sha256": "e74c565bbccaaf3c2ec6527962890418ab6fe740c19129b02ae1b7effc322230",
+      "threads": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "runner_files": {
+      "t3_product_attempt.py": "b872693d59bbd60a584a0fd72ddee63b1f30b87227eb9c7adec5522b9ac97e33",
+      "t3_protocol.py": "f0020a6b208c2c259c8277ec45d96511fc98427cad4f94e1b0adfc0d640269de",
+      "t3_review_checks.py": "8d5116f94ea01116dbedad4fde1f1adee8e8957a9018efe26f312a21a159ec6f",
+      "t3_runner.py": "afd41b494f9eef30923f1cddaac694535571041b0cb050f75bbf95d371f80a52"
+    }
+  }
+}

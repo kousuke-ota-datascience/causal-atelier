@@ -47,3 +47,11 @@
 `BLOCKED`（AC-04、GRAPH01/03、METH-P106、B05/T3）。Gaussian・二値の観測/潜在 collider と mediator の CI、潜在 DAG の24 pair/conditioning 対照、PAG 参照の適用性を再確認。旧 Pilot と同じ18セルを各100反復で追試し、fixture SHA と結果カウントが全セル一致。n=2048 で exact PAG は O 96/94/94、L 93/95/95、M 96/94/94（CI順 Fisher Z/χ²/G²）。K=33 は計画値。正式 B05 の参照・証拠受入、T3 の正確な事前登録・別の Owner 発行による実行承認と正式測定は確認できなかった。
 
 [実行コマンド・実測出力・再現コード](independent_p01_003_replacement_evidence.md)
+
+## Owner 記録274 適用後の独立正式判定
+
+独立 B05 の承認範囲（O/L/M の参照 PAG、母集団 CI・faithfulness、適用 CI と9セル）は **PASS**。独立 Reviewer の審査と非正式 seed の Runner preflight は完了した。正式 T3 は Owner の別途実行承認待ち。定量結果が未実測のため、Test Item 010 と AC-04 は **BLOCKED** を維持する。 [独立 S09/B05 正式判定・最終 T3 事前登録](t3_review/independent_s09_b05_t3_preregistration.md)
+
+## 2026-11-30 T3 実行承認
+
+Owner の正式 T3 実行承認を記録した。定量証拠の独立評価が完了するまで Test Item 010 は **BLOCKED**。 [実行承認](t3_review/owner_t3_execution_authorization_20261130.md) · [実行手順](t3_review/t3_execution_runbook_20261130.md)
