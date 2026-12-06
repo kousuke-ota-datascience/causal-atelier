@@ -1,0 +1,110 @@
+{
+  "cpu": {
+    "exit": 2,
+    "partial_ledger_retained": true,
+    "reaped": true,
+    "reason": "campaign CPU cap is imminent",
+    "resources": {
+      "aggregate_rss_bytes": 23146496,
+      "aggregate_rss_peak_bytes": 34660352,
+      "attempt_cpu_s": 0.205771,
+      "attempt_wall_s": 0.20649566099928052,
+      "cgroup_memory_peak_bytes": 16592896,
+      "cpu_s": 0.206266,
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "pid": 63186,
+      "process_rss_peak_bytes": 23146496,
+      "returncode": -9,
+      "wall_s": 0.21116394300042884
+    },
+    "status": "RESOURCE_BLOCKED"
+  },
+  "ram": {
+    "exit": 2,
+    "partial_ledger_retained": true,
+    "reaped": true,
+    "reason": "aggregate memory cap reached",
+    "resources": {
+      "aggregate_rss_bytes": 23146496,
+      "aggregate_rss_peak_bytes": 208322560,
+      "attempt_cpu_s": 0.159815,
+      "attempt_wall_s": 0.1633874500003003,
+      "cgroup_memory_peak_bytes": 190107648,
+      "cpu_s": 0.161136,
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "pid": 63190,
+      "process_rss_peak_bytes": 185176064,
+      "returncode": -9,
+      "wall_s": 0.16450960600013786
+    },
+    "status": "RESOURCE_BLOCKED"
+  },
+  "signal": {
+    "exit": 2,
+    "partial_ledger_retained": true,
+    "reaped": true,
+    "reason": "signal 15",
+    "resources": {
+      "aggregate_rss_bytes": 23281664,
+      "aggregate_rss_peak_bytes": 35577856,
+      "attempt_cpu_s": 0.016572,
+      "attempt_wall_s": 0.05191221800123458,
+      "cgroup_memory_peak_bytes": 16834560,
+      "cpu_s": 0.020482,
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "pid": 63192,
+      "process_rss_peak_bytes": 23281664,
+      "returncode": -9,
+      "wall_s": 0.05378216000099201
+    },
+    "status": "BLOCKED_INCOMPLETE"
+  },
+  "wall": {
+    "exit": 2,
+    "partial_ledger_retained": true,
+    "reaped": true,
+    "reason": "campaign wall cap is imminent",
+    "resources": {
+      "aggregate_rss_bytes": 23117824,
+      "aggregate_rss_peak_bytes": 34508800,
+      "attempt_cpu_s": 0.041608,
+      "attempt_wall_s": 3.044783446999645,
+      "cgroup_memory_peak_bytes": 16314368,
+      "cpu_s": 0.044601,
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "pid": 63188,
+      "process_rss_peak_bytes": 23117824,
+      "returncode": -9,
+      "wall_s": 3.0461737400000857
+    },
+    "status": "RESOURCE_BLOCKED"
+  }
+}

@@ -1,0 +1,1152 @@
+{
+  "review_head": "2e56c2a04f4d11d10fdcb7b3ad5c148ab6747d91",
+  "acceptance": "211f8b75245b849c2a4b2c057d656ef191df4d28",
+  "implementation": "307404e01c43bb83a286986f8f6d124e53032509",
+  "candidate": "72bcd6acaab6caf48827bf2bb6cd5e249afd658b",
+  "historical_inventory_commit": "2eaaf9432b36c85a5edfef9f5f1568ef845da003",
+  "counts": {
+    "OWN_GATE": 11,
+    "OWN_GATE/changed": 8,
+    "OWN_GATE/same": 3,
+    "DEFERRED_OTHER_GATE": 317,
+    "DEFERRED_OTHER_GATE/same": 313,
+    "DEFERRED_OTHER_GATE/changed": 4,
+    "COMMON_SHARED": 69,
+    "COMMON_SHARED/changed": 22,
+    "COMMON_SHARED/same": 47,
+    "IMPACT_SAMPLE": 5,
+    "IMPACT_SAMPLE/same": 5
+  },
+  "candidate_trees": {
+    "src": "de1421ebc1899ce1d46c24ead6ddefe32b7a1c12",
+    "tests": "ceeba201e33bf82a885939636234a0f0d58e832e",
+    "uv.lock": "2b83110e86b26b7969fbddf8f98a727370ae19f7"
+  },
+  "matched_identity_paths": 768,
+  "deltas": [
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_Ariadne_ENH-E11_G01_implementation_instruction.md",
+      "classification": "OWN_GATE",
+      "old": "549eec7b40386e1d25b6581f3625c8c4b4d2e57a",
+      "old_actual": "549eec7b40386e1d25b6581f3625c8c4b4d2e57a",
+      "frozen": "b6b7fb3f4eccaea14a394a944026c437275eb356",
+      "head": "b6b7fb3f4eccaea14a394a944026c437275eb356",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P00_work_package_plan.md",
+      "classification": "OWN_GATE",
+      "old": "a74d4bb0b7f72e9a022e5bb9e34b9b653cf78a97",
+      "old_actual": "a74d4bb0b7f72e9a022e5bb9e34b9b653cf78a97",
+      "frozen": "a74d4bb0b7f72e9a022e5bb9e34b9b653cf78a97",
+      "head": "a74d4bb0b7f72e9a022e5bb9e34b9b653cf78a97",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P01_local_contract_codec.md",
+      "classification": "OWN_GATE",
+      "old": "e3534b41c7dafae9a30cd4f64327bcbd15189195",
+      "old_actual": "e3534b41c7dafae9a30cd4f64327bcbd15189195",
+      "frozen": "ec21d23aaa97d3671399e5839f1316867d008bf2",
+      "head": "ec21d23aaa97d3671399e5839f1316867d008bf2",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P02_atomic_publication_reader.md",
+      "classification": "OWN_GATE",
+      "old": "3d75c7de5da28074f1d694729b300aefa87d6205",
+      "old_actual": "3d75c7de5da28074f1d694729b300aefa87d6205",
+      "frozen": "a90e56af0b531db759910992c37ba7bd27c5ce35",
+      "head": "a90e56af0b531db759910992c37ba7bd27c5ce35",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P03_pag_graph_version.md",
+      "classification": "OWN_GATE",
+      "old": "aea42a16f9b8e412b0c4d962e8c956679b63abbd",
+      "old_actual": "aea42a16f9b8e412b0c4d962e8c956679b63abbd",
+      "frozen": "679b1b063fa83c0e4891c4e26a9b6853ba4fe854",
+      "head": "679b1b063fa83c0e4891c4e26a9b6853ba4fe854",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P04_fci_backend_oracle.md",
+      "classification": "OWN_GATE",
+      "old": "29901ea1cbd785370081aec019558c484e4cc8ff",
+      "old_actual": "29901ea1cbd785370081aec019558c484e4cc8ff",
+      "frozen": "65536833f7ff3ce6929257e40fefd68920634d8a",
+      "head": "65536833f7ff3ce6929257e40fefd68920634d8a",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/06_G01_P05_cli_use_case_privacy.md",
+      "classification": "OWN_GATE",
+      "old": "b0472fe9252f6892a40117665eb85206194c041c",
+      "old_actual": "b0472fe9252f6892a40117665eb85206194c041c",
+      "frozen": "1911a5dfed4663bb96537af0a2601249bb5e6d36",
+      "head": "1911a5dfed4663bb96537af0a2601249bb5e6d36",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/07_Ariadne_ENH-E11_G01_test_instruction.md",
+      "classification": "OWN_GATE",
+      "old": "24f9ab79976af80702b45d83556ed07adfc7522f",
+      "old_actual": "24f9ab79976af80702b45d83556ed07adfc7522f",
+      "frozen": "aec107e27c8a17e550b96c25b6b1a2ab6eabc38a",
+      "head": "aec107e27c8a17e550b96c25b6b1a2ab6eabc38a",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G10/06_Ariadne_ENH-E11_G10_implementation_instruction.md",
+      "classification": "DEFERRED_OTHER_GATE",
+      "old": "726428735dc60f7fecdc78558ddee3ec90b156c9",
+      "old_actual": "726428735dc60f7fecdc78558ddee3ec90b156c9",
+      "frozen": "db9260ed037e75a612dee1cbd6770a2f556f9576",
+      "head": "db9260ed037e75a612dee1cbd6770a2f556f9576",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G10/06_G10_P00_work_package_plan.md",
+      "classification": "DEFERRED_OTHER_GATE",
+      "old": "60efa15279e18f70b8b7edd3562fd3ac2743ba14",
+      "old_actual": "60efa15279e18f70b8b7edd3562fd3ac2743ba14",
+      "frozen": "1833f11d88cbe541104c168a44b90b31144620d3",
+      "head": "1833f11d88cbe541104c168a44b90b31144620d3",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G10/06_G10_P05_compatibility_evidence.md",
+      "classification": "DEFERRED_OTHER_GATE",
+      "old": "1011dc5c3e88650ff0f284c773f83b2165f0febb",
+      "old_actual": "1011dc5c3e88650ff0f284c773f83b2165f0febb",
+      "frozen": "6bf1bf7533b546b5e7b2f38dd9ab8d26e4dff04b",
+      "head": "6bf1bf7533b546b5e7b2f38dd9ab8d26e4dff04b",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G10/07_Ariadne_ENH-E11_G10_test_instruction.md",
+      "classification": "DEFERRED_OTHER_GATE",
+      "old": "d66b5fee696e3f5ced16e7b98ca524e2e2de8f84",
+      "old_actual": "d66b5fee696e3f5ced16e7b98ca524e2e2de8f84",
+      "frozen": "fcc36ff9efef12d04d357758133fb860f0295110",
+      "head": "fcc36ff9efef12d04d357758133fb860f0295110",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/00_variable_conventions.md",
+      "classification": "COMMON_SHARED",
+      "old": "1f2f7ff214d70317a4860e21051f1396f6f16429",
+      "old_actual": "1f2f7ff214d70317a4860e21051f1396f6f16429",
+      "frozen": "f0108928164753fa3966e51d79a2646c631a5ed5",
+      "head": "f0108928164753fa3966e51d79a2646c631a5ed5",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/10_normal_execution_01_single_execution_coding_agent_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "200e2d06415ec8b5b8438223ea925ca3098b84e9",
+      "old_actual": "200e2d06415ec8b5b8438223ea925ca3098b84e9",
+      "frozen": "a129ce0eabfbff994160aff01aeb492550e3f1eb",
+      "head": "a129ce0eabfbff994160aff01aeb492550e3f1eb",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/10_normal_execution_02_work_package_coding_agent_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "65f7577338a4ff626b1624d1573418575e1750c9",
+      "old_actual": "65f7577338a4ff626b1624d1573418575e1750c9",
+      "frozen": "6e67b4bbddae8603aa3206fd7b1f4ce41f113a43",
+      "head": "6e67b4bbddae8603aa3206fd7b1f4ce41f113a43",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/20_candidate_assembly_01_work_package_candidate_assembly_agent_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "dfd1bc16a52ed722b6c12d03b04cdc7d5346e65b",
+      "old_actual": "dfd1bc16a52ed722b6c12d03b04cdc7d5346e65b",
+      "frozen": "fabb3543dd44700a4acab2dad6b702bda7ae25b0",
+      "head": "fabb3543dd44700a4acab2dad6b702bda7ae25b0",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/30_independent_verification_01_test_agent_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "a4ee15adc7721c30a22fa304d928fb097aef01f6",
+      "old_actual": "a4ee15adc7721c30a22fa304d928fb097aef01f6",
+      "frozen": "a11b50c672d7488c255dcbc972dd661637a75f4f",
+      "head": "a11b50c672d7488c255dcbc972dd661637a75f4f",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/40_fail_remediation_01_fail_rework_coding_agent_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "b6773d14669f4f370488a77762f286be6a3fd990",
+      "old_actual": "b6773d14669f4f370488a77762f286be6a3fd990",
+      "frozen": "d20dead414e2f80f7a5dd7bf7bea8d497ac8ec0f",
+      "head": "d20dead414e2f80f7a5dd7bf7bea8d497ac8ec0f",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/40_operator_workflows/agent_entry_prompts/50_orchestration_01_gate_orchestrator_prompt.md",
+      "classification": "COMMON_SHARED",
+      "old": "1a9e1496489421cb31c7bab96dc252a4acca8e8a",
+      "old_actual": "1a9e1496489421cb31c7bab96dc252a4acca8e8a",
+      "frozen": "44d3cc83ce50c34b2d52d09b98a7477a4a7461c3",
+      "head": "44d3cc83ce50c34b2d52d09b98a7477a4a7461c3",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_commit_marker_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "234012ee95a2dc2dcb5d27b404e88f2c7ab7bd65",
+      "old_actual": "234012ee95a2dc2dcb5d27b404e88f2c7ab7bd65",
+      "frozen": "234012ee95a2dc2dcb5d27b404e88f2c7ab7bd65",
+      "head": "234012ee95a2dc2dcb5d27b404e88f2c7ab7bd65",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_effect_result_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "164c8831cc2789b3419be408de3fd2b23560fa51",
+      "old_actual": "164c8831cc2789b3419be408de3fd2b23560fa51",
+      "frozen": "164c8831cc2789b3419be408de3fd2b23560fa51",
+      "head": "164c8831cc2789b3419be408de3fd2b23560fa51",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_graph_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "9632f54398112649631fc8b253a09728c2f93d22",
+      "old_actual": "9632f54398112649631fc8b253a09728c2f93d22",
+      "frozen": "028ccacc8ecce79af3dd4e7916d0eb869968c6c9",
+      "head": "028ccacc8ecce79af3dd4e7916d0eb869968c6c9",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_manifest_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "db708ddd8367ec56a3c9010a824a7cd3e0b769c1",
+      "old_actual": "db708ddd8367ec56a3c9010a824a7cd3e0b769c1",
+      "frozen": "db708ddd8367ec56a3c9010a824a7cd3e0b769c1",
+      "head": "db708ddd8367ec56a3c9010a824a7cd3e0b769c1",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_status_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "2e4786b965a3e6dabec9e44f49475c5ef31c1e0d",
+      "old_actual": "2e4786b965a3e6dabec9e44f49475c5ef31c1e0d",
+      "frozen": "2e4786b965a3e6dabec9e44f49475c5ef31c1e0d",
+      "head": "2e4786b965a3e6dabec9e44f49475c5ef31c1e0d",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_local_study_v1.schema.json",
+      "classification": "COMMON_SHARED",
+      "old": "5ab955acbc6dc5462f3147071bbb61cb09877ceb",
+      "old_actual": "5ab955acbc6dc5462f3147071bbb61cb09877ceb",
+      "frozen": "5ab955acbc6dc5462f3147071bbb61cb09877ceb",
+      "head": "5ab955acbc6dc5462f3147071bbb61cb09877ceb",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_00_overall_RD.md",
+      "classification": "COMMON_SHARED",
+      "old": "3f0228fa78335fa049971a53fb3c840ade53157a",
+      "old_actual": "3f0228fa78335fa049971a53fb3c840ade53157a",
+      "frozen": "3f0228fa78335fa049971a53fb3c840ade53157a",
+      "head": "3f0228fa78335fa049971a53fb3c840ade53157a",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_01_business_capabilities.md",
+      "classification": "COMMON_SHARED",
+      "old": "86ed2aa6f35a8911b5690d576e0f7f966cc2b87c",
+      "old_actual": "86ed2aa6f35a8911b5690d576e0f7f966cc2b87c",
+      "frozen": "86ed2aa6f35a8911b5690d576e0f7f966cc2b87c",
+      "head": "86ed2aa6f35a8911b5690d576e0f7f966cc2b87c",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_02_use_cases_e2e.md",
+      "classification": "COMMON_SHARED",
+      "old": "cd6347c6ed52f8d0824ae4c0e331b1a60618f931",
+      "old_actual": "cd6347c6ed52f8d0824ae4c0e331b1a60618f931",
+      "frozen": "cd6347c6ed52f8d0824ae4c0e331b1a60618f931",
+      "head": "cd6347c6ed52f8d0824ae4c0e331b1a60618f931",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_10_fr_project_context_data.md",
+      "classification": "COMMON_SHARED",
+      "old": "08a1b8a4ae6cf32585e533e8b318625331d97ee8",
+      "old_actual": "08a1b8a4ae6cf32585e533e8b318625331d97ee8",
+      "frozen": "08a1b8a4ae6cf32585e533e8b318625331d97ee8",
+      "head": "08a1b8a4ae6cf32585e533e8b318625331d97ee8",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_11_fr_exploratory.md",
+      "classification": "COMMON_SHARED",
+      "old": "4dd573a8992d8fbaeaca3cb12767d058a3c8b3af",
+      "old_actual": "4dd573a8992d8fbaeaca3cb12767d058a3c8b3af",
+      "frozen": "4dd573a8992d8fbaeaca3cb12767d058a3c8b3af",
+      "head": "4dd573a8992d8fbaeaca3cb12767d058a3c8b3af",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_13_fr_causal.md",
+      "classification": "COMMON_SHARED",
+      "old": "4a8443e85639bcc2fe62ed0abbf1950c6c58350c",
+      "old_actual": "4a8443e85639bcc2fe62ed0abbf1950c6c58350c",
+      "frozen": "4a8443e85639bcc2fe62ed0abbf1950c6c58350c",
+      "head": "4a8443e85639bcc2fe62ed0abbf1950c6c58350c",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_14_fr_workflow_execution.md",
+      "classification": "COMMON_SHARED",
+      "old": "68e28c5fed65655187ac14e2086936edd4f28bf8",
+      "old_actual": "68e28c5fed65655187ac14e2086936edd4f28bf8",
+      "frozen": "68e28c5fed65655187ac14e2086936edd4f28bf8",
+      "head": "68e28c5fed65655187ac14e2086936edd4f28bf8",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_15_fr_results_lineage.md",
+      "classification": "COMMON_SHARED",
+      "old": "31692db6ae310207a9ffd77fb1467abd38c1944d",
+      "old_actual": "31692db6ae310207a9ffd77fb1467abd38c1944d",
+      "frozen": "31692db6ae310207a9ffd77fb1467abd38c1944d",
+      "head": "31692db6ae310207a9ffd77fb1467abd38c1944d",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_17_fr_api_cli.md",
+      "classification": "COMMON_SHARED",
+      "old": "957b1775a33b66e4c270feca2334fc5fb75f9d73",
+      "old_actual": "957b1775a33b66e4c270feca2334fc5fb75f9d73",
+      "frozen": "d10639f42bfd79401e60d0627c4c8a4418951595",
+      "head": "d10639f42bfd79401e60d0627c4c8a4418951595",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_18_fr_security_operations.md",
+      "classification": "COMMON_SHARED",
+      "old": "b3dcffaf83ac1f10f48130f1ecd331a42135c988",
+      "old_actual": "b3dcffaf83ac1f10f48130f1ecd331a42135c988",
+      "frozen": "b3dcffaf83ac1f10f48130f1ecd331a42135c988",
+      "head": "b3dcffaf83ac1f10f48130f1ecd331a42135c988",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_20_nfr_reproducibility.md",
+      "classification": "COMMON_SHARED",
+      "old": "4079ad4365150d7f4894fe88fe75a233da77eb0d",
+      "old_actual": "4079ad4365150d7f4894fe88fe75a233da77eb0d",
+      "frozen": "f24201c7a9d6f03f7c34a8c3ddfa60c99ec33b6e",
+      "head": "f24201c7a9d6f03f7c34a8c3ddfa60c99ec33b6e",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_21_nfr_reliability_performance.md",
+      "classification": "COMMON_SHARED",
+      "old": "95aacf593e823acf8f4bac803baf5082b13a00a6",
+      "old_actual": "95aacf593e823acf8f4bac803baf5082b13a00a6",
+      "frozen": "76866444f10dadea6c77599e7c5cb89c5df55d36",
+      "head": "76866444f10dadea6c77599e7c5cb89c5df55d36",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_22_nfr_security_compatibility.md",
+      "classification": "COMMON_SHARED",
+      "old": "744e55f3054e0dd99ec96bfc5d62bed3f84cc0b8",
+      "old_actual": "744e55f3054e0dd99ec96bfc5d62bed3f84cc0b8",
+      "frozen": "cdb77996d4c4375642393c4a1db78b2a2c493ef1",
+      "head": "cdb77996d4c4375642393c4a1db78b2a2c493ef1",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_30_ar_scientific_integrity.md",
+      "classification": "COMMON_SHARED",
+      "old": "c6764af810f6ecb5b364b213fd514ea9792f7cb8",
+      "old_actual": "c6764af810f6ecb5b364b213fd514ea9792f7cb8",
+      "frozen": "c6764af810f6ecb5b364b213fd514ea9792f7cb8",
+      "head": "c6764af810f6ecb5b364b213fd514ea9792f7cb8",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_31_ar_estimand_inference.md",
+      "classification": "COMMON_SHARED",
+      "old": "b0eec9c53bac7735034192d93aef3f178e0ca5b4",
+      "old_actual": "b0eec9c53bac7735034192d93aef3f178e0ca5b4",
+      "frozen": "b0eec9c53bac7735034192d93aef3f178e0ca5b4",
+      "head": "b0eec9c53bac7735034192d93aef3f178e0ca5b4",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_32_scientific_method_scope.md",
+      "classification": "COMMON_SHARED",
+      "old": "fc2ae07bf7f35a375c0c4ec42194dd202e27fd5b",
+      "old_actual": "fc2ae07bf7f35a375c0c4ec42194dd202e27fd5b",
+      "frozen": "fc2ae07bf7f35a375c0c4ec42194dd202e27fd5b",
+      "head": "fc2ae07bf7f35a375c0c4ec42194dd202e27fd5b",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_40_state_lifecycle.md",
+      "classification": "COMMON_SHARED",
+      "old": "d2adcd4fb430ea98e3aa54e9ef3d9c386bc2641a",
+      "old_actual": "d2adcd4fb430ea98e3aa54e9ef3d9c386bc2641a",
+      "frozen": "d2adcd4fb430ea98e3aa54e9ef3d9c386bc2641a",
+      "head": "d2adcd4fb430ea98e3aa54e9ef3d9c386bc2641a",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_50_authorization_retention.md",
+      "classification": "COMMON_SHARED",
+      "old": "7d2cbc6f54af0352ce81a2fc3ae8af5eb5519295",
+      "old_actual": "7d2cbc6f54af0352ce81a2fc3ae8af5eb5519295",
+      "frozen": "7d2cbc6f54af0352ce81a2fc3ae8af5eb5519295",
+      "head": "7d2cbc6f54af0352ce81a2fc3ae8af5eb5519295",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_90_scope_exclusions.md",
+      "classification": "COMMON_SHARED",
+      "old": "ebddd59ff3bbf00118a1d28f4bd51ce979067fea",
+      "old_actual": "ebddd59ff3bbf00118a1d28f4bd51ce979067fea",
+      "frozen": "ebddd59ff3bbf00118a1d28f4bd51ce979067fea",
+      "head": "ebddd59ff3bbf00118a1d28f4bd51ce979067fea",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/10_requirements_definition/10_91_acceptance_conditions.md",
+      "classification": "COMMON_SHARED",
+      "old": "49782237028fb7810602b3d0f105ce8bd07dec7d",
+      "old_actual": "49782237028fb7810602b3d0f105ce8bd07dec7d",
+      "frozen": "0f6b35a62717ed31d3cf3ba49f2fdc9135646fc0",
+      "head": "0f6b35a62717ed31d3cf3ba49f2fdc9135646fc0",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_00_overall_BD.md",
+      "classification": "COMMON_SHARED",
+      "old": "a12fe91dd516d2a8bbfc63ff118b0a80621a04bd",
+      "old_actual": "a12fe91dd516d2a8bbfc63ff118b0a80621a04bd",
+      "frozen": "a12fe91dd516d2a8bbfc63ff118b0a80621a04bd",
+      "head": "a12fe91dd516d2a8bbfc63ff118b0a80621a04bd",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_04_workflow_core.md",
+      "classification": "COMMON_SHARED",
+      "old": "0b457138debf92f0c3e971f9ca3560b795d791b6",
+      "old_actual": "0b457138debf92f0c3e971f9ca3560b795d791b6",
+      "frozen": "0b457138debf92f0c3e971f9ca3560b795d791b6",
+      "head": "0b457138debf92f0c3e971f9ca3560b795d791b6",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_06_family_causal.md",
+      "classification": "COMMON_SHARED",
+      "old": "f6c1a0b45db222c15ef8e658cf3d46e53e0762f7",
+      "old_actual": "f6c1a0b45db222c15ef8e658cf3d46e53e0762f7",
+      "frozen": "b189133e94375ee6f6cbebc567ee210f92c7253e",
+      "head": "b189133e94375ee6f6cbebc567ee210f92c7253e",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_08_validation_architecture.md",
+      "classification": "COMMON_SHARED",
+      "old": "128f3d4d1ddc74153cf3d56f079b36695e3b4098",
+      "old_actual": "128f3d4d1ddc74153cf3d56f079b36695e3b4098",
+      "frozen": "128f3d4d1ddc74153cf3d56f079b36695e3b4098",
+      "head": "128f3d4d1ddc74153cf3d56f079b36695e3b4098",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_09_results_artifacts_lineage.md",
+      "classification": "COMMON_SHARED",
+      "old": "9da97e394e1acfe26bc32fe114bf7435fd96a420",
+      "old_actual": "9da97e394e1acfe26bc32fe114bf7435fd96a420",
+      "frozen": "2ad5e0de9d067314ebce3cd213865373befb6a56",
+      "head": "2ad5e0de9d067314ebce3cd213865373befb6a56",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_12_security.md",
+      "classification": "COMMON_SHARED",
+      "old": "6c78e829adde1e70c25dd5ae2615c2ceff83e1fb",
+      "old_actual": "6c78e829adde1e70c25dd5ae2615c2ceff83e1fb",
+      "frozen": "ff23494eaebc0db13b405babf74893a814961ed5",
+      "head": "ff23494eaebc0db13b405babf74893a814961ed5",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_13_deployment.md",
+      "classification": "COMMON_SHARED",
+      "old": "17bd00fb81ac58484c903c50769e14054b1a0bd2",
+      "old_actual": "17bd00fb81ac58484c903c50769e14054b1a0bd2",
+      "frozen": "17bd00fb81ac58484c903c50769e14054b1a0bd2",
+      "head": "17bd00fb81ac58484c903c50769e14054b1a0bd2",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_14_failure_model.md",
+      "classification": "COMMON_SHARED",
+      "old": "b4746c6279aff5a436b557fe03007e06f452e60c",
+      "old_actual": "b4746c6279aff5a436b557fe03007e06f452e60c",
+      "frozen": "b4746c6279aff5a436b557fe03007e06f452e60c",
+      "head": "b4746c6279aff5a436b557fe03007e06f452e60c",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_15_schema_dependency.md",
+      "classification": "COMMON_SHARED",
+      "old": "a66ed2264271dad10209d5801485c75cbd475b99",
+      "old_actual": "a66ed2264271dad10209d5801485c75cbd475b99",
+      "frozen": "91d61d6ab46e1edf27a8447781ce31bf10f32fc1",
+      "head": "91d61d6ab46e1edf27a8447781ce31bf10f32fc1",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_16_test_architecture.md",
+      "classification": "COMMON_SHARED",
+      "old": "3e2ded82e52bed3b80dfc09a18396c1fa76cf101",
+      "old_actual": "3e2ded82e52bed3b80dfc09a18396c1fa76cf101",
+      "frozen": "3e2ded82e52bed3b80dfc09a18396c1fa76cf101",
+      "head": "3e2ded82e52bed3b80dfc09a18396c1fa76cf101",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/22_product_basic_design/22_17_stage_contents.md",
+      "classification": "COMMON_SHARED",
+      "old": "b878ffe3c0193a7d5d703ef5e2aa4fba17daa4dd",
+      "old_actual": "b878ffe3c0193a7d5d703ef5e2aa4fba17daa4dd",
+      "frozen": "b878ffe3c0193a7d5d703ef5e2aa4fba17daa4dd",
+      "head": "b878ffe3c0193a7d5d703ef5e2aa4fba17daa4dd",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_00_overall_IF.md",
+      "classification": "COMMON_SHARED",
+      "old": "4cd14d2a80c8c5861b4789b134f381134b58de08",
+      "old_actual": "4cd14d2a80c8c5861b4789b134f381134b58de08",
+      "frozen": "4cd14d2a80c8c5861b4789b134f381134b58de08",
+      "head": "4cd14d2a80c8c5861b4789b134f381134b58de08",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_01_common_conventions.md",
+      "classification": "COMMON_SHARED",
+      "old": "2812cb125faadd514a06e7013c9acee351446cbf",
+      "old_actual": "2812cb125faadd514a06e7013c9acee351446cbf",
+      "frozen": "2812cb125faadd514a06e7013c9acee351446cbf",
+      "head": "2812cb125faadd514a06e7013c9acee351446cbf",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_40_cli_library.md",
+      "classification": "COMMON_SHARED",
+      "old": "ff35cb281f65859cc3e2ba3f7a3b8766a664dc84",
+      "old_actual": "ff35cb281f65859cc3e2ba3f7a3b8766a664dc84",
+      "frozen": "ff35cb281f65859cc3e2ba3f7a3b8766a664dc84",
+      "head": "ff35cb281f65859cc3e2ba3f7a3b8766a664dc84",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_41_cli_scientific_ports.md",
+      "classification": "COMMON_SHARED",
+      "old": "36386f284d9ebd8d14227d993dd135ba19be921a",
+      "old_actual": "36386f284d9ebd8d14227d993dd135ba19be921a",
+      "frozen": "100e8af5529272c0d970b6abf93e24099ee8ebe5",
+      "head": "100e8af5529272c0d970b6abf93e24099ee8ebe5",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_42_local_result_manifest_artifact.md",
+      "classification": "COMMON_SHARED",
+      "old": "ecee344beec6a609b03b43f50175fc596d08904f",
+      "old_actual": "ecee344beec6a609b03b43f50175fc596d08904f",
+      "frozen": "82fa24f36b6ee093c2f7fcbbfc1efb5ccdcca497",
+      "head": "82fa24f36b6ee093c2f7fcbbfc1efb5ccdcca497",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_50_error_contract.md",
+      "classification": "COMMON_SHARED",
+      "old": "e112d75dbe49828a1e6fa114f4c33b3fd3b846a8",
+      "old_actual": "e112d75dbe49828a1e6fa114f4c33b3fd3b846a8",
+      "frozen": "e112d75dbe49828a1e6fa114f4c33b3fd3b846a8",
+      "head": "e112d75dbe49828a1e6fa114f4c33b3fd3b846a8",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_51_idempotency_contract.md",
+      "classification": "COMMON_SHARED",
+      "old": "67922930357d01c55a7717b0eb389581ad3c6dd2",
+      "old_actual": "67922930357d01c55a7717b0eb389581ad3c6dd2",
+      "frozen": "67922930357d01c55a7717b0eb389581ad3c6dd2",
+      "head": "67922930357d01c55a7717b0eb389581ad3c6dd2",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_52_versioning_compatibility.md",
+      "classification": "COMMON_SHARED",
+      "old": "26bf0a916535435c28d7bf02ce31c69ba52a9829",
+      "old_actual": "26bf0a916535435c28d7bf02ce31c69ba52a9829",
+      "frozen": "26bf0a916535435c28d7bf02ce31c69ba52a9829",
+      "head": "26bf0a916535435c28d7bf02ce31c69ba52a9829",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/23_90_interface_verification.md",
+      "classification": "COMMON_SHARED",
+      "old": "4f0e51212c7dc859f6a255e20e26b2b65a09d605",
+      "old_actual": "4f0e51212c7dc859f6a255e20e26b2b65a09d605",
+      "frozen": "4f0e51212c7dc859f6a255e20e26b2b65a09d605",
+      "head": "4f0e51212c7dc859f6a255e20e26b2b65a09d605",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_00_overall_DD.md",
+      "classification": "COMMON_SHARED",
+      "old": "5fed1206165bc1ac8b2b0679b9289d43e4af3b32",
+      "old_actual": "5fed1206165bc1ac8b2b0679b9289d43e4af3b32",
+      "frozen": "5fed1206165bc1ac8b2b0679b9289d43e4af3b32",
+      "head": "5fed1206165bc1ac8b2b0679b9289d43e4af3b32",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_10_domain_resources.md",
+      "classification": "COMMON_SHARED",
+      "old": "877946170e18e6f73f6e8b3e98c4663e23740444",
+      "old_actual": "877946170e18e6f73f6e8b3e98c4663e23740444",
+      "frozen": "877946170e18e6f73f6e8b3e98c4663e23740444",
+      "head": "877946170e18e6f73f6e8b3e98c4663e23740444",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_11_schema_canonicalization.md",
+      "classification": "COMMON_SHARED",
+      "old": "f7b303e9878209ed2567e9261034e899f0ac03d0",
+      "old_actual": "f7b303e9878209ed2567e9261034e899f0ac03d0",
+      "frozen": "f7b303e9878209ed2567e9261034e899f0ac03d0",
+      "head": "f7b303e9878209ed2567e9261034e899f0ac03d0",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_20_planning_validation.md",
+      "classification": "COMMON_SHARED",
+      "old": "b3c4ada49ba9a6774632833cdd3fa0b8d284c8a1",
+      "old_actual": "b3c4ada49ba9a6774632833cdd3fa0b8d284c8a1",
+      "frozen": "b3c4ada49ba9a6774632833cdd3fa0b8d284c8a1",
+      "head": "b3c4ada49ba9a6774632833cdd3fa0b8d284c8a1",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_21_execution_runtime.md",
+      "classification": "COMMON_SHARED",
+      "old": "6381b2d6a844d40b63954c3b37aea2df7dae1a46",
+      "old_actual": "6381b2d6a844d40b63954c3b37aea2df7dae1a46",
+      "frozen": "6381b2d6a844d40b63954c3b37aea2df7dae1a46",
+      "head": "6381b2d6a844d40b63954c3b37aea2df7dae1a46",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_31_causal_setup_discovery.md",
+      "classification": "COMMON_SHARED",
+      "old": "6ac747b0d38e93564b39b56d699aa725cf420e29",
+      "old_actual": "6ac747b0d38e93564b39b56d699aa725cf420e29",
+      "frozen": "6ac747b0d38e93564b39b56d699aa725cf420e29",
+      "head": "6ac747b0d38e93564b39b56d699aa725cf420e29",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_42_results_lineage.md",
+      "classification": "COMMON_SHARED",
+      "old": "8fecbc6fdcb8213a733c1fbfb98cd6eb59e122c3",
+      "old_actual": "8fecbc6fdcb8213a733c1fbfb98cd6eb59e122c3",
+      "frozen": "8fecbc6fdcb8213a733c1fbfb98cd6eb59e122c3",
+      "head": "8fecbc6fdcb8213a733c1fbfb98cd6eb59e122c3",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_43_operation_availability.md",
+      "classification": "COMMON_SHARED",
+      "old": "da4081efd5c516085f55d23f2f312b4d81c7acf3",
+      "old_actual": "da4081efd5c516085f55d23f2f312b4d81c7acf3",
+      "frozen": "da4081efd5c516085f55d23f2f312b4d81c7acf3",
+      "head": "da4081efd5c516085f55d23f2f312b4d81c7acf3",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_50_persistence_artifacts.md",
+      "classification": "COMMON_SHARED",
+      "old": "dd5511634779f8dab52468c985fb3da7c38ab265",
+      "old_actual": "dd5511634779f8dab52468c985fb3da7c38ab265",
+      "frozen": "dd5511634779f8dab52468c985fb3da7c38ab265",
+      "head": "dd5511634779f8dab52468c985fb3da7c38ab265",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_51_security.md",
+      "classification": "COMMON_SHARED",
+      "old": "fa51e1d05b03d2b5cb76e7815e5bfa42e265aa6e",
+      "old_actual": "fa51e1d05b03d2b5cb76e7815e5bfa42e265aa6e",
+      "frozen": "fa51e1d05b03d2b5cb76e7815e5bfa42e265aa6e",
+      "head": "fa51e1d05b03d2b5cb76e7815e5bfa42e265aa6e",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_52_failure_handling.md",
+      "classification": "COMMON_SHARED",
+      "old": "3f37c697d8ae4c96f6a0ba00c408bc8343585430",
+      "old_actual": "3f37c697d8ae4c96f6a0ba00c408bc8343585430",
+      "frozen": "3f37c697d8ae4c96f6a0ba00c408bc8343585430",
+      "head": "3f37c697d8ae4c96f6a0ba00c408bc8343585430",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_60_cli_adapters.md",
+      "classification": "COMMON_SHARED",
+      "old": "1a1528666feb1228591fa4d22e1c097dcc74c9ac",
+      "old_actual": "1a1528666feb1228591fa4d22e1c097dcc74c9ac",
+      "frozen": "1a1528666feb1228591fa4d22e1c097dcc74c9ac",
+      "head": "1a1528666feb1228591fa4d22e1c097dcc74c9ac",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_61_causal_domain_ports.md",
+      "classification": "COMMON_SHARED",
+      "old": "d9915aa35e18d081dcb9e97e49e910d421ab1890",
+      "old_actual": "d9915aa35e18d081dcb9e97e49e910d421ab1890",
+      "frozen": "66d08c3287591ab74bddcec164643194e4949dc8",
+      "head": "66d08c3287591ab74bddcec164643194e4949dc8",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_62_local_execution_publication.md",
+      "classification": "COMMON_SHARED",
+      "old": "f27c1a53791c4485a87ded9e4d52f71d1adee89e",
+      "old_actual": "f27c1a53791c4485a87ded9e4d52f71d1adee89e",
+      "frozen": "3d9ef56c42d21b703b3a75aa058bdb1d7f3d8453",
+      "head": "3d9ef56c42d21b703b3a75aa058bdb1d7f3d8453",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_63_causal_method_adapters.md",
+      "classification": "COMMON_SHARED",
+      "old": "28224014a8c6d84c13d0a5d95c326bdc8df43162",
+      "old_actual": "28224014a8c6d84c13d0a5d95c326bdc8df43162",
+      "frozen": "5b63b22bea067be70f9dceb3496c1cbe3ea09d3f",
+      "head": "5b63b22bea067be70f9dceb3496c1cbe3ea09d3f",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_90_verification_traceability.md",
+      "classification": "COMMON_SHARED",
+      "old": "d5813e46184f059ca85462bf16ff083ce1e7edba",
+      "old_actual": "d5813e46184f059ca85462bf16ff083ce1e7edba",
+      "frozen": "d5813e46184f059ca85462bf16ff083ce1e7edba",
+      "head": "d5813e46184f059ca85462bf16ff083ce1e7edba",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_g01_fci_method_config_v1.schema.json",
+      "classification": "IMPACT_SAMPLE",
+      "old": "dd3e29c492bfe46728fbcc784d02f8d945a18a97",
+      "old_actual": "dd3e29c492bfe46728fbcc784d02f8d945a18a97",
+      "frozen": "dd3e29c492bfe46728fbcc784d02f8d945a18a97",
+      "head": "dd3e29c492bfe46728fbcc784d02f8d945a18a97",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_p1_m06_fci_design_profile_v1.schema.json",
+      "classification": "OWN_GATE",
+      "old": "27b5d6f69f4576a4a8ffcabba932231655463966",
+      "old_actual": "27b5d6f69f4576a4a8ffcabba932231655463966",
+      "frozen": "5d97eb7e1238cce589575628a6249b58d3cb1055",
+      "head": "5d97eb7e1238cce589575628a6249b58d3cb1055",
+      "relation": "changed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_p1_m06_fci_method_config_v1.schema.json",
+      "classification": "OWN_GATE",
+      "old": "c06f35852cfa98473f9939846060b4e40d47dc1d",
+      "old_actual": "c06f35852cfa98473f9939846060b4e40d47dc1d",
+      "frozen": "c06f35852cfa98473f9939846060b4e40d47dc1d",
+      "head": "c06f35852cfa98473f9939846060b4e40d47dc1d",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_p1_m06_fci_question_profile_v1.schema.json",
+      "classification": "OWN_GATE",
+      "old": "ebda44d44fdf673e1ea5d35213a3d6ade66330cd",
+      "old_actual": "ebda44d44fdf673e1ea5d35213a3d6ade66330cd",
+      "frozen": "ebda44d44fdf673e1ea5d35213a3d6ade66330cd",
+      "head": "ebda44d44fdf673e1ea5d35213a3d6ade66330cd",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/method_profiles/e11_method_output_descriptor_catalog_v1.json",
+      "classification": "IMPACT_SAMPLE",
+      "old": "ff5cd4e9bbc4b7b26ff54e9bee5a43837a0eb8b8",
+      "old_actual": "ff5cd4e9bbc4b7b26ff54e9bee5a43837a0eb8b8",
+      "frozen": "ff5cd4e9bbc4b7b26ff54e9bee5a43837a0eb8b8",
+      "head": "ff5cd4e9bbc4b7b26ff54e9bee5a43837a0eb8b8",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/method_profiles/e11_method_profile_dispatch_registry_draft1.json",
+      "classification": "IMPACT_SAMPLE",
+      "old": "77d1a538a0a0aec7cfca0fa4d345ac14245d1419",
+      "old_actual": "77d1a538a0a0aec7cfca0fa4d345ac14245d1419",
+      "frozen": "77d1a538a0a0aec7cfca0fa4d345ac14245d1419",
+      "head": "77d1a538a0a0aec7cfca0fa4d345ac14245d1419",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/combined_review/independent_science_acceptance_registry_draft1.json",
+      "classification": "IMPACT_SAMPLE",
+      "old": "b2ee1d6b8a805d660165ec374abf7e10cf4c244c",
+      "old_actual": "b2ee1d6b8a805d660165ec374abf7e10cf4c244c",
+      "frozen": "b2ee1d6b8a805d660165ec374abf7e10cf4c244c",
+      "head": "b2ee1d6b8a805d660165ec374abf7e10cf4c244c",
+      "relation": "same"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/combined_review/154_20261122_s05_b05_41_method_metric_matrix.md",
+      "classification": "IMPACT_SAMPLE",
+      "old": "6881633c7cd27b9fec7c1d37947b46ef01c5401a",
+      "old_actual": "6881633c7cd27b9fec7c1d37947b46ef01c5401a",
+      "frozen": "6881633c7cd27b9fec7c1d37947b46ef01c5401a",
+      "head": "6881633c7cd27b9fec7c1d37947b46ef01c5401a",
+      "relation": "same"
+    }
+  ],
+  "closure_extensions": [
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/21_logical_data_design/21_00_overall_LDD.md",
+      "frozen": "280aa3c0270c79714635cd8ad1a86f61c01aeb9c",
+      "historical_implementation": "280aa3c0270c79714635cd8ad1a86f61c01aeb9c",
+      "candidate": "280aa3c0270c79714635cd8ad1a86f61c01aeb9c"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/21_logical_data_design/21_23_value_execution_snapshot.md",
+      "frozen": "3bb4a7de4b2285db23c4ab9020806bdaecec998c",
+      "historical_implementation": "3bb4a7de4b2285db23c4ab9020806bdaecec998c",
+      "candidate": "3bb4a7de4b2285db23c4ab9020806bdaecec998c"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/21_logical_data_design/21_40_integrity_constraints.md",
+      "frozen": "234117992798f8d05751edfa82d97a1ac6dc5e92",
+      "historical_implementation": "234117992798f8d05751edfa82d97a1ac6dc5e92",
+      "candidate": "234117992798f8d05751edfa82d97a1ac6dc5e92"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/21_logical_data_design/21_41_scientific_data_constraints.md",
+      "frozen": "6c7099fcfaf72c623fc6001970f6875f14befbbd",
+      "historical_implementation": "6c7099fcfaf72c623fc6001970f6875f14befbbd",
+      "candidate": "6c7099fcfaf72c623fc6001970f6875f14befbbd"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/e11_jcs_golden_vectors.json",
+      "frozen": "23246fa6f05e62e6dd430c077cf9a221063d996d",
+      "historical_implementation": "23246fa6f05e62e6dd430c077cf9a221063d996d",
+      "candidate": "23246fa6f05e62e6dd430c077cf9a221063d996d"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/23_api_interface_design/schema_drafts/internal_scientific/e11_g01_discover_negative_diagnostics_draft1.schema.json",
+      "frozen": "980afc1068951fde3714a6150f7f4ea97458c1cd",
+      "historical_implementation": "980afc1068951fde3714a6150f7f4ea97458c1cd",
+      "candidate": "980afc1068951fde3714a6150f7f4ea97458c1cd"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-ACCEPTANCE-001_Gate_Contract_Amendment.md",
+      "frozen": "80657e93365f1275a925c03a91ced12a77c5a28a",
+      "historical_implementation": null,
+      "candidate": null
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-001_Gate_Contract_Amendment.md",
+      "frozen": "004a421147bd9f9ccd5d63b5fb4c78a8b5205509",
+      "historical_implementation": "004a421147bd9f9ccd5d63b5fb4c78a8b5205509",
+      "candidate": "004a421147bd9f9ccd5d63b5fb4c78a8b5205509"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-002_Gate_Contract_Amendment.md",
+      "frozen": "90438c6fc11c81d161e538995c25ed3d7700294e",
+      "historical_implementation": "90438c6fc11c81d161e538995c25ed3d7700294e",
+      "candidate": "90438c6fc11c81d161e538995c25ed3d7700294e"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-001_Gate_Contract_Amendment.md",
+      "frozen": "3f466e6d69eb4a452b9e1078dc11ff5438ca9fee",
+      "historical_implementation": "3f466e6d69eb4a452b9e1078dc11ff5438ca9fee",
+      "candidate": "3f466e6d69eb4a452b9e1078dc11ff5438ca9fee"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-002_Gate_Contract_Amendment.md",
+      "frozen": "4bbf972cf152b5182343279eb393878e3d31e316",
+      "historical_implementation": "4bbf972cf152b5182343279eb393878e3d31e316",
+      "candidate": "4bbf972cf152b5182343279eb393878e3d31e316"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-003_Gate_Contract_Amendment.md",
+      "frozen": "c7d6cf5dbcccee7c7eecb3bc0533540328ce4297",
+      "historical_implementation": "c7d6cf5dbcccee7c7eecb3bc0533540328ce4297",
+      "candidate": "c7d6cf5dbcccee7c7eecb3bc0533540328ce4297"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P03-001_Gate_Contract_Amendment.md",
+      "frozen": "57712ec29509fee5cc86e25ae85891c95642b7fd",
+      "historical_implementation": "57712ec29509fee5cc86e25ae85891c95642b7fd",
+      "candidate": "57712ec29509fee5cc86e25ae85891c95642b7fd"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-001_Gate_Contract_Amendment.md",
+      "frozen": "9e7eeaded7e619d62c2156a0c267b6fb92fd16ed",
+      "historical_implementation": "9e7eeaded7e619d62c2156a0c267b6fb92fd16ed",
+      "candidate": "9e7eeaded7e619d62c2156a0c267b6fb92fd16ed"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-002_Gate_Contract_Amendment.md",
+      "frozen": "da611bc8a3396f2449f1075daa9189acc7e9afe1",
+      "historical_implementation": "da611bc8a3396f2449f1075daa9189acc7e9afe1",
+      "candidate": "da611bc8a3396f2449f1075daa9189acc7e9afe1"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-003_Gate_Contract_Amendment.md",
+      "frozen": "072f2a95fef5e7b358b61c708bd36fb9368e772a",
+      "historical_implementation": "072f2a95fef5e7b358b61c708bd36fb9368e772a",
+      "candidate": "072f2a95fef5e7b358b61c708bd36fb9368e772a"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-004_Gate_Contract_Amendment.md",
+      "frozen": "c1c5eaf67dbed134efc1c544b8eb5b05031cc1e4",
+      "historical_implementation": "c1c5eaf67dbed134efc1c544b8eb5b05031cc1e4",
+      "candidate": "c1c5eaf67dbed134efc1c544b8eb5b05031cc1e4"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-001_Gate_Contract_Amendment.md",
+      "frozen": "35d2829ab53226e279750c4c1ad6b4c58adf3c89",
+      "historical_implementation": "35d2829ab53226e279750c4c1ad6b4c58adf3c89",
+      "candidate": "35d2829ab53226e279750c4c1ad6b4c58adf3c89"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-002_Gate_Contract_Amendment.md",
+      "frozen": "1043ea5cf7288acdc46a103422b18083d16426d2",
+      "historical_implementation": "1043ea5cf7288acdc46a103422b18083d16426d2",
+      "candidate": "1043ea5cf7288acdc46a103422b18083d16426d2"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-003_Gate_Contract_Amendment.md",
+      "frozen": "e0633024eeede1a034c2d91bb5808f6de65a3530",
+      "historical_implementation": "e0633024eeede1a034c2d91bb5808f6de65a3530",
+      "candidate": "e0633024eeede1a034c2d91bb5808f6de65a3530"
+    },
+    {
+      "path": "docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-004_Gate_Contract_Amendment.md",
+      "frozen": "c38dd6f6b86e37ae66d9da3bd9ec22822db267c8",
+      "historical_implementation": "c38dd6f6b86e37ae66d9da3bd9ec22822db267c8",
+      "candidate": "c38dd6f6b86e37ae66d9da3bd9ec22822db267c8"
+    }
+  ],
+  "abi_paths": [
+    {
+      "path": "pyproject.toml",
+      "candidate": "85d7609116615f6de96258ba1594d3c53a1f5f3c",
+      "head": "85d7609116615f6de96258ba1594d3c53a1f5f3c"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/local_execution.py",
+      "candidate": "6c492140651a57bce73701c4a2d0af597452a55a",
+      "head": "6c492140651a57bce73701c4a2d0af597452a55a"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/method_registry.py",
+      "candidate": "e0fb31b702364da3e7476601478fa393849d5e6f",
+      "head": "e0fb31b702364da3e7476601478fa393849d5e6f"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/ports/content_ref.py",
+      "candidate": "a783996d86779ce8cd364e710eb546c74d5a035f",
+      "head": "a783996d86779ce8cd364e710eb546c74d5a035f"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/ports/local_io.py",
+      "candidate": "9d772cda68de67ce66c144765222b36df6f5047e",
+      "head": "9d772cda68de67ce66c144765222b36df6f5047e"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/ports/local_privacy.py",
+      "candidate": "8b7e4d70b15c544940050020a3de73031b85b744",
+      "head": "8b7e4d70b15c544940050020a3de73031b85b744"
+    },
+    {
+      "path": "src/ariadne/capabilities/causal/ports/manifest_factory.py",
+      "candidate": "35a14b90400e810ddd30b19bc3438af1fde4e670",
+      "head": "35a14b90400e810ddd30b19bc3438af1fde4e670"
+    },
+    {
+      "path": "src/ariadne/causal/design/study.py",
+      "candidate": "bc229eb8a49613a3b1b95f3f8272626ea8698694",
+      "head": "bc229eb8a49613a3b1b95f3f8272626ea8698694"
+    },
+    {
+      "path": "src/ariadne/causal/discovery/contracts.py",
+      "candidate": "4914c3039e3887854301adc8499fb96b34466796",
+      "head": "4914c3039e3887854301adc8499fb96b34466796"
+    },
+    {
+      "path": "src/ariadne/causal/discovery/graph_evidence.py",
+      "candidate": "9c05722c22cda0da2a55288de07e13d06ace593a",
+      "head": "9c05722c22cda0da2a55288de07e13d06ace593a"
+    },
+    {
+      "path": "src/ariadne/causal/inference/contracts.py",
+      "candidate": "dc88d62eb5a8acb286472d06e8bb15d8e57c4698",
+      "head": "dc88d62eb5a8acb286472d06e8bb15d8e57c4698"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/command.py",
+      "candidate": "465ae7830f3b2d80896c52c3420fde68726839fa",
+      "head": "465ae7830f3b2d80896c52c3420fde68726839fa"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/config_decoder.py",
+      "candidate": "e3fdb8ae8f642c16a4f6660a3480cf1019aad15f",
+      "head": "e3fdb8ae8f642c16a4f6660a3480cf1019aad15f"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/content_io.py",
+      "candidate": "8702cae09dfab478b08317b6c5bda4085cc6cefd",
+      "head": "8702cae09dfab478b08317b6c5bda4085cc6cefd"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/manifest.py",
+      "candidate": "249a1256f1c63fa217ae38d8650acd34cc50ee66",
+      "head": "249a1256f1c63fa217ae38d8650acd34cc50ee66"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/manifest_factory.py",
+      "candidate": "24a96f223cc5451575c1d939663f0c7eae703b10",
+      "head": "24a96f223cc5451575c1d939663f0c7eae703b10"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/manifest_reader.py",
+      "candidate": "a9371f9a989114416d135acb26007969e0577117",
+      "head": "a9371f9a989114416d135acb26007969e0577117"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/privacy.py",
+      "candidate": "45d4cf279255b941a6c17735a6b367ea0a63a027",
+      "head": "45d4cf279255b941a6c17735a6b367ea0a63a027"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/publication.py",
+      "candidate": "3f8c1ccc78770905042c858aed55d49894203d3b",
+      "head": "3f8c1ccc78770905042c858aed55d49894203d3b"
+    },
+    {
+      "path": "src/ariadne/interfaces/cli/local_causal/study.py",
+      "candidate": "471f297292bc5ddc88319cf145996be235ba9082",
+      "head": "471f297292bc5ddc88319cf145996be235ba9082"
+    },
+    {
+      "path": "src/ariadne/scientific/capabilities.py",
+      "candidate": "d7fdb39893049de01a855100be5b74daa993b464",
+      "head": "d7fdb39893049de01a855100be5b74daa993b464"
+    },
+    {
+      "path": "src/ariadne/scientific/causal_methods/_fci_worker.py",
+      "candidate": "f3dfe37b0f1ffde24577533a4c999b887d325119",
+      "head": "f3dfe37b0f1ffde24577533a4c999b887d325119"
+    },
+    {
+      "path": "src/ariadne/scientific/causal_methods/discovery.py",
+      "candidate": "18427ea0553569006f2431c9c1e8da346913c4a6",
+      "head": "18427ea0553569006f2431c9c1e8da346913c4a6"
+    },
+    {
+      "path": "src/ariadne/scientific/causal_methods/fci_eligibility.py",
+      "candidate": "2dc64952021b71a179f0c17751da43c6189112ab",
+      "head": "2dc64952021b71a179f0c17751da43c6189112ab"
+    },
+    {
+      "path": "src/ariadne/scientific/ports/artifacts.py",
+      "candidate": "34eab718ea7fb3daf22ed0048c93a43fc967ad87",
+      "head": "34eab718ea7fb3daf22ed0048c93a43fc967ad87"
+    },
+    {
+      "path": "src/ariadne/scientific/ports/capability.py",
+      "candidate": "e22048db0b462b48ee925f5d919484810a98cf83",
+      "head": "e22048db0b462b48ee925f5d919484810a98cf83"
+    },
+    {
+      "path": "src/ariadne/scientific/ports/causal.py",
+      "candidate": "7f486b553bb7c6e554c5242021173fb92d0ccd54",
+      "head": "7f486b553bb7c6e554c5242021173fb92d0ccd54"
+    },
+    {
+      "path": "src/ariadne/shared/content_ref.py",
+      "candidate": "a6f7882949011845aa036fd2de1a16ba968b2e2c",
+      "head": "a6f7882949011845aa036fd2de1a16ba968b2e2c"
+    },
+    {
+      "path": "src/ariadne/shared/graph_semantics.py",
+      "candidate": "60a89f8a41555ae819087c321d655a0ee650f959",
+      "head": "60a89f8a41555ae819087c321d655a0ee650f959"
+    },
+    {
+      "path": "src/ariadne/shared/local_fs.py",
+      "candidate": "3f7dccb4a45d10f78bedca2c3ce2b34bc1d45615",
+      "head": "3f7dccb4a45d10f78bedca2c3ce2b34bc1d45615"
+    },
+    {
+      "path": "src/ariadne/shared/serialization/jcs.py",
+      "candidate": "93ece0e8562f1f3292055d5a481e8a08d3b6ccdf",
+      "head": "93ece0e8562f1f3292055d5a481e8a08d3b6ccdf"
+    },
+    {
+      "path": "tests/enhancement/enh_e11/g01/contract/test_graph_evidence.py",
+      "candidate": "82d4bb6ce871e18a3f60650a64f45f8981934331",
+      "head": "82d4bb6ce871e18a3f60650a64f45f8981934331"
+    },
+    {
+      "path": "tests/enhancement/enh_e11/g01/contract/test_local_codec.py",
+      "candidate": "33bd64841b2734d7115be0eb5526bad86f392a03",
+      "head": "33bd64841b2734d7115be0eb5526bad86f392a03"
+    },
+    {
+      "path": "tests/enhancement/enh_e11/g01/integration/test_fci_discovery.py",
+      "candidate": "73e36c300767b5ee0440ef716ffe2e665ad24cc1",
+      "head": "73e36c300767b5ee0440ef716ffe2e665ad24cc1"
+    },
+    {
+      "path": "tests/enhancement/enh_e11/g01/integration/test_local_cli.py",
+      "candidate": "e1e19ee2b63e95e72283d1c5bd5dd5e4e45d287a",
+      "head": "e1e19ee2b63e95e72283d1c5bd5dd5e4e45d287a"
+    },
+    {
+      "path": "tests/enhancement/enh_e11/g01/integration/test_local_publication.py",
+      "candidate": "d8afd486c53759c0172cf8afeaedbf984e3b5a86",
+      "head": "d8afd486c53759c0172cf8afeaedbf984e3b5a86"
+    },
+    {
+      "path": "tests/product/test_enh_e4_g07_p03_cli_boundary.py",
+      "candidate": "15316f980893f8d9f29d14405bcb7617930c94a4",
+      "head": "15316f980893f8d9f29d14405bcb7617930c94a4"
+    }
+  ],
+  "gate_inventory": {
+    "discovered": 71,
+    "missing_from_historical_inventory": []
+  },
+  "operator_inventory": {
+    "discovered": 7,
+    "missing_from_historical_inventory": []
+  }
+}
