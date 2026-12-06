@@ -96,7 +96,7 @@ def scores(row, names, dgp):
                 unsupported_arrow=extras["ARROW"], circle_retention=retained/len(circles))
 
 
-def assess(run, runner_exit, grant):
+def assess(run, runner_exit, grant, accepted_interruption=None):
     registration_path = HERE / "t3_registration.json"
     registration = read(registration_path)
     registration_sha = digest(registration_path)
@@ -149,7 +149,12 @@ def assess(run, runner_exit, grant):
                     f"missing, duplicate or out-of-order attempt: {dgp}/{ci}/{i}")
             require(isinstance(row["contract_violation"], bool), "invalid contract violation flag")
             violations += row["contract_violation"]
-            outcome = scores(row, names, dgp)
+            scored_row = row
+            if (dgp, ci, i) == accepted_interruption:
+                require(row["status"] == "INTERRUPTED" and row["reason"] == "signal 15",
+                        "authorized interruption row mismatch")
+                scored_row = dict(row, status="TECHNICAL_FAILURE")
+            outcome = scores(scored_row, names, dgp)
             require(outcome == row["scores"], f"score mismatch: {dgp}/{ci}/{i}")
             if row["status"] != "VALID_PAG":
                 failure_counts[row["status"] + ":" + row["reason"]] += 1

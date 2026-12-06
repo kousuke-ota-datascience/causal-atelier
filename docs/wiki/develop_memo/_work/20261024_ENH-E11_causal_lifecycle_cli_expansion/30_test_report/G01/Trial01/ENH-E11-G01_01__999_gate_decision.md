@@ -62,3 +62,7 @@ Bridge は `UNFULFILLED / DEFERRED_TO_G10_P05`、BK-positive と真正な `SCI_N
 ## 2026-11-30 T3 実行承認
 
 Owner の正式 T3 実行承認を記録した。定量証拠の独立評価が完了するまで Gate 999 は **BLOCKED**（`BLOCKED_PREREQUISITE`）、昇格は `PROMOTION_NOT_ALLOWED`。 [実行承認](t3_review/owner_t3_execution_authorization_20261130.md) · [実行手順](t3_review/t3_execution_runbook_20261130.md)
+
+## 正式 T3 終了後の独立判定
+
+**BLOCKED**（`BLOCKED_INCOMPLETE`）。`PROMOTION_NOT_ALLOWED`。 [正式 T3 独立判定](t3_review/t3_formal_independent_decision.md)
