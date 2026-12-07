@@ -21,3 +21,5 @@ WF-09 review navigation and pre-freeze authoring order/readiness metadata fixes 
 - edbb19467489cb675917b4799885e90da777cb56: seven design/contract/evidence templates updated for delegated DD, independent verification, regression disposition and long-running verification; manifest entries refreshed.
 - [Authority component implementation and tests](implementation_candidate/README.md): staged and developer-tested (9 tests); not integrated or released.
 - Next: canonical metadata and readiness/prompt integration, independent tests, release. Do not launch new G01 on partially migrated template.
+
+- ba09e28259cca9359835760ada0800e17db3a781: staged canonical evidence and write-scope helpers. Developer fixture suite: 15/15 PASS; not runtime integration or independent acceptance. Next migrate report header/locator definitions, authority record generation and role-aware readiness as a coherent change. Release remains NOT_RELEASED.
