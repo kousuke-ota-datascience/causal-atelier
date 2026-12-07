@@ -7,8 +7,7 @@
 - Trial applicability: {{TRIAL_SCOPE}}
 - Parent 06 (traceability): {{PATH_06}}
 - Parent 07 (traceability): {{PATH_07}}
-- Plan status: FROZEN_FOR_TRIAL / SUPERSEDED
-- P00 is an execution control document; **P00 is not an implementation Work Package**.
+- P00 is an optional authoring / audit plan, not an execution authority or implementation Work Package. Routing is derived from 06/Pxx, 05 and canonical reports.
 
 ## 1. Why Work Package Mode is required
 {{DECOMPOSITION_REASON}}

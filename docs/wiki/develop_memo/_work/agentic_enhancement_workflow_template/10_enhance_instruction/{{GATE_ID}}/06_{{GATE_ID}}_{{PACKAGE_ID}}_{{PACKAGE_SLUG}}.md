@@ -64,7 +64,7 @@ Package completion時:
 1. implementation-affecting changeをcommitする。
 2. implementation checkpoint full SHAを固定する。
 3. `implementation_checkpoint_report`を作成する。
-4. canonical `{{ENHANCE_SHORT_ID}}-{{GATE_ID}}_{{TRIAL_NO}}_{{PACKAGE_ID}}__status.md`へStateとcheckpoint full SHAを記録する。
+4. canonical `ENHANCE_SHORT_ID-GATE_ID_TRIAL_NO_PACKAGE_ID__status.md`へStateとcheckpoint full SHAを記録する。
 5. report-only commitが別ならcheckpoint SHAと区別する。
 
 ## 10. Package completion criteria

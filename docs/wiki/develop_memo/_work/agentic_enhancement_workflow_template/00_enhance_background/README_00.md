@@ -74,5 +74,5 @@ architecture reviewの結論はOwnerの必要な判断を得て00層の正式な
 
 `00_enhance_background/` はPlanning / Requirements / Design / provenanceのauthoring・audit layerである。Normal runtime preflightのauthorityにはしない。
 
-Gate 06が `FROZEN` になった後、Coding Agentへ仕様補完目的でこのdirectoryを探索させない。必要なimplementation semanticsはGate 06 / assigned Pxxへself-containedに固定する。
+Ownerのapproved protection setsとrole grant成立後、Coding Agentはassigned 06/Pxxに具体化されたeffective constraintsを実装する。明示されたeditable DD pathはA/B設計・実装の入力/出力として利用する。上位契約は保護し、planning treeを任意の仕様補完に使わない。
 <!-- END MANAGED: V005_LOCAL_AUTHORITY -->

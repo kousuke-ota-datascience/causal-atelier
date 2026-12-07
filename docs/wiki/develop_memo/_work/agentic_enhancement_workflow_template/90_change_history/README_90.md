@@ -20,4 +20,6 @@
 - `schema_v3.md` — v3で導入されたschema changes
 - `schema_v11.md` — canonical filenameをASCII / technical Englishへ統一したschema changes
 
-現行workflowの使い方はroot `README_90.md`をauthorityとする。Change Historyは現行contractをoverrideしない。
+現行workflowの使い方はtemplate root `README.md`をauthorityとする。Change Historyは現行contractをoverrideしない。
+
+- schema_issue26_v1.md — Issue #26 redesign candidate and migration notes (not a release decision).

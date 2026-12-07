@@ -18,7 +18,7 @@
 
 ## 3. Freeze / Trial rule
 
-- 06 / 07はGate execution開始前にfreezeする。
+- 06 / 07 / required Pxxのmaterializationと上位契約審査の後、Ownerが固定対象と実行権限を決め、05_gate_authority.jsonへ記録する。05_gate_authority.example.jsonは空schema例であり実行認可ではない。
 - Package interruption / restart / self-check correctionではTrial番号を増やさない。
 - Independent Verificationのformal FAIL後にnext Trialを作る。
 - FAIL後に06 / 07をsilent rewriteしない。remediationなら08、contract defectなら09を使う。
@@ -34,3 +34,5 @@
 ## 5. Amendment ledger rule
 
 09がAPPROVED / APPLIEDになった場合、`00_enhance_background/80_contract_amendment_log.md`へappend-only entryを追加し、09 / re-baseline artifact / approval / Git traceabilityを記録する。
+
+05はGate-local current grant/active Trialの正本。旧承認や報告書を自動承認として扱わない。管理記録更新のみで再freezeしない。詳細は ../GATE_AUTHORITY_RECORD.md。

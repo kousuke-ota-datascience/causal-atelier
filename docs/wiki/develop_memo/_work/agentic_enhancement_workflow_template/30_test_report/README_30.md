@@ -27,9 +27,9 @@
 
 ```text
 30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/
-  {{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_001_*.md
+  {{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__001_*.md
   ...
-  {{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_999_gate_decision.md
+  {{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__999_gate_decision.md
 ```
 
 ## 4. Test Item Report
@@ -88,3 +88,5 @@ Gateのfinal authorityはcanonical `999_gate_decision` である。
 
 Phase Fはcurrent Gateのcanonical 999だけを読み、PASS / FAIL / BLOCKEDをroutingする。Phase FはNext Gate readinessを判定せず、新しいstate / transition / promotion artifactを書かない。
 <!-- END MANAGED: V005_LOCAL_AUTHORITY -->
+
+999 headerはRun ID/Gate/Trial/Gate decision/Fixed Trial Candidate SHA/Tested Repository State/Verification contract SHA/Authority record SHA/Blocker classification/Trial identity handlingを具体化する。Tested Repository Stateはexact tested Candidate、Authority record SHAはtest startの管理commit。上流依存はactive Trialの999と過去の実効grant、現在のprotected/guarantee pathsを照合する。独立Testのみ999を判定する。science runnerはraw evidenceのみ。既存FAIL・未検証はPASSと区別する。

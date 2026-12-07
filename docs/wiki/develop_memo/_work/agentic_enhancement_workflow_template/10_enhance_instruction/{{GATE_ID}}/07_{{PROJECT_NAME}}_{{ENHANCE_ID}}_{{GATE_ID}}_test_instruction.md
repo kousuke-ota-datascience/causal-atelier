@@ -181,8 +181,8 @@ formal FAIL後のnext Trialでは08が存在し得る。
 
 ## 14. Required outputs
 
-- `30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/..._{{TEST_ITEM_ID}}_*.md`
-- `30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/..._999_gate_decision.md`
+- `30_test_report/GATE_ID/TrialTRIAL_NO/ENHANCE_ID-GATE_ID_TRIAL_NO__TEST_ITEM_ID_*.md`
+- `30_test_report/GATE_ID/TrialTRIAL_NO/ENHANCE_ID-GATE_ID_TRIAL_NO__999_gate_decision.md`
 - PASS / FAIL / BLOCKED後に停止
 
 ## 15. Authority and guarantee metadata

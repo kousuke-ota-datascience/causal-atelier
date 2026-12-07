@@ -23,3 +23,7 @@ WF-09 review navigation and pre-freeze authoring order/readiness metadata fixes 
 - Next: canonical metadata and readiness/prompt integration, independent tests, release. Do not launch new G01 on partially migrated template.
 
 - ba09e28259cca9359835760ada0800e17db3a781: staged canonical evidence and write-scope helpers. Developer fixture suite: 15/15 PASS; not runtime integration or independent acceptance. Next migrate report header/locator definitions, authority record generation and role-aware readiness as a coherent change. Release remains NOT_RELEASED.
+
+## Unified implementation migration
+
+The integrated candidate is now located in the common template, not a parallel toolchain. Intermediate code/schema and prompt commits: 5bfa8eb149c5dd3b27e6ee46df064aa043ab46d4, fac8dc72eaa4e4cfa48e5a60b216d8c37b599176. They are published together with the aligned root guides. Staging source copies removed from current tree; exact tested history is retained. [Developer evidence](implementation_candidate/README.md). Developer suite 38 PASS, no independent acceptance. New workflow version candidate issue26-v1 NOT_RELEASED; no new G01 grant, trial or product changes. Next S06: independent review, actual instance/remote and normal/exception routes, role separation, A/B, regression dispositions, runner exit/disconnect/recovery, AC traceability. S07 release and G01 handoff remain pending.

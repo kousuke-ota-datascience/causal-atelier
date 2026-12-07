@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
-  "file_count": 80,
+  "file_count": 81,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -41,8 +41,8 @@
     },
     {
       "path": "00_enhance_background/README_00.md",
-      "sha256": "252b15713a2ff1722afc42e0e48b0097886f29a53bfd47f9390cfc16a6db60d7",
-      "bytes": 4567,
+      "sha256": "e37967ab6cf43846399a45a9d127d67a5c216477e209eca569951cf70a2d697b",
+      "bytes": 4682,
       "lines": 78
     },
     {
@@ -95,15 +95,15 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
-      "sha256": "f595b2be81bd1b3cd03a09955841ae44e422ed587e58989d928bc2a5cce2cb7d",
-      "bytes": 4418,
+      "sha256": "dd222a236ecc6770e21d7b0f25217a8445bd794a43d01f53d3dce7ca07cf2a44",
+      "bytes": 4402,
       "lines": 86
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_P00_work_package_plan.md",
-      "sha256": "3c74a8f89d6d7ff13e0b84d7b7ec8a223748f1c9c9bc4ac7349fe2837f1c31dd",
-      "bytes": 3234,
-      "lines": 101
+      "sha256": "5cd8f72babdc553bbe565ac6c2c98e99e56fcf4a5752aaf7b5ae939b10228a64",
+      "bytes": 3264,
+      "lines": 100
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_implementation_instruction.md",
@@ -113,8 +113,8 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md",
-      "sha256": "922664ed2c5f3bbda8dbe09e681b23e51b9be9e0234bfb4ca1094c996e08ed98",
-      "bytes": 11456,
+      "sha256": "89a270ca7fe09539631ea0860e0a332cd60be9186014db9b9a3346e942cf1d3c",
+      "bytes": 11486,
       "lines": 190
     },
     {
@@ -137,9 +137,9 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/README_10_GATE_ID.md",
-      "sha256": "a3b0443a41fbc0f5446a8d742c15e449e5b4048beee67839c33cab47473241e5",
-      "bytes": 2722,
-      "lines": 36
+      "sha256": "2e8b8058370033c73e791f81ba82aeee0147ee29cb896fe578eda0628be60c52",
+      "bytes": 3113,
+      "lines": 38
     },
     {
       "path": "10_enhance_instruction/GATE_AUTHORITY_RECORD.md",
@@ -149,9 +149,9 @@
     },
     {
       "path": "10_enhance_instruction/README_10.md",
-      "sha256": "19a577849e20e12f454395160ee9967cefbf81d048b55becedc751bba632d508",
-      "bytes": 11837,
-      "lines": 232
+      "sha256": "178d8dd782058502d6255b6ad24fffa0b652eab846caef86b0db97ac0f5798b0",
+      "bytes": 12024,
+      "lines": 220
     },
     {
       "path": "20_implementation_reports/{{GATE_ID}}/README_20_GATE_ID.md",
@@ -161,21 +161,21 @@
     },
     {
       "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/packages/README_20_GATE_ID_Trial_TRIAL_NO_packages.md",
-      "sha256": "d102a413aeeebc2ac12d9b28dd29c30f57234f19c895dcd80570aedf5c82b82f",
-      "bytes": 629,
-      "lines": 13
+      "sha256": "ca8d2d8ff915f5f26e86951a7f8a63638c82b83245482fdeeea0d97188039da4",
+      "bytes": 870,
+      "lines": 15
     },
     {
       "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/README_20_GATE_ID_Trial_TRIAL_NO.md",
-      "sha256": "76c40c1e4962cec854cf349e9516985e6706efd431138a2a0338663be7ebbe6a",
-      "bytes": 681,
+      "sha256": "b3444a4d57def552735683eed46931e54aa86a2024db79e37a2a8b7a19cafcb8",
+      "bytes": 719,
       "lines": 11
     },
     {
       "path": "20_implementation_reports/README_20.md",
-      "sha256": "2e2254f6a7532704e258a6bbc05df1f4d701c9de6343a744270dcdd54bfafbf0",
-      "bytes": 4476,
-      "lines": 117
+      "sha256": "0d3f353492f85dd2856f40c79a1f185e556b3c585a96d8d320801bb79f6a14ac",
+      "bytes": 5036,
+      "lines": 119
     },
     {
       "path": "20_implementation_reports/TEMPLATE_implementation_checkpoint_report.md",
@@ -215,9 +215,9 @@
     },
     {
       "path": "30_test_report/README_30.md",
-      "sha256": "07419eee9b7d1708f8a6399790a0ab2d6fbcbfc3a51b936546591a1c83b60d07",
-      "bytes": 3822,
-      "lines": 90
+      "sha256": "b4e664fb87c259f865ba609973943070ec83e186ade62ca8ec325070f565e8b4",
+      "bytes": 4370,
+      "lines": 92
     },
     {
       "path": "30_test_report/TEMPLATE_gate_decision_report.md",
@@ -365,9 +365,9 @@
     },
     {
       "path": "40_operator_workflows/README_40.md",
-      "sha256": "9805d8418588f2676dcc3f0f4f572b8d5b6286d92096d677181897b7641296a9",
-      "bytes": 9887,
-      "lines": 292
+      "sha256": "21ff3158755e91da7071481065bdcb8e35345054b831b8f9da4c8455cb553a2f",
+      "bytes": 2714,
+      "lines": 23
     },
     {
       "path": "40_operator_workflows/tools/gate_authority.py",
@@ -437,9 +437,15 @@
     },
     {
       "path": "90_change_history/README_90.md",
-      "sha256": "162a5c92c6d2322050669ec3d792d0fc8c16b4a2d4387118ffc24556a55dfd35",
-      "bytes": 1019,
-      "lines": 23
+      "sha256": "88a64b9eeeb51f863a335520acb4d9c40048a95ad6f5fb55623c7293cc3fca8a",
+      "bytes": 1128,
+      "lines": 25
+    },
+    {
+      "path": "90_change_history/schema_issue26_v1.md",
+      "sha256": "78b849d4e89dff6cdc2e10b7d83b099963de4355bd5344f5af0dc58349f4539c",
+      "bytes": 1229,
+      "lines": 7
     },
     {
       "path": "90_change_history/schema_v11.md",
@@ -461,9 +467,9 @@
     },
     {
       "path": "README_Appendix_HowToUse.md",
-      "sha256": "536189dd6c6c7b9f23b5a095e6886139f5a2e583198cbf3f5573345ca3f37984",
-      "bytes": 58520,
-      "lines": 1521
+      "sha256": "39fe495eb218c1feabbfcf1f453e9a65e092c1d6504772a9eabb292da2e98492",
+      "bytes": 7053,
+      "lines": 76
     },
     {
       "path": "README_NAMING_CONVENTION.md",
@@ -473,15 +479,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "f5ce7730863e67a43ff8d94969cf72238a8bca57ec2314c60c71856e4bbdda0a",
-      "bytes": 50473,
-      "lines": 1225
+      "sha256": "18dcc07ecb7ae1cf2e9c26220969544d841c114d92fd41afb27bf435d40920f8",
+      "bytes": 10851,
+      "lines": 73
     },
     {
       "path": "TEMPLATE_STRUCTURE.md",
-      "sha256": "cad0c6f44d2e96d7d5717433715b51f3c1bef4ae666fd6d848fd5520eb126657",
-      "bytes": 6656,
-      "lines": 134
+      "sha256": "29ffb5ab08accd568fa2d5409c5024abbdd05a8b25236fde8cbec87c2a5e4761",
+      "bytes": 3246,
+      "lines": 74
     }
   ]
 }

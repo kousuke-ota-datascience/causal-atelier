@@ -68,13 +68,13 @@ implementation checkpoint SHA、Fixed Candidate SHA、report-only commit SHA、T
 ## 6. Required content summary
 
 Package status report:
-- execution status / completed / remaining / blocker / verification / relevant SHA / next action
+- Run ID / Gate / Trial / Package / State / Implementation checkpoint SHA / execution status / completed / remaining / blocker / verification / relevant SHA / next action
 
 Checkpoint report:
 - starting SHA / checkpoint SHA / changed files / focused verification / dependency state / limitations
 
 Completion report:
-- package chain or single-execution evidence / Candidate Assembly / Fixed Candidate SHA / Gate-wide self-check / protected regression / post-candidate diff state
+- Run ID / Gate / Trial / Status / Fixed Trial Candidate SHA / package chain or single-execution evidence / Candidate Assembly / Fixed Candidate SHA / Gate-wide self-check / protected regression / post-candidate diff state
 
 Detail ledger:
 - Trial history / package history / current unverified implementation state / candidate assembly state / open observations / final Gate Decision link after completion
@@ -115,3 +115,5 @@ Implementation detail       = optional audit ledger
 
 Package report / candidate evidenceをGate PASS authorityとして扱わない。
 <!-- END MANAGED: V005_LOCAL_AUTHORITY -->
+
+Canonical report headerを機械判定に使用する。Status Reportはexact __status.md、State: PACKAGE_COMPLETEのみ完了。Checkpoint pathsとPxxのGit同一性、dependency ancestryを確認する。Checkpoint reportはfocused evidenceとして残すが代替statusではない。Gate-local detailはaudit/設計判断用でありprogress authorityではない。承認・Candidateとreport commitを区別する。

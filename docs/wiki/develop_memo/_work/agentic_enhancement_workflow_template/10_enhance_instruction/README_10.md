@@ -74,7 +74,7 @@ Work Packageは、Gateを成立させる実装をbounded execution unitへ分割
 - Candidate Assembly requirement
 - required outputs / stop condition
 
-Control Sheet、requirements、design、previous Gate Decision等へのpathはprovenance / verified fact取得用であり、06のnormative implementation semanticsを外部へ委譲しない。
+requirements、design、previous Gate Decision等へのpathはprovenance / verified fact取得用であり、06のnormative implementation semanticsを外部へ委譲しない。
 
 ## 5. 07 Gate Verification Contract — MUST
 
@@ -128,7 +128,7 @@ PxxはAssigned Agentへ直接渡せる状態にする。Parent 06 / P00 pathはt
 
 ## 7. 06 / 07 freeze
 
-06 / 07はdraftとして作成し、Execution Mode・Gate dependency・Required packagesを確定する。WORK_PACKAGEでは全required Pxxの実体化とdependencyの解決可能性を確認する。SINGLE_EXECUTIONではRequired packagesをNONEとする。P00は必要に応じて作成するauthoring / audit資料であり、runtime routingの正本ではない。承認済み上位契約との整合性、独立受入条件、必須の未決事項を審査した後、Ownerの実際の決定に基づいて06 / 07 / required Pxxをfreezeし、実行権限とreadinessを確認する。implementation failure、package都合、Test FAILを理由に、過去Trialが依拠したcontractをsilent rewriteしない。
+06 / 07はdraftとして作成し、Execution Mode・Gate dependency・Required packagesを確定する。WORK_PACKAGEでは全required Pxxの実体化とdependencyの解決可能性を確認する。SINGLE_EXECUTIONではRequired packagesをNONEとする。P00は必要に応じて作成するauthoring / audit資料であり、runtime routingの正本ではない。承認済み上位契約との整合性、独立受入条件、必須の未決事項を審査した後、Ownerの実際の決定をGitに記録し、05_gate_authority.jsonへapproved protection setsとrole grantを反映する。06/07の可変承認状態を更新する必要はない。implementation failure、package都合、Test FAILを理由に、過去Trialが依拠したcontractをsilent rewriteしない。
 
 ## 8. 08 Trial Remediation Contract — formal FAIL後のみ
 
@@ -206,27 +206,15 @@ APPROVED / APPLIED amendmentは`00_enhance_background/80_contract_amendment_log.
 ```text
 06 = implementation semantic authority
 07 = acceptance authority
-P00 = execution decomposition authority
+P00 = optional decomposition / audit plan
 Pxx / Rxx = bounded execution authority; 06/07 semantic contractをsilent overrideしない
 08 = next-Trial remediation authority; DELTA / CONSOLIDATED
 09 = explicit contract-change decision authority
 999 Gate Decision = final independent PASS / FAIL / BLOCKED authority
 ```
 
-<!-- BEGIN MANAGED: V005_LOCAL_AUTHORITY -->
-## v0.05 runtime authority
+## 12. Runtime authority
 
-Gate local READMEはHuman navigation / canonical artifact index専用であり、execution eligibilityを変更しない。
+05_gate_authority.json = approved protection sets / role grant / active Trial。06 = mode, required packages, dependencies and implementation semantics。Pxx = assigned implementation responsibility and package dependencies。07 = independent acceptance, 20/30 = execution evidence。P00とGate READMEはoptional authoring/index。全Roleのreadinessは同一toolを使用する。05の生成手順は [Gate authority record](GATE_AUTHORITY_RECORD.md) を参照する。
 
-Normal-path routing authority:
-
-```text
-Gate dependency declaration = Gate 06 `Depends on`
-Execution mode              = Gate 06 `Execution mode`
-Required package set        = Gate 06 `Required packages`
-Verification authority      = Gate 07
-Package dependency          = each assigned Pxx `Depends on`
-```
-
-P00は存在してもoptional authoring / audit artifactであり、preflight / Candidate Assembly / Orchestratorのruntime authorityにはしない。
-<!-- END MANAGED: V005_LOCAL_AUTHORITY -->
+Protected inputs、Candidate paths、Checkpoint paths、Guarantee pathsを具体化し、上位契約・独立資産と実装面の閉包を審査する。direct 40はCONSOLIDATED + SINGLE_EXECUTIONのみ実装済み。DELTA/Rxxはauthoring optionであり、対応する安全な実行経路が確立するまで直接起動しない。
