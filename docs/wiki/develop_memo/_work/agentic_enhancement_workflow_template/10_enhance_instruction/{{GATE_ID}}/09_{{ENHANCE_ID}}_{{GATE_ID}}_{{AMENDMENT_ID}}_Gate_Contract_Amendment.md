@@ -47,7 +47,15 @@
 - 07: {{REBASELINE_07_ACTION}}
 - P00 / Pxx: {{REBASELINE_PACKAGE_ACTION_OR_NA}}
 
-過去Trialが使用した06 / 07 / 08 / Test evidenceを上書きしない。
+過去Trialが使用した06 / 07 / 08 / Test evidenceはexact Git identityと履歴で保存する。現行契約の変更を過去の承認・判定へ遡及適用しない。管理記録だけの追加はre-baselineの理由としない。
+
+### Affected authority and evidence
+
+| Protected scope / grant / evidence | Before identity | Effect and reason | Required action |
+|---|---|---|---|
+| {{SCOPE_GRANT_OR_EVIDENCE}} | {{SHA_OR_ID}} | {{IMPACT_AND_REASON}} | RETAIN / REVOKE / REBASELINE / REVERIFY |
+
+変更対象の閉包と依存を確認し、影響する05 protected sets/grantsだけを再承認・更新する。不変な承認・Candidate/evidenceは内容同一性と適用性の確認を根拠に維持する。AC/Oracle変更は独立審査とOwner判断を必要とし、候補が不合格だったことのみを理由に変更しない。影響不明は停止する。09のAPPROVED表示のみではexecution grantを成立させず、実際のOwner決定をGate-local 05へ反映する。
 
 ## 8. Trial handling
 {{TRIAL_HANDLING}}

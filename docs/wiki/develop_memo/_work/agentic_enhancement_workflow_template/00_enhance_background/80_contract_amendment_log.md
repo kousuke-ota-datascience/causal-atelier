@@ -50,6 +50,10 @@
 - Required new Trial: YES / NO / N/A
 - Required operator route: {{ROUTE}}
 - Canonical evidence / downstream dependency impact: {{IMPACT_OR_NONE}}
+- Affected protected sets/grants and disposition: {{IDS_AND_ACTIONS_OR_NONE}}
+- Retained protected sets/grants/evidence and applicability rationale: {{RETAINED_WITH_EVIDENCE_OR_NONE}}
+
+80は変更履歴であり、実効認可はGate-local 05から解決する。管理記録だけの変更は実質的変更と区別し、必要な範囲のみ再凍結・再認可・再検証する。
 
 #### Evidence preservation
 

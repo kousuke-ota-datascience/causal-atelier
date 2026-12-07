@@ -57,7 +57,12 @@ def worker(root, registered_hash):
                 continue
             if i == 1:
                 atomic(root / 'waiting.json', {'attempt': i})
+                # A killed controller cannot leave this test fixture paused forever.
+                deadline = time.monotonic() + 12
                 while (root / 'pause').exists() and not stopped:
+                    if time.monotonic() >= deadline:
+                        atomic(root / 'status.json', {'state': 'FAILED', 'exit': 76, 'registration': registered_hash})
+                        return 76
                     time.sleep(.02)
             if stopped:
                 atomic(root / 'status.json', {'state': 'INTERRUPTED', 'exit': 75, 'registration': registered_hash})
@@ -65,7 +70,12 @@ def worker(root, registered_hash):
             # Actual subprocess: exercise nonzero exit and reap the child.
             fail = (root / 'fail').exists() and i == 1
             child = subprocess.Popen([sys.executable, '-c', f'import sys; sys.exit({int(fail) * 7})'])
-            rc = child.wait()
+            try:
+                rc = child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+                rc = 76
             if rc:
                 atomic(root / 'status.json', {'state': 'FAILED', 'exit': rc, 'registration': registered_hash})
                 return rc
@@ -111,7 +121,9 @@ class RunnerLifecycleTests(unittest.TestCase):
         return sorted(int(p.stem) for p in (self.root / 'ledger').glob('*.json'))
 
     def start(self):
-        p = subprocess.Popen(self.command(), start_new_session=True)
+        with (self.root / 'worker.log').open('ab') as log:
+            p = subprocess.Popen(self.command(), stdin=subprocess.DEVNULL, stdout=log,
+                                 stderr=log, start_new_session=True)
         def cleanup():
             if p.poll() is None:
                 p.kill()
@@ -176,6 +188,14 @@ class RunnerLifecycleTests(unittest.TestCase):
         (self.root / 'pause').unlink()
         self.assertEqual(subprocess.run(self.command(), timeout=8).returncode, 0)
         self.assertEqual(self.ids(), [0, 1, 2])
+
+    def test_pause_watchdog_fails_without_controller(self):
+        (self.root / 'pause').touch()
+        p = self.start()
+        self.wait_for(lambda: (self.root / 'waiting.json').exists())
+        self.assertEqual(p.wait(timeout=16), 76)
+        self.assertEqual(self.state()['state'], 'FAILED')
+        self.assertEqual(self.ids(), [0])
 
     def test_registration_or_ledger_mismatch_blocks_resume(self):
         (self.root / 'fail').touch()

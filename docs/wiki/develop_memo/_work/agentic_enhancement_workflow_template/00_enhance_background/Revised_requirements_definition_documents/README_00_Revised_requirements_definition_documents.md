@@ -5,7 +5,7 @@
 
 ## 1. Purpose
 
-Enhancement開始時点で改定・承認された要件・設計のeffective snapshotを保存する。後続で要件・設計が変わっても「このenhancementが何を前提に計画されたか」を再構成できるようにする。
+Enhancement開始時点で改定・承認された上位要件・基本設計・公開契約のeffective snapshotを保存する。30内部詳細設計はstock knowledgeとしてCoding工程と同期して更新する。開始時点の設計・計画はGit上の実際の版から再構成できるようにする。
 
 ## 2. Standard files
 
@@ -20,12 +20,12 @@ Enhancement開始時点で改定・承認された要件・設計のeffective sn
 
 ## 3. Authoring rules
 
-- snapshot作成時点のapproved effective contentを本文内に保存する。
+- 上位契約snapshot作成時点のapproved effective contentを本文内に保存する。30内部詳細設計は適用可能な既存版があれば初期入力とし、なければCoding工程で作成する。開始時点で全内部詳細設計を完成・固定することを要求しない。
 - source document pathはprovenanceとして併記してよい。
 - 「原本を参照」の一文だけでsnapshotを代替してはならない。
 - snapshotはCoding / Test Agentへの直接execution contractではない。
 - Agentへ直接必要なimplementation / acceptance semanticsはGate-local primary contractへ記載する。
-- snapshotとactive primary contractに意味上の矛盾を発見した場合、勝手に補完せずHuman / contract ownerへescalateする。
+- 上位契約snapshotとactive primary contractに意味上の矛盾を発見した場合、上位契約を推測で変更せずHuman / contract ownerへescalateする。委譲内の内部詳細設計不整合はCoding Agentが局所的に修正・検証・同期する。
 
 ## 4. Review records navigation (Issue #26 / WF-09)
 
