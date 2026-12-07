@@ -26,3 +26,13 @@ Enhancement開始時点で改定・承認された要件・設計のeffective sn
 - snapshotはCoding / Test Agentへの直接execution contractではない。
 - Agentへ直接必要なimplementation / acceptance semanticsはGate-local primary contractへ記載する。
 - snapshotとactive primary contractに意味上の矛盾を発見した場合、勝手に補完せずHuman / contract ownerへescalateする。
+
+## 4. Review records navigation (Issue #26 / WF-09)
+
+combined_review はレビュー・判断に至る履歴の保管場所であり、要件/設計snapshotそのものでも、実行時の承認状態を判定する正本でもない。
+
+- combined_review に複数のレビュー記録を保存する場合、参照用の索引を同directoryまたは関連作業記録に作成する。local READMEを使用する場合は既存のpath-derived README naming ruleに従う。索引を別directoryへ置く場合は対象directoryと参照時点を明示する。
+- 既存ファイル名・物理pathは維持する。番号順の全記録一覧を基本とし、Gate別・決定種別の検索入口を必要に応じて併記する。複数分類への掲載は許容し、分類不明の記録も一覧から除外しない。
+- 各項目は原文へのリンクを含める。履歴保存用の索引では完全commit SHAで固定した原文を参照する。ファイル名による機械分類はその旨を明示する。
+- 記録追加時に索引を更新し、リンクの解決、対象範囲、一覧の網羅性を確認する。生成済み索引自身を一覧に再帰掲載しない。既存レビュー記録の内容や承認状態は書き換えない。
+- 索引は参照補助であり、契約・承認・候補・判定を新たに確定しない。判断に使う場合は該当原文の内容・対象・権限を確認する。Coding/Test Agentの必須normative inputに索引を追加しない。

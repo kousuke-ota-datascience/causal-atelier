@@ -7,4 +7,4 @@ Branch: prototype/ariadne_mvp. State: IN_PROGRESS / NOT_RELEASED. No new G01 exe
 - [Combined review index](combined_review_index.md): generated archive navigation.
 - [Workflow design candidate](workflow_design_candidate.md): proposed target process and regression cases.
 
-Current template remains unchanged pending coherent migration. Issue #26 remains OPEN. No formal Enhancement ID assigned.
+WF-09 review navigation authoring rule has been added to the current template; other runtime and contract rules remain unchanged pending coherent migration. Issue #26 remains OPEN. No formal Enhancement ID assigned.

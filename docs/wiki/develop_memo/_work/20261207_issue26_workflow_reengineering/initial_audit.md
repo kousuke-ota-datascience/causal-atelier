@@ -16,7 +16,7 @@
 | WF-06 | T WP coding promptはassigned Pxxのみをauthorityとしscope外で停止。E 09の多数amendment。 | 採用：局所原因・影響・委譲条件を確認して内部修正、上位変更や不明をEscalation。 |
 | WF-07 | E 999 §Protected regressionにbaseline再現LightGBM FAIL、Navigation影響外、274 pass。 | 維持＋改訂：影響閉包・共通重要機能・baseline比較、4分類と科学FAILの分離を07/999へ。 |
 | WF-08 | T README Step4、04設計、30詳細設計、06/Pxx freeze順序。 | 採用：上位契約・既存互換性・独立受入を事前検証。内部詳細設計はfreeze対象から外す。ただし詳細設計に記載された公開契約等を移管して維持。 |
-| WF-09 | E archive combined_reviewは多数の番号付き記録、TのREADMEはauthorityと索引を区別。 | 採用：既存pathを保つファイル名由来の索引。実装初回として[保管版索引](combined_review_index.md)を生成。今後Tに生成・更新規約を反映。 |
+| WF-09 | E archive combined_reviewは多数の番号付き記録、TのREADMEはauthorityと索引を区別。 | 採用：既存pathを保つファイル名由来の索引。実装初回として[保管版索引](combined_review_index.md)を生成。Tのsnapshot作成ガイドへ索引の作成・更新・非authority規則を先行反映。 |
 | WF-10 | T 04と30設計はPlanning/Decision artifact、Pxxは独立契約。 | 採用：A原則/B既存設計利用の共通フロー、実装後30更新、独立期待値へのアクセス分離。 |
 | WF-11 | E T3 transitionでWSL shutdownとSIGTERM、独立runner既存。 | 採用：runnerをagentセッションから分離、既存実装から再利用調査。正常・異常・切断・再開を実環境で試験。 |
 | WF-12 | Issue記載Warm/Cold外挿は比較条件が異なる。E T3のFは技術失敗を含む。 | 条件付き延期：Cold固有保証を維持。paired同等性・状態汚染・失敗分母と統合規則が独立承認されるまでWarm正式採用しない。 |
@@ -32,4 +32,4 @@
 4. 正常/異常対照ケース、prompt instance生成、実行ready判定、runner実環境と復旧を独立検証。WF-12/15は採否保留の条件を記録し、不必要な実測・正式科学試行は実施しない。
 5. 版確定、旧G01を誤起動しない新G01 handoff。要件・基本設計は再利用候補。Issue #26は全受入条件を満たすまでOPEN。
 
-次工程の具体的な設計入力は [workflow design candidate](workflow_design_candidate.md)。本commitは現行Tの稼働規約を変更せず、アーカイブ・参照性および改訂作業のベースを実装する。
+次工程の具体的な設計入力は [workflow design candidate](workflow_design_candidate.md)。初回commitはアーカイブ・参照性および改訂作業のベースを実装。続くWF-09 commitでsnapshot作成ガイドと該当manifest entryを更新。他の実行・契約規約は未変更。
