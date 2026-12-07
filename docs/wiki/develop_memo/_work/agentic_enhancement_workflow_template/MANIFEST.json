@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
+  "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. _bkup/ is historical non-executable archive material and excluded from current template inventory; do not instantiate it. All other current template files are included. Regenerate after template changes.",
   "file_count": 83,
   "files": [
     {

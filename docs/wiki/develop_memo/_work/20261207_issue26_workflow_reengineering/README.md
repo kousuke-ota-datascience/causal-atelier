@@ -32,3 +32,7 @@ The integrated candidate is now located in the common template, not a parallel t
 
 - 7c9d45f8d711f5e094020b2e15db88961a14c1d8: five adversarial findings corrected; 10 added tests.
 - [S06 verification record](s06_verification.md): baseline 38 + adversarial 10 + POSIX runner fixture 6 = 54/54 PASS; no independent acceptance or real formal G01 execution. NOT_RELEASED.
+
+- db8d623ddada61e08a65151fc398d660bbeeafa8: local stale checkpoint recovery and regression contrast, all decision locators protected.
+- 03fdd483aa1dc46600428381671570171a73caea: bounded fixture lifecycle and aligned upper/05/09/80 docs.
+- [Issue AC traceability](acceptance_traceability.md) and [independent reviewer handoff](independent_reviewer_handoff.md): 74 current non-Runner tests PASS; seven revised lifecycle cases separately PASS. Static actual prompt/report checks complete; independent acceptance and actual environment integration remain required. No release or new G01 execution.
