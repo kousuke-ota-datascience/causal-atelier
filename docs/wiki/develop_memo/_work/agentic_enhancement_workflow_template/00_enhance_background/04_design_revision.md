@@ -30,3 +30,13 @@
 
 ## 8. Gate implications
 {{GATE_IMPLICATIONS}}
+
+## 9. Upper contract and delegated design boundary
+
+科学的意味、機能要求、公開契約、重要なArchitecture責務・依存方向、Privacy、互換性、独立受入条件を固定対象とする。既存詳細設計に含まれる上位契約は適切な要件・基本設計・公開Interface契約またはGate primary contractへ移し、traceabilityを確認する。内部設計はCoding工程に委譲する。既存設計の有無はComponent単位で判断し、A（新規作成）/ B（利用・改訂）を共通工程で扱う。
+
+| Component | Protected upper constraints and location | Existing DD input or NONE | Editable DD output path | Delegated scope |
+|---|---|---|---|---|
+| {{COMPONENT}} | {{CONSTRAINTS_AND_PATHS}} | {{DD_INPUT_OR_NONE}} | {{DD_OUTPUT}} | {{SCOPE}} |
+
+Owner判断が必要な境界と独立検証の責務を具体化し、06/assigned Pxxと07に必要なeffective constraintsをそれぞれ自己完結的に反映する。

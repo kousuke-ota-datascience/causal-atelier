@@ -59,3 +59,11 @@
 
 ## 10. Final Gate Decision
 {{FINAL_GATE_DECISION_PATH_OR_PENDING}}
+
+## 11. Delegated design implementation evidence
+
+| Component | A/B and input design | Updated stock design | Decision rationale / upper constraint preservation | Verification |
+|---|---|---|---|---|
+| {{COMPONENT}} | {{INPUT_OR_NONE}} | {{PATH}} | {{RATIONALE}} | {{EVIDENCE}} |
+
+局所Blockingを解消した場合は原因・許容範囲・修正・回帰証拠を記録する。権限外または影響不明の場合はOwnerへの論点・選択肢・影響と残件を記録する。内部設計と実装が同期したことを確認する。この記録は独立受入やOwner承認を代替しない。

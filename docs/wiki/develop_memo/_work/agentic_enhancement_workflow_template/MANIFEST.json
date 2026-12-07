@@ -23,9 +23,9 @@
     },
     {
       "path": "00_enhance_background/04_design_revision.md",
-      "sha256": "079f3cae07d284e61970311a6413cf3c9be2fcbd45e5ff85df6672bd2f5b41e1",
-      "bytes": 990,
-      "lines": 32
+      "sha256": "7d0ec3f4fa4f367f887d887fec9a5014c8dc05bf615b61218b011733e695c363",
+      "bytes": 1970,
+      "lines": 42
     },
     {
       "path": "00_enhance_background/05_requirements_design_consistency_and_traceability_review.md",
@@ -77,15 +77,15 @@
     },
     {
       "path": "00_enhance_background/Revised_requirements_definition_documents/30_detailed_design.md",
-      "sha256": "4bbb1e8f47d2d5b4993e67be92231ee00c243e7000b169c0c1a269c9c97ad2c6",
-      "bytes": 715,
-      "lines": 23
+      "sha256": "bafd59343fa3a574436b0997cd212353511986469747bd94ad4002df7583e142",
+      "bytes": 1298,
+      "lines": 31
     },
     {
       "path": "00_enhance_background/Revised_requirements_definition_documents/README_00_Revised_requirements_definition_documents.md",
-      "sha256": "b2390b46d7f05dfbca1a43a1b39e0bc5e1f1c8f59b9b9fe7b72862997dcdeaca",
-      "bytes": 2880,
-      "lines": 38
+      "sha256": "e360c06797d8374a2330a7170f7cd6cc0fe74f04be1d7b16d0da81c80153d663",
+      "bytes": 3566,
+      "lines": 42
     },
     {
       "path": "10_enhance_instruction/README_10.md",
@@ -101,21 +101,21 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
-      "sha256": "36671b9cab3904f6c059f51bcb18057e3b7d519750ed75c2621853c4d62d08b2",
-      "bytes": 2172,
-      "lines": 71
+      "sha256": "759cd97f386a1c0739f899d30cae990406bf5f32acc72457c359c16f3f8cabaf",
+      "bytes": 3733,
+      "lines": 82
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_implementation_instruction.md",
-      "sha256": "3bc9b5c28087dfd8a601a82954532e9ebab5874132e12ff552403aaf614c1cb5",
-      "bytes": 4910,
-      "lines": 132
+      "sha256": "c48e1c1cc126eff52aad478a3a59b5b5735b8006ed7ec0f22af1c232c76c3044",
+      "bytes": 6471,
+      "lines": 143
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md",
-      "sha256": "1ff0bb1e613daf2b90c9c77e0e5543f83f923d40e85bda0204e13b59f4624434",
-      "bytes": 7837,
-      "lines": 170
+      "sha256": "347570ab9d95e8a9c06a40c2ef162419c0fdb2450e18d85bbe8896aa228081d5",
+      "bytes": 10656,
+      "lines": 186
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/08_{{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_Remediation_Instruction.md",
@@ -161,9 +161,9 @@
     },
     {
       "path": "20_implementation_reports/TEMPLATE_implementation_report_detail.md",
-      "sha256": "e08cff80d27ea7ba40302c170578ddf4b802b419da9b5ef23b8c630b19a733ef",
-      "bytes": 2574,
-      "lines": 61
+      "sha256": "703100218ebcdb72fa28b3e184833dbb01fb9f2c711e3aadadf546ad45fc6919",
+      "bytes": 3186,
+      "lines": 69
     },
     {
       "path": "20_implementation_reports/TEMPLATE_package_execution_status_report.md",

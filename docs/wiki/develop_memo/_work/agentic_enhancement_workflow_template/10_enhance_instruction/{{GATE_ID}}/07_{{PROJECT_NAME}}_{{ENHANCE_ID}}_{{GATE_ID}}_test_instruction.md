@@ -94,11 +94,27 @@ Gate blockingとして維持するcanonical Browser E2E suite全体は原則3〜
 
 共通方針は`40_operator_workflows/BROWSER_E2E_GATE_POLICY.md`に保持してよいが、Test AgentがGate判定するために必要な具体的ruleを本書外へ委譲しない。
 
+### 7.3 Guarantee-driven independent verification
+
+ACごとに保証主張、risk、必要証拠、primary layer、独立性、固定Candidate・環境、判定条件を具体化する。Unit/Component/Contract/E2E/科学的反復は保証対象から選び、同一保証のために一律全層を重複実行しない。独立Reviewerは実装と更新済み内部詳細設計の整合、および上位契約への適合を確認する。期待値・Oracle・閾値は独立管理され、Coding self-checkやcandidate outputから生成して合格の根拠にしない。
+
+| Claim / AC | Risk | Evidence / layer | Independence | Candidate / environment | Decision rule |
+|---|---|---|---|---|---|
+| {{CLAIM}} | {{RISK}} | {{EVIDENCE}} | {{INDEPENDENCE}} | {{ENVIRONMENT}} | {{RULE}} |
+
+### 7.4 Long-running verification — conditional
+
+長時間反復は固定Candidate、runner、環境、設定、DGP/seed、試行数、失敗分母、閾値、停止・再開規則、資源予算を正式実行前に登録し、必要なOwner実行許可を得る。Agentは計画・準備・起動指示・終了後評価を担当し、計算は独立プロセスへ委ねる。ログ、Ledger、attempt ID、exit、子process回収、切断後状態、再開時の同一性を検証する。中断・欠測は事前規則に従い、未完了をPASSにしない。正式経路pilotでCPU/wall/RSS・起動・監視・記録費用と変動を測定し、余裕と停止規則を設定する。結果観測後に閾値・回数・予算を選択的に変更しない。
+
+Cold経路固有のIPC、分離、timeout、障害回収、技術失敗率はColdの証拠で評価する。Warmを科学反復へ採用する場合、固定Candidate・backend・DGP・seed・configのpaired比較、全CI/endpoint/diagnostics・正負例・失敗分母、順序・乱数・cache・例外後・RSSの状態汚染評価を事前に行う。複合失敗確率の統合規則は独立承認する。同等性が未証明なら既承認Cold条件を維持する。batch/常駐/並列化は再現性と実測により判断する。共通Runner新設を必須としない。
+
 ## 8. Protected passed-Gate regression
 
 | Previous Gate | Protected semantic | Regression Test Item | Required result |
 |---|---|---|---|
 | {{GATE_OR_NONE}} | {{SEMANTIC}} | {{ITEM_ID}} | PASS |
+
+変更影響閉包と共通重要機能を基準に対象を選定する。baselineとcandidateを比較可能な環境で検証し、raw resultとdispositionを分離する。NEW_REGRESSION / PRE_EXISTING_FAILURE / ENVIRONMENT_BLOCKED / NOT_VERIFIED / OUT_OF_SCOPEを区別し、対象外や未実施をPASSにしない。既存FAILは同一失敗の再現だけで免責せず、そのassertionで評価されなかった残りの保護不変条件も確認する。既存FAILを非blockingと扱える条件は本書内に具体化するかOwnerの限定判断を得る。必須証拠不足はBLOCKED、真のMUST AC違反（科学的違反を含む）はFAIL。
 
 ## 9. Transition Debt audit
 

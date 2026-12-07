@@ -37,6 +37,17 @@ dependency checkpoint / source state等はfactとして外部参照してよい�
 ## 6. Required implementation
 {{IMPLEMENTATION_INSTRUCTIONS}}
 
+
+### Delegated detailed design — A/B common rule
+
+Assigned implementation scopeのうち内部詳細設計はCoding Agentが作成・改訂する。Authorは対象Component、利用可能な既存詳細設計path（なければNONE）、作成・更新する設計書path、許容する変更範囲を本書内に具体化する: {{DELEGATED_DESIGN_SCOPE_AND_PATHS}}。
+
+- 適用可能な既存設計なし: Aとして設計を作成する。適用可能な設計あり: Bとして利用・改訂する。Componentごとに混在可能。既存設計の不備は下記の委譲境界内で修正する。
+- 科学的意味・機能要求・公開API/Schema・重要なArchitecture責務/依存方向・Privacy/安全性・互換性・独立受入条件は上位契約として維持する。
+- 内部Class、非公開Interface、内部データ構造、Private Method、局所Refactoringは、上位契約を満たしassigned scope内であればAgentが決定する。
+- 局所Blockingは観測事実、期待、再現、原因、影響を確認し、委譲内で修正・focused verification・記録して継続する。上位契約変更、影響不明、権限外、重大な科学・製品判断を要する場合は、論点・選択肢・根拠・影響を提示しOwner判断へ戻す。
+- 実装完了前に詳細設計を実装と同期する。A/B選択、設計変更理由、影響、検証結果は既存20 reportに記録する。独立Oracle・期待値・閾値の変更は独立管理とし、Coding Agentの設計権限に含めない。
+
 ## 7. Focused verification
 
 | Check | Command / method | Required result |
