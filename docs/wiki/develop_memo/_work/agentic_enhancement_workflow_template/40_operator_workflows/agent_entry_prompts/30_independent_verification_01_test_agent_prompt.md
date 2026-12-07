@@ -46,7 +46,7 @@ python "{{WORK_ROOT}}/40_operator_workflows/tools/validate_agent_execution_readi
 
 RunnerをAgent会話から分離し、終了コード・ログ・attempt ledger・子process回収・欠測を確認してから判定する。Cold/Warm変更は事前の同等性・失敗機構証拠なしに採用しない。Science runner自身は999を書かない。
 5. {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/ にTest Itemごとのcommand/exit/raw evidence、AC、tested SHA、再現手順を記録する。production/candidate test/contract/oracleを変更しない。外部harnessを用いる場合は07で承認済みの独立identityを記録する。
-6. {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/{{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__999_gate_decision.md にRun ID/Gate/Trial、Gate decision: PASS / FAIL / BLOCKED、Fixed Trial Candidate SHA、Tested Repository State（exact tested candidate）、Verification contract SHA（approved 07 source commit）、Authority record SHA（START_SHA）、Blocker classification、Trial identity handling、全AC・回帰・TD・根拠・残件を記録する。必要証拠が未完了ならPASSとしない。以前のBLOCKEDから再開する場合、旧証拠の適用性を確認し影響する項目を再検証、履歴を保持する。PASS/FAIL後は同一Trialの再判定を自動実行しない。
+6. {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/{{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__999_gate_decision.md にRun ID/Gate/Trial、Gate decision: PASS / FAIL / BLOCKED、Fixed Trial Candidate SHA、Tested Repository State（PASS/FAILはexact tested candidate。BLOCKEDのみ未実測はNONE、identity audit失敗は実際の観測SHA）、Verification contract SHA（approved 07 source commit）、Authority record SHA（START_SHA）、Blocker classification、Trial identity handling、全AC・回帰・TD・根拠・残件を記録する。必要証拠が未完了ならPASSとしない。以前のBLOCKEDから再開する場合、旧証拠の適用性を確認し影響する項目を再検証、履歴を保持する。PASS/FAIL後は同一Trialの再判定を自動実行しない。
 7. 管理branchの許可された30 evidenceだけをcommitし共通手順で終了する。Candidate worktreeは変更なしを確認する。Gate terminal routingはOperatorが担当する。
 
 ## 5. Commit / scope / terminal handoff

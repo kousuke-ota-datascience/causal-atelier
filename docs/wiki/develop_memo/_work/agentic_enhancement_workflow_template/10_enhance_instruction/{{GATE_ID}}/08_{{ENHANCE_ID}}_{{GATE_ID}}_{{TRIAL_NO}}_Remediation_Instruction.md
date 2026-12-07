@@ -108,3 +108,5 @@ NEW_FIXED_TRIAL_CANDIDATE_SHA != PREVIOUS_FAILED_CANDIDATE_SHA
 ```
 
 本08がproduction / automated-test等のsemantic remediationを要求する場合、previous failed candidateからnew candidateまでのrequired semantic surfacesに対応diffが存在しなければ`BLOCKED_REMEDIATION_NOT_APPLIED`とする。
+
+formal FAILの根拠として、failed 999に記録された当時のTest preflight SHA・実効Test grant・Fixed Candidate・actual tested SHA・approved 07の一致をreadinessで照合する。現行Trialの08は07を変更しない。新Candidateの独立Test開始時にもこの前提を再確認する。

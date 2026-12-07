@@ -130,3 +130,5 @@ Complete only when Gate decision=BLOCKED.
 ## 13. Effective upstream reliance
 
 999の判定は独立した実行事実を記録する。Authority record SHAはtest readiness時の管理branch commitであり、Fixed Candidateとは別である。Verification contract SHAはapproved 07を特定するcommit。Tested Repository Stateは実測したexact candidate SHAを記録する。承認終了だけで成立済みPASSを失効させない。active Trial、acceptance_revoked、当時の実効承認、現在のprotected/guarantee pathsの同一性を検証して下流依存の可否を決める。履歴のFAIL/BLOCKED/PASSを別Trialの証拠に読み替えない。
+
+PASS/FAILはTested Repository Stateがexact Fixed Trial Candidateでなければ成立しない。BLOCKEDのみ、Candidate未実測ならNONE、identity audit失敗なら実際に観測した完全SHAを記載する。すべての判定についてAuthority record SHAは当該判定を発行するTest Agentの実効grantを持つpreflight commitとする。後続処理は当時のgrantとCandidate/07を照合する。

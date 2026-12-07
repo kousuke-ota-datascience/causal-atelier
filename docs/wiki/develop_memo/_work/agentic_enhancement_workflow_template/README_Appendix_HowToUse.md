@@ -78,3 +78,7 @@ Test Agent prepares 07-specific preregistration, independent oracle/environment 
 ## 7. Operator obligations
 
 Use trusted records and actual separate roles. Same credentials capable of modifying both approval and implementation are procedural segregation, not technical ACL. Protect Owner decision sources and validate closure/permissions at issuance. If independent Reviewer, required execution environment, scientific oracle or remote unavailable, report blocker truthfully. No product/Science/999 PASS from readiness or developer fixture tests. No separate global state sheet.
+
+### Historical decision eligibility
+
+Before using prior 999 as a routing source, verify its recorded Test preflight SHA, active Trial, effective Test grant, 07 and Candidate. PASS and FAIL require exact tested Candidate; BLOCKED can record NONE if execution never started. A later grant cannot legitimize a previously unauthorized verdict. The Test grant must include the canonical 999 path. For direct 08, verify historical FAIL both on entry and at new Candidate test, with unchanged 07. If the prior record fails identity/authority checks, stop and resolve the actual evidence defect; do not reinterpret the verdict or fabricate retrospective approval.

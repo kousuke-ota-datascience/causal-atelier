@@ -20,7 +20,7 @@ Top-level: schema_version=1, workflow_version=issue26-v1, repository=owner/repo,
 - protected_sets[scope ID]: approval_id、source_commit=対応approval.target_commit、paths=exact repo-relative file/directory roots array。scopeは必要なtransitive normative closureを覆う。mutable 05/20/30 report、editable internal DDを混在させない。symlink/submodule、未固定外部資料、globを暗黙に許容しない。別scopeに分ければ無関係変更で全認可を失効させずに済む。
 - grants[]: role=single/package/assembly/test/repair/remediation/orchestrator/science、trial、package=Pxx（packageのみ）またはnull、state=ACTIVE/REVOKED、approval_id、protected_sets=scope IDs array、candidate_policy=NONE（coding/assembly/remediation/orchestrator）/ COMPLETION_REPORT またはexact candidate SHA（test/repair）、allowed_paths=array（file exact、directory prefixは末尾slash）。scienceはexact candidate SHA、registration_path、registration_commit=approval.target_commitを追加する。同一role/trial/packageのgrantはexactly one。許可範囲はOwnerがreviewし、広いnamespaceを無条件に認可しない。
 
-Packageはassigned packageのsource/DD/自身のstatus/checkpoint等の必要pathのみ。AssemblyはCompletion Report等の自身のTrial evidenceのみ。Testは自身のTrialの30 evidenceのみ。Scienceは登録されたraw experiment evidenceのみ、999を含めない。承認原文およびcurrent Trialのscience登録書を全Roleのwrite scopeから分離する。登録書は実体のある通常ファイルとし、raw output directoryとは分けるかexact output pathsを認可する。RepairはCandidate/固定Oracle/20/30 canonical reports外の明示test infrastructureだけ。Orchestratorは空allowed_paths。Coding roleは10/40/独立証拠・上位planningを変更しない。手続的write scopeをpost-commitで確認する。
+Packageはassigned packageのsource/DD/自身のstatus/checkpoint等の必要pathのみ。AssemblyはCompletion Report等の自身のTrial evidenceのみ。Testは自身のTrialの30 evidenceのみ。canonical 999の書き込み権限を必ず含む。Scienceは登録されたraw experiment evidenceのみ、999を含めない。承認原文およびcurrent Trialのscience登録書を全Roleのwrite scopeから分離する。登録書は実体のある通常ファイルとし、raw output directoryとは分けるかexact output pathsを認可する。RepairはCandidate/固定Oracle/20/30 canonical reports外の明示test infrastructureだけ。Orchestratorは空allowed_paths。Coding roleは10/40/独立証拠・上位planningを変更しない。手続的write scopeをpost-commitで確認する。
 
 ## 4. Example values (illustrative, not executable)
 
@@ -35,3 +35,5 @@ Packageはassigned packageのsource/DD/自身のstatus/checkpoint等の必要pat
 ## 5. Expiry and effective acceptance
 
 Grant終了時はstateをREVOKEDにする。完了済み独立PASSは当時のAuthority record SHAとapproved protected setsを参照し、通常のgrant終了だけでは取消さない。受入の真正性・保証が失われた場合はacceptance_revoked=trueと実際のOwner判断を記録し、必要な再検証を行う。新Trialは明示的にactive_trialを更新し旧999を履歴化する。新Trialの権限は別に確立する。旧Candidateを置換する際は過去証拠をGitに保持し、実質変更に必要な再認可・再検証を行う。
+
+PASSに限らずformal FAIL/BLOCKEDの後続routeも、999記載のAuthority record SHAにおける独立Test grant、当時のTrial・Candidate・07同一性を照合する。後からTest grantを有効化しても、当時の無権限判定を遡及的に正当化しない。FAILは実測Candidateの一致を要する。BLOCKEDで未実測の場合はTested Repository StateをNONEとする。

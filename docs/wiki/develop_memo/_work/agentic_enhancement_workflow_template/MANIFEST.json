@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. _bkup/ is historical non-executable archive material and excluded from current template inventory; do not instantiate it. All other current template files are included. Regenerate after template changes.",
-  "file_count": 83,
+  "file_count": 84,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -119,9 +119,9 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/08_{{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_Remediation_Instruction.md",
-      "sha256": "f3ad915eb79bb6edea2fd1126851ee32c991738a9fee2c87e7fc044b2fc90d6e",
-      "bytes": 4353,
-      "lines": 110
+      "sha256": "135e8878ba8563f51b562bf69b008647738cd60bc76f0922c2260b32fe2515dc",
+      "bytes": 4667,
+      "lines": 112
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/08_{{GATE_ID}}_{{REMEDIATION_PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
@@ -143,9 +143,9 @@
     },
     {
       "path": "10_enhance_instruction/GATE_AUTHORITY_RECORD.md",
-      "sha256": "a94b9e41a037d0555ad09ca413024d4cffcda59b500f511c7b9c4526c2a2d450",
-      "bytes": 5803,
-      "lines": 37
+      "sha256": "1c35b2675f22eca5085b7df2dbec8a5518ee7aec5d531916f2409411ce8d3a6e",
+      "bytes": 6255,
+      "lines": 39
     },
     {
       "path": "10_enhance_instruction/README_10.md",
@@ -221,9 +221,9 @@
     },
     {
       "path": "30_test_report/TEMPLATE_gate_decision_report.md",
-      "sha256": "0b7c19f0e731a4c1937e7282d5183931d7346a0d89f76e88d88c95d8f33ab4be",
-      "bytes": 5934,
-      "lines": 132
+      "sha256": "6cf20cd4f0c9e24eb6a0c27dc7ed096afa617cf608c08dda335e66e0253ebd49",
+      "bytes": 6358,
+      "lines": 134
     },
     {
       "path": "30_test_report/TEMPLATE_test_item_report.md",
@@ -257,8 +257,8 @@
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/30_independent_verification_01_test_agent_prompt.md",
-      "sha256": "28e764bb00e5c5879da299757c9268a6e4655f93f92266ff39b67957a259128a",
-      "bytes": 5928,
+      "sha256": "39e396d9e110a3de3940f00106b77690b3af1bcb2f232aa54d75563b4a2d19a6",
+      "bytes": 6016,
       "lines": 55
     },
     {
@@ -341,9 +341,9 @@
     },
     {
       "path": "40_operator_workflows/preflight/AGENT_EXECUTION_READINESS.md",
-      "sha256": "360468ab34488c58d01fbaa83e0fcae5b70b6f5275a62ad1bf237d69c25c2688",
-      "bytes": 4143,
-      "lines": 35
+      "sha256": "1bdd2dd0af973685726fa649312d0bab2009511eaafca96899da2d0e7bc92e1a",
+      "bytes": 4773,
+      "lines": 37
     },
     {
       "path": "40_operator_workflows/preflight/README_40_preflight.md",
@@ -406,6 +406,12 @@
       "lines": 58
     },
     {
+      "path": "40_operator_workflows/tools/test_published_template_integration.py",
+      "sha256": "a6d4ce303b6a0c4f7e526cd71c035122b8ae93ea022ecfd2ca5f33a3d89339d5",
+      "bytes": 19330,
+      "lines": 340
+    },
+    {
       "path": "40_operator_workflows/tools/test_readiness_integration.py",
       "sha256": "78e10e5d62f5a0aab996a89541853689204782fe4db8f7b640e6a8a3d888036d",
       "bytes": 15755,
@@ -431,9 +437,9 @@
     },
     {
       "path": "40_operator_workflows/tools/validate_agent_execution_readiness.py",
-      "sha256": "a6c5591f61749152cab5b11e2cc10876a4053c95deef55c3c20c3083ffd6f466",
-      "bytes": 23184,
-      "lines": 370
+      "sha256": "9e2f90650fbd3f706b837657fb1cb5a21cd35e09cbf4f311f5d328a9f88254c8",
+      "bytes": 25134,
+      "lines": 402
     },
     {
       "path": "40_operator_workflows/tools/workflow_evidence.py",
@@ -479,9 +485,9 @@
     },
     {
       "path": "README_Appendix_HowToUse.md",
-      "sha256": "f9f25effe853e665fe36b8c65a19a32d032b30af56b57a2e73471a31bbdfc1cb",
-      "bytes": 8361,
-      "lines": 80
+      "sha256": "a0b50e5eae1166e5280f76a664349def6ac92fe94cd08b6787ad58196a227b32",
+      "bytes": 9018,
+      "lines": 84
     },
     {
       "path": "README_NAMING_CONVENTION.md",

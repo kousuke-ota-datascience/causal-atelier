@@ -174,21 +174,43 @@ class Readiness:
             require(gate not in stack | {self.gate}, 'cyclic Gate dependency')
             upstream.accepted(stack | {self.gate})
 
-    def accepted(self, stack):
-        candidate = decision_candidate(self.repo, self.current, self.evidence_identity, self.trial, self.short_id, self.seven)
-        require(self.record.get('acceptance_revoked') is not True, 'upstream acceptance revoked')
-        prior = full_commit(self.repo, self.decision().get('Authority record SHA'))
+    def historical_decision(self, trial, expected):
+        """Check prior independent authority, including non-PASS routing evidence."""
+        fields = self.decision(trial)
+        require(fields['Gate decision'] == expected, 'unexpected historical Gate decision')
+        candidate = self.candidate(trial)
+        require(fields.get('Fixed Trial Candidate SHA') == candidate, 'decision candidate mismatch')
+        tested = fields.get('Tested Repository State')
+        if expected in {'PASS', 'FAIL'}:
+            require(tested == candidate, 'terminal decision tested candidate mismatch')
+        elif tested != 'NONE':
+            full_commit(self.repo, tested)  # BLOCKED may record a failed identity audit.
+        prior = full_commit(self.repo, fields.get('Authority record SHA'))
         ancestor(self.repo, prior, self.current)
+        require(prior != self.current, 'decision authority must precede publication')
         past = Readiness(self.repo, prior, self.identity, self.enhance_id, self.short_id)
-        require(past.trial == self.trial and past.candidate() == candidate, 'historical acceptance authority mismatch')
+        require(past.trial == trial and past.candidate() == candidate, 'historical decision authority mismatch')
+        frozen = full_commit(self.repo, fields.get('Verification contract SHA'))
+        ancestor(self.repo, frozen, prior)
+        require(entry(self.repo, frozen, past.seven) == entry(self.repo, prior, past.seven)
+                == entry(self.repo, candidate, past.seven), 'historical verification contract mismatch')
+        if past.exists(past.evidence('decision')):
+            require(past.decision()['Gate decision'] == 'BLOCKED', 'test start already had terminal decision')
+        check_guarantee_identity(self.repo, candidate, prior, past.candidate_paths)
         past_required = past.required_for(past.packages)
         rem = f'{past.directory}/08_{past.enhance_id}_{past.gate}_{past.trial}_Remediation_Instruction.md'
         if past.exists(rem):
             past_required.append(rem)
-        if not past.exists(rem):
+        else:
             past.assembly_chain(candidate)
         approved = past.authorize('test', None, candidate, past_required)
         protected = [path for key in approved['protected_sets'] for path in past.record['protected_sets'][key]['paths']]
+        return candidate, prior, protected
+
+    def accepted(self, stack):
+        candidate = decision_candidate(self.repo, self.current, self.evidence_identity, self.trial, self.short_id, self.seven)
+        require(self.record.get('acceptance_revoked') is not True, 'upstream acceptance revoked')
+        _, prior, protected = self.historical_decision(self.trial, 'PASS')
         check_guarantee_identity(self.repo, prior, self.current, protected)
         check_guarantee_identity(self.repo, candidate, self.current, self.guarantee_paths)
         self.verify_gate_deps(stack, self.packages)
@@ -224,6 +246,10 @@ class Readiness:
             require(not allowed if role == 'orchestrator' else all(p.startswith(prefix) for p in allowed), 'role write scope invalid')
             if role == 'assembly':
                 require(not any(overlaps(p, report20 + 'packages') for p in allowed), 'assembly cannot rewrite package evidence')
+            if role == 'test':
+                decision_path = self.evidence('decision')
+                require(any(decision_path == p or (p.endswith('/') and decision_path.startswith(p))
+                            for p in allowed), 'test grant cannot publish 999')
             if role == 'science':
                 require(not any(overlaps(p, self.evidence('decision')) for p in allowed), 'science runner cannot write Gate decision')
         elif role == 'repair':
@@ -241,6 +267,18 @@ class Readiness:
             dd = background + 'Revised_requirements_definition_documents/30_detailed_design'
             require(all(not overlaps(p, background) or p.rstrip('/') == dd + '.md' or p.rstrip('/') == dd or p.startswith(dd + '/') for p in allowed), 'coding cannot change upper planning documents')
         return result
+
+    def failed_candidate_for_remediation(self, remediation, trial):
+        text = self.text(remediation)
+        require(metadata_field(text, 'Gate') == self.gate and metadata_field(text, 'New Trial') == trial, '08 identity mismatch')
+        require(metadata_field(text, 'Remediation Mode') == 'CONSOLIDATED' and metadata_field(text, 'Execution Mode') == 'SINGLE_EXECUTION', 'unsupported direct remediation mode')
+        require(metadata_field(text, 'Original Gate semantic claim remains valid') == 'YES' and metadata_field(text, 'Original Acceptance Criteria remain valid') == 'YES', 'contract defect requires amendment')
+        old = metadata_field(text, 'Failed Trial')
+        require(re.fullmatch(r'0[1-9]|[1-9][0-9]', old) and int(old) < int(trial), 'invalid failed Trial')
+        failed, _, _ = self.historical_decision(old, 'FAIL')
+        require(failed == metadata_field(text, 'Previous Failed Candidate SHA'), 'missing exact formal FAIL')
+        require(entry(self.repo, failed, self.seven) == entry(self.repo, self.current, self.seven), 'formal FAIL remediation cannot change 07')
+        return failed
 
     def evaluate(self, role, trial, package=None):
         require(trial == self.trial, 'requested Trial is not active')
@@ -283,23 +321,17 @@ class Readiness:
             if self.exists(decision):
                 d = self.decision()
                 require(d.get('Gate decision') == 'BLOCKED' and d.get('Fixed Trial Candidate SHA') == candidate, 'terminal decision or mismatched prior candidate')
+                self.historical_decision(trial, 'BLOCKED')
             if role == 'repair':
                 require(self.exists(decision), 'repair needs prior BLOCKED evidence')
                 require(d.get('Blocker classification') in {'TEST_IMPLEMENTATION_DEFECT', 'TEST_ORCHESTRATION_DEFECT', 'TEST_ENVIRONMENT_DEFECT'} and d.get('Trial identity handling') == 'SAME_TRIAL', 'not authorized same-Trial test-side repair')
             if has_remediation:
-                previous = metadata_field(self.text(remediation), 'Previous Failed Candidate SHA')
-                require(full_commit(self.repo, previous) != candidate, 'unchanged failed candidate')
+                previous = self.failed_candidate_for_remediation(remediation, trial)
+                require(previous != candidate, 'unchanged failed candidate')
                 require(any(entry(self.repo, previous, p) != entry(self.repo, candidate, p) for p in self.candidate_paths), 'no candidate-surface remediation')
         if role == 'remediation':
             require(has_remediation and self.no_fixed_candidate() and not self.exists(decision) and package is None, 'only consolidated single remediation supported before candidate')
-            text = self.text(remediation)
-            require(metadata_field(text, 'Gate') == self.gate and metadata_field(text, 'New Trial') == trial, '08 identity mismatch')
-            require(metadata_field(text, 'Remediation Mode') == 'CONSOLIDATED' and metadata_field(text, 'Execution Mode') == 'SINGLE_EXECUTION', 'unsupported direct remediation mode')
-            require(metadata_field(text, 'Original Gate semantic claim remains valid') == 'YES' and metadata_field(text, 'Original Acceptance Criteria remain valid') == 'YES', 'contract defect requires amendment')
-            old = metadata_field(text, 'Failed Trial')
-            require(re.fullmatch(r'0[1-9]|[1-9][0-9]', old) and int(old) < int(trial), 'invalid failed Trial')
-            prior = self.decision(old)
-            require(prior['Gate decision'] == 'FAIL' and prior.get('Fixed Trial Candidate SHA') == self.candidate(old) == metadata_field(text, 'Previous Failed Candidate SHA'), 'missing exact formal FAIL')
+            self.failed_candidate_for_remediation(remediation, trial)
         result = self.authorize(role, package, candidate, required)
         self.verify_gate_deps(set(), active_packages)
         return result
