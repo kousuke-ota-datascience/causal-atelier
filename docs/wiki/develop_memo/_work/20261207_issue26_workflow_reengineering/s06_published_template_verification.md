@@ -36,3 +36,7 @@ Final run 9/9 PASS, 17.020 s. Actual oracle subprocess uses separate detached wo
 ## Remaining boundary
 
 Actual authenticated target Git checkout/remote verification remains unperformed (DNS unavailable); actual local Git transport evidence is not proof of authenticated target transport. Independent reviewer/actual Agent behavior remains required. Science-mode prior synthetic tests not re-executed in this new suite. The additional test file is test-only, never copied as a runtime module.
+
+## Post-commit reproduction
+
+After implementation commit 58a627ae34dbce83133b34a3a412fb52752532f9, locally applied its three changed executable-input document clarifications (08, 999 template, test entry prompt); SHA-256 for all three matched the committed manifest. Ran the exact new test suite against these current files: **9/9 PASS, 0 failures/errors/skips, 19.226 s**. This supersedes the earlier 17.020 s run for the affected actual-template integration tests, not for the earlier 81-case suite. No actual authenticated GitHub transport or independent Reviewer. Archive ref b19f685d8f464a06dadbc2afd976c108b491bc38 unchanged.
