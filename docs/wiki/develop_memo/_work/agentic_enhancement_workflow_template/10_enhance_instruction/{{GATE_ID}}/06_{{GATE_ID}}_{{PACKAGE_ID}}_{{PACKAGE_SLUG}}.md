@@ -84,3 +84,5 @@ source / previous checkpoint / test output / provenanceは外部参照してよ�
 ## 13. Approval and checkpoint boundary
 
 05_gate_authority.jsonのactive Trialとassigned Package grantを確認する。Pxx自体はTrialのmutable stateを保持しない。Protected inputsはassigned packageの追加normative dependencies、Checkpoint pathsは後続Package/Assemblyが依存する実装面をexact repository-relative pathsで指定する。checkpoint後に保証面が変化した場合は既存完了の適用性を再評価し、必要な限定修復と新checkpointを明示的に許可する。変更しないPackageを再実装しない。
+
+Candidate固定前にcheckpointの保証面・依存が失効した場合、Operatorが当該status reportのStateをPACKAGE_BLOCKEDにして根拠・影響を記録し、旧記録をGitに保持する。既存有効grantでscope内の局所修正または再検証を依存順に実施する。source差分が不要な再検証でも、必要checkを実施した実際のcommitを新checkpointに使用してstatus/detail reportを同期する。上位契約・権限外の変更やCandidate固定後は別の明示手続に従う。

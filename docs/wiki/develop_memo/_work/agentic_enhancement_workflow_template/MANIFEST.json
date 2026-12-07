@@ -95,9 +95,9 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
-      "sha256": "dd222a236ecc6770e21d7b0f25217a8445bd794a43d01f53d3dce7ca07cf2a44",
-      "bytes": 4402,
-      "lines": 86
+      "sha256": "5f7dac74aa782c4c77b47664a55a791eaaba9071abb9d178ac03bbd8323354c6",
+      "bytes": 4938,
+      "lines": 88
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_P00_work_package_plan.md",
@@ -395,9 +395,9 @@
     },
     {
       "path": "40_operator_workflows/tools/test_issue26_s06.py",
-      "sha256": "7291a3cab78a5078a6f4e7ec3ce2d22f25827d27dba34b579555ca7652164ba7",
-      "bytes": 6730,
-      "lines": 140
+      "sha256": "22d9bfa23800b85d7c1acc2a429c9ebfcd02f6ec82795c609a478ffeb9c383d0",
+      "bytes": 10147,
+      "lines": 201
     },
     {
       "path": "40_operator_workflows/tools/test_prompt_materialization.py",
@@ -431,9 +431,9 @@
     },
     {
       "path": "40_operator_workflows/tools/validate_agent_execution_readiness.py",
-      "sha256": "dc86ab50ceddf495aad8e8932581b9391da06ddcbc9ab7ded312e38ae4221121",
-      "bytes": 23043,
-      "lines": 368
+      "sha256": "a6c5591f61749152cab5b11e2cc10876a4053c95deef55c3c20c3083ffd6f466",
+      "bytes": 23184,
+      "lines": 370
     },
     {
       "path": "40_operator_workflows/tools/workflow_evidence.py",
@@ -479,9 +479,9 @@
     },
     {
       "path": "README_Appendix_HowToUse.md",
-      "sha256": "440a175544a1672c86fded8b36f65a226ed322bccaea7d4597065081f06d940b",
-      "bytes": 7332,
-      "lines": 76
+      "sha256": "f9f25effe853e665fe36b8c65a19a32d032b30af56b57a2e73471a31bbdfc1cb",
+      "bytes": 8361,
+      "lines": 80
     },
     {
       "path": "README_NAMING_CONVENTION.md",

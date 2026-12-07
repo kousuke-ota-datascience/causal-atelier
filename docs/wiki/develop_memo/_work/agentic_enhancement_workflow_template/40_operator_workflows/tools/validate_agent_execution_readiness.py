@@ -204,11 +204,13 @@ class Readiness:
             ancestor(self.repo, candidate, grant['registration_commit'])
         roots = [self.root + '/10_enhance_instruction', self.root + '/40_operator_workflows']
         sets = self.record['protected_sets']
-        approval_ids = {result['approval_id']}
         for key in result['protected_sets']:
             roots.extend(sets[key]['paths'])
-            approval_ids.add(sets[key]['approval_id'])
-        roots.extend(self.record['approvals'][key]['decision_path'] for key in approval_ids)
+        # Preserve every Owner decision locator in the current Gate record, not
+        # only those selected by this execution grant.
+        for approval in self.record['approvals'].values():
+            require(isinstance(approval, dict), 'invalid approval record')
+            roots.append(safe_path(approval.get('decision_path')))
         # Registration is frozen management evidence, not writable raw output.
         for grant in self.record['grants']:
             if grant.get('role') == 'science' and grant.get('trial') == self.trial:
