@@ -9,6 +9,7 @@
 
 - Project: {{PROJECT_NAME}}
 - Enhancement: {{ENHANCE_ID}}
+- Run ID: {{RUN_ID}}
 - Gate: {{GATE_ID}}
 - Trial: {{TRIAL_NO}}
 - Package: {{PACKAGE_ID}}

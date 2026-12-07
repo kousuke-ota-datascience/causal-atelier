@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
-  "file_count": 71,
+  "file_count": 77,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -88,10 +88,16 @@
       "lines": 42
     },
     {
-      "path": "10_enhance_instruction/README_10.md",
-      "sha256": "19a577849e20e12f454395160ee9967cefbf81d048b55becedc751bba632d508",
-      "bytes": 11837,
-      "lines": 232
+      "path": "10_enhance_instruction/{{GATE_ID}}/05_gate_authority.example.json",
+      "sha256": "97f3250cad49162d3e5a9bd2dccf070468cfe09a609779f51b0a7dae7b5963c6",
+      "bytes": 337,
+      "lines": 14
+    },
+    {
+      "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
+      "sha256": "f595b2be81bd1b3cd03a09955841ae44e422ed587e58989d928bc2a5cce2cb7d",
+      "bytes": 4418,
+      "lines": 86
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_P00_work_package_plan.md",
@@ -100,22 +106,16 @@
       "lines": 101
     },
     {
-      "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
-      "sha256": "759cd97f386a1c0739f899d30cae990406bf5f32acc72457c359c16f3f8cabaf",
-      "bytes": 3733,
-      "lines": 82
-    },
-    {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_implementation_instruction.md",
-      "sha256": "c48e1c1cc126eff52aad478a3a59b5b5735b8006ed7ec0f22af1c232c76c3044",
-      "bytes": 6471,
-      "lines": 143
+      "sha256": "0fcb54f93b057366b0f2c512c63593ad0035a27a4532f5af7966947e3eec6878",
+      "bytes": 7329,
+      "lines": 147
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md",
-      "sha256": "347570ab9d95e8a9c06a40c2ef162419c0fdb2450e18d85bbe8896aa228081d5",
-      "bytes": 10656,
-      "lines": 186
+      "sha256": "922664ed2c5f3bbda8dbe09e681b23e51b9be9e0234bfb4ca1094c996e08ed98",
+      "bytes": 11456,
+      "lines": 190
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/08_{{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_Remediation_Instruction.md",
@@ -142,6 +142,30 @@
       "lines": 36
     },
     {
+      "path": "10_enhance_instruction/README_10.md",
+      "sha256": "19a577849e20e12f454395160ee9967cefbf81d048b55becedc751bba632d508",
+      "bytes": 11837,
+      "lines": 232
+    },
+    {
+      "path": "20_implementation_reports/{{GATE_ID}}/README_20_GATE_ID.md",
+      "sha256": "ecbaff693644c632fe0da66b2088a01e44289a4051f5582dfaab67a26070fd9b",
+      "bytes": 758,
+      "lines": 16
+    },
+    {
+      "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/packages/README_20_GATE_ID_Trial_TRIAL_NO_packages.md",
+      "sha256": "d102a413aeeebc2ac12d9b28dd29c30f57234f19c895dcd80570aedf5c82b82f",
+      "bytes": 629,
+      "lines": 13
+    },
+    {
+      "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/README_20_GATE_ID_Trial_TRIAL_NO.md",
+      "sha256": "76c40c1e4962cec854cf349e9516985e6706efd431138a2a0338663be7ebbe6a",
+      "bytes": 681,
+      "lines": 11
+    },
+    {
       "path": "20_implementation_reports/README_20.md",
       "sha256": "2e2254f6a7532704e258a6bbc05df1f4d701c9de6343a744270dcdd54bfafbf0",
       "bytes": 4476,
@@ -149,15 +173,15 @@
     },
     {
       "path": "20_implementation_reports/TEMPLATE_implementation_checkpoint_report.md",
-      "sha256": "530ad59556b1e4c9fbb28e354e070309b6a1417cd9d39965469c0a1bcae2bfcf",
-      "bytes": 1710,
-      "lines": 55
+      "sha256": "f5eac311118aec13aaf5287a5533aa5191a1339a3ce2cf8f1bbd23c01850c662",
+      "bytes": 1731,
+      "lines": 56
     },
     {
       "path": "20_implementation_reports/TEMPLATE_implementation_completion_report.md",
-      "sha256": "156a9953b078fe5298635c0f3534bf376e47adb372836ef2831ce4bf99ccde35",
-      "bytes": 3509,
-      "lines": 99
+      "sha256": "c68ed4c8e0aa2e1a97b7667478eefb851c20c5430ce163c082ac31106aeb7feb",
+      "bytes": 3530,
+      "lines": 100
     },
     {
       "path": "20_implementation_reports/TEMPLATE_implementation_report_detail.md",
@@ -167,45 +191,9 @@
     },
     {
       "path": "20_implementation_reports/TEMPLATE_package_execution_status_report.md",
-      "sha256": "2e875e5d4c880bb98ba12bad046b0b01b298f21273b36461070f0748e41ce3c1",
-      "bytes": 1200,
-      "lines": 39
-    },
-    {
-      "path": "20_implementation_reports/{{GATE_ID}}/README_20_GATE_ID.md",
-      "sha256": "ecbaff693644c632fe0da66b2088a01e44289a4051f5582dfaab67a26070fd9b",
-      "bytes": 758,
-      "lines": 16
-    },
-    {
-      "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/README_20_GATE_ID_Trial_TRIAL_NO.md",
-      "sha256": "76c40c1e4962cec854cf349e9516985e6706efd431138a2a0338663be7ebbe6a",
-      "bytes": 681,
-      "lines": 11
-    },
-    {
-      "path": "20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/packages/README_20_GATE_ID_Trial_TRIAL_NO_packages.md",
-      "sha256": "d102a413aeeebc2ac12d9b28dd29c30f57234f19c895dcd80570aedf5c82b82f",
-      "bytes": 629,
-      "lines": 13
-    },
-    {
-      "path": "30_test_report/README_30.md",
-      "sha256": "07419eee9b7d1708f8a6399790a0ab2d6fbcbfc3a51b936546591a1c83b60d07",
-      "bytes": 3822,
-      "lines": 90
-    },
-    {
-      "path": "30_test_report/TEMPLATE_gate_decision_report.md",
-      "sha256": "d8d7a922d63cbc8b6a4c4c6bacfe86f94c3117732b25f8a7a5e479d551d10c48",
-      "bytes": 5026,
-      "lines": 123
-    },
-    {
-      "path": "30_test_report/TEMPLATE_test_item_report.md",
-      "sha256": "f922ad504fa638a403f6ac368ab37f8b2e41be58ecdbc5c27e748cb47dbdd184",
-      "bytes": 3349,
-      "lines": 101
+      "sha256": "aa87a2ce2a754c4a07a86d16245d1d08151bacf1fbb40c46a5a29d4e8cffce5b",
+      "bytes": 1275,
+      "lines": 41
     },
     {
       "path": "30_test_report/{{GATE_ID}}/README_30_GATE_ID.md",
@@ -220,16 +208,22 @@
       "lines": 11
     },
     {
-      "path": "40_operator_workflows/BROWSER_E2E_GATE_POLICY.md",
-      "sha256": "f36c04d24747bc56b9ce352e990d08a70e8bc024807a66fa395d605b1f088f36",
-      "bytes": 10751,
-      "lines": 267
+      "path": "30_test_report/README_30.md",
+      "sha256": "07419eee9b7d1708f8a6399790a0ab2d6fbcbfc3a51b936546591a1c83b60d07",
+      "bytes": 3822,
+      "lines": 90
     },
     {
-      "path": "40_operator_workflows/README_40.md",
-      "sha256": "9805d8418588f2676dcc3f0f4f572b8d5b6286d92096d677181897b7641296a9",
-      "bytes": 9887,
-      "lines": 292
+      "path": "30_test_report/TEMPLATE_gate_decision_report.md",
+      "sha256": "0b7c19f0e731a4c1937e7282d5183931d7346a0d89f76e88d88c95d8f33ab4be",
+      "bytes": 5934,
+      "lines": 132
+    },
+    {
+      "path": "30_test_report/TEMPLATE_test_item_report.md",
+      "sha256": "5858f6cdf657833137e363e8f995d263736e2673bf29040e2dac9a547ee80417",
+      "bytes": 3370,
+      "lines": 102
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/00_variable_conventions.md",
@@ -304,6 +298,12 @@
       "lines": 39
     },
     {
+      "path": "40_operator_workflows/BROWSER_E2E_GATE_POLICY.md",
+      "sha256": "f36c04d24747bc56b9ce352e990d08a70e8bc024807a66fa395d605b1f088f36",
+      "bytes": 10751,
+      "lines": 267
+    },
+    {
       "path": "40_operator_workflows/controlled_runbook/README_40_controlled_runbook.md",
       "sha256": "094a18cccdc559a0e4c64d4ba37865301366b35b9bb84e7c950cd0fa3d9f510d",
       "bytes": 1554,
@@ -352,6 +352,18 @@
       "lines": 23
     },
     {
+      "path": "40_operator_workflows/README_40.md",
+      "sha256": "9805d8418588f2676dcc3f0f4f572b8d5b6286d92096d677181897b7641296a9",
+      "bytes": 9887,
+      "lines": 292
+    },
+    {
+      "path": "40_operator_workflows/tools/gate_authority.py",
+      "sha256": "447f1b17da9427af4a59cb31ed4393ad090dfab78c11644a5557cf2ed2142035",
+      "bytes": 8667,
+      "lines": 165
+    },
+    {
       "path": "40_operator_workflows/tools/instantiate_agent_entry_prompts.py",
       "sha256": "d2bd25b5781c7a9eca2de421bc9427e92fc6808d8f536328c5a086a2bfac451f",
       "bytes": 3112,
@@ -364,6 +376,24 @@
       "lines": 104
     },
     {
+      "path": "40_operator_workflows/tools/test_gate_authority.py",
+      "sha256": "4a3fc82e1310f317e7cc78a96fe6af2d101fe27695e66063dcc2afba58f4a1ce",
+      "bytes": 4784,
+      "lines": 106
+    },
+    {
+      "path": "40_operator_workflows/tools/test_readiness_integration.py",
+      "sha256": "636ac489c7d61fb45f2d18a9ad4d5ae16d78c2b6dae89067882257064730af6c",
+      "bytes": 15588,
+      "lines": 282
+    },
+    {
+      "path": "40_operator_workflows/tools/test_workflow_evidence.py",
+      "sha256": "c0d0d6f7613a608402c8841b874c957f331961388a28e13ea4ad3e38b25ca3be",
+      "bytes": 4429,
+      "lines": 90
+    },
+    {
       "path": "40_operator_workflows/tools/test_workflow_metadata.py",
       "sha256": "0858b2b75d0b24d9f560feedb2b666148e414632af8c36215f80e4ad5c580c03",
       "bytes": 5189,
@@ -371,9 +401,15 @@
     },
     {
       "path": "40_operator_workflows/tools/validate_agent_execution_readiness.py",
-      "sha256": "538af571172986cf24c72cdba18a584c0a98547921b77f31c9eb0cb48e3c3384",
-      "bytes": 17187,
-      "lines": 347
+      "sha256": "bc33655f2789d2999510c83f6d22c21188f51480816016a3e50f52b4be7f78da",
+      "bytes": 22409,
+      "lines": 359
+    },
+    {
+      "path": "40_operator_workflows/tools/workflow_evidence.py",
+      "sha256": "84b915614f74113c0103977cf646d0c6bc7159acf33861acc58fc69ff6f28b04",
+      "bytes": 6230,
+      "lines": 124
     },
     {
       "path": "40_operator_workflows/tools/workflow_metadata.py",
@@ -406,12 +442,6 @@
       "lines": 45
     },
     {
-      "path": "README.md",
-      "sha256": "f5ce7730863e67a43ff8d94969cf72238a8bca57ec2314c60c71856e4bbdda0a",
-      "bytes": 50473,
-      "lines": 1225
-    },
-    {
       "path": "README_Appendix_HowToUse.md",
       "sha256": "536189dd6c6c7b9f23b5a095e6886139f5a2e583198cbf3f5573345ca3f37984",
       "bytes": 58520,
@@ -422,6 +452,12 @@
       "sha256": "92866c7b2a07495e88a1b02c08bc97747a54fcaafd7ecff2caaffccaff177565",
       "bytes": 2138,
       "lines": 69
+    },
+    {
+      "path": "README.md",
+      "sha256": "f5ce7730863e67a43ff8d94969cf72238a8bca57ec2314c60c71856e4bbdda0a",
+      "bytes": 50473,
+      "lines": 1225
     },
     {
       "path": "TEMPLATE_STRUCTURE.md",

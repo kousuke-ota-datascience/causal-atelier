@@ -1,347 +1,359 @@
 #!/usr/bin/env python3
+"""Authority-aware readiness. Mechanical eligibility, not Owner authentication or acceptance."""
 from __future__ import annotations
 
-from pathlib import Path
 import argparse
+import json
 import re
-import subprocess
 import sys
+import subprocess
+from pathlib import Path
 
-from readme_naming import readme_filename_for_directory
-from workflow_metadata import (
-    DependencySyntaxError,
-    ExecutionModeSyntaxError,
-    MetadataAmbiguityError,
-    RequiredPackagesSyntaxError,
-    metadata_field,
-    normalize_token,
-    normalize_trial,
-    parse_dependencies,
-    parse_execution_mode,
-    parse_gate_dependencies,
-    parse_required_packages,
-    validate_dependency_ids,
-)
+from gate_authority import (AuthorityError, ancestor, entry, full_commit, git,
+                            load_record, require, safe_path, validate_authority)
+from workflow_evidence import (check_guarantee_identity, check_write_scope,
+                               completion_candidate, decision_candidate, header,
+                               package_checkpoint, report_path, scope_identity)
+from workflow_metadata import (metadata_field, normalize_token, parse_dependencies,
+                               parse_execution_mode, parse_gate_dependencies,
+                               parse_required_packages)
 
-PROMPT_BY_MODE = {
-    "single": "10_normal_execution_01_single_execution_coding_agent_prompt.md",
-    "package": "10_normal_execution_02_work_package_coding_agent_prompt.md",
-    "assembly": "20_candidate_assembly_01_work_package_candidate_assembly_agent_prompt.md",
-    "test": "30_independent_verification_01_test_agent_prompt.md",
-    "remediation": "40_fail_remediation_01_fail_rework_coding_agent_prompt.md",
-    "orchestrator": "50_orchestration_01_gate_orchestrator_prompt.md",
+VERSION = 'issue26-v1'
+PROMPTS = {
+    'single': '10_normal_execution_01_single_execution_coding_agent_prompt.md',
+    'package': '10_normal_execution_02_work_package_coding_agent_prompt.md',
+    'assembly': '20_candidate_assembly_01_work_package_candidate_assembly_agent_prompt.md',
+    'test': '30_independent_verification_01_test_agent_prompt.md',
+    'repair': '31_blocked_test_repair_01_test_infrastructure_agent_prompt.md',
+    'remediation': '40_fail_remediation_01_fail_rework_coding_agent_prompt.md',
+    'orchestrator': '50_orchestration_01_gate_orchestrator_prompt.md',
+    'science': '30_independent_verification_01_test_agent_prompt.md',
 }
-RUNTIME_BY_MODE = {
-    "single": ("GATE_ID", "TRIAL_NO"),
-    "package": ("GATE_ID", "PACKAGE_ID", "TRIAL_NO"),
-    "assembly": ("GATE_ID", "TRIAL_NO"),
-    "test": ("GATE_ID", "TRIAL_NO"),
-    "remediation": ("GATE_ID", "REMEDIATION_PACKAGE_ID", "TRIAL_NO"),
-    "orchestrator": ("GATE_ID", "TRIAL_NO"),
-}
-FIXED = ("PROJECT_NAME", "ENHANCE_ID", "ENHANCE_SHORT_ID", "BRANCH_NAME", "REMOTE_NAME", "WORK_ROOT", "WORK_DIR_NAME")
-UNRESOLVED_SEMANTIC_MARKERS = ("KEEP_THIS_SEMANTIC_SENTENCE",)
-COMPLETE_STATES = {"PACKAGE_COMPLETE"}
+FIXED = ('PROJECT_NAME', 'ENHANCE_ID', 'ENHANCE_SHORT_ID', 'BRANCH_NAME', 'REMOTE_NAME',
+         'WORK_ROOT', 'WORK_DIR_NAME', 'REPOSITORY', 'RUN_ID', 'WORKFLOW_VERSION')
 
 
-def run(cmd, cwd):
-    p = subprocess.run(cmd, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    return p.returncode, p.stdout.strip(), p.stderr.strip()
+def read_text(repo, commit, path):
+    require(entry(repo, commit, path)[1] == 'blob', f'not regular file: {path}')
+    text = git(repo, 'show', f'{commit}:{path}').decode('utf-8')
+    require('{{' not in text and 'KEEP_THIS_SEMANTIC_SENTENCE' not in text, f'unmaterialized contract: {path}')
+    return text
 
 
-def fixed_assignments(text):
+def paths(text, label, allow_none=False):
+    value = metadata_field(text, label)
+    if allow_none and value == 'NONE':
+        return []
+    require(bool(value), f'missing {label}')
+    result = [safe_path(p.strip()) for p in value.split(',')]
+    require(len(result) == len(set(result)), f'duplicate {label}')
+    return result
+
+
+def exact_path(repo, current, path):
+    # ls-tree with literal path distinguishes absence from a malformed existing entry.
+    return bool(git(repo, 'ls-tree', '-z', current, '--', ':(literal)' + safe_path(path)))
+
+
+def unique_file(repo, current, directory, pattern):
+    raw = git(repo, 'ls-tree', '-z', current, '--', ':(literal)' + directory)
+    require(bool(raw), f'missing directory: {directory}')
+    names = git(repo, 'ls-tree', '-z', f'{current}:{directory}')
+    matches = [row.split(b'\t', 1)[1].decode('utf-8') for row in names.split(b'\0') if row and re.fullmatch(pattern, row.split(b'\t', 1)[1].decode('utf-8'))]
+    require(len(matches) == 1, f'contract resolver count={len(matches)}: {directory}/{pattern}')
+    return directory + '/' + matches[0]
+
+
+def overlaps(a, b):
+    a, b = a.rstrip('/'), b.rstrip('/')
+    return a == b or a.startswith(b + '/') or b.startswith(a + '/')
+
+
+class Readiness:
+    def __init__(self, repo, current, identity, enhance_id, short_id):
+        self.repo, self.current, self.identity = repo, full_commit(repo, current), identity
+        self.enhance_id, self.short_id = enhance_id, short_id
+        self.evidence_identity = dict(identity, enhance_id=enhance_id)
+        self.root = identity['work_root']
+        self.gate = identity['gate_id']
+        self.directory = self.root + '/10_enhance_instruction/' + self.gate
+        self.authority = self.directory + '/05_gate_authority.json'
+        self.record = load_record(repo, current, self.authority)
+        require(self.record.get('schema_version') == 1 and all(self.record.get(k) == v for k, v in identity.items()), 'current authority identity mismatch')
+        require(type(self.record.get('acceptance_revoked')) is bool, 'invalid acceptance revocation field')
+        self.trial = self.record.get('active_trial')
+        require(isinstance(self.trial, str) and re.fullmatch(r'0[1-9]|[1-9][0-9]', self.trial), 'invalid active Trial')
+        self.six = unique_file(repo, current, self.directory, r'06_(?!.*_P[0-9]{2}_).*\.md')
+        self.seven = unique_file(repo, current, self.directory, r'07_.*\.md')
+        self.six_text, self.seven_text = self.text(self.six), self.text(self.seven)
+        for text in (self.six_text, self.seven_text):
+            require(metadata_field(text, 'Gate') == self.gate, 'contract Gate mismatch')
+        self.mode = parse_execution_mode(metadata_field(self.six_text, 'Execution mode'))
+        self.packages = parse_required_packages(metadata_field(self.six_text, 'Required packages'))
+        require((self.mode == 'WORK_PACKAGE') == bool(self.packages), 'mode/package mismatch')
+        require('P00' not in self.packages, 'P00 is not an execution package')
+        self.pxx = {p: unique_file(repo, current, self.directory, rf'06_{self.gate}_{p}_.*\.md') for p in self.packages}
+        self.required = [self.six, self.seven]
+        self.package_required = {}
+        self.package_gate_deps = {}
+        self.deps = {}
+        self.gate_deps = {x.identifier for x in parse_gate_dependencies(metadata_field(self.six_text, 'Depends on'))}
+        self.candidate_paths = paths(self.six_text, 'Candidate paths')
+        self.guarantee_paths = paths(self.seven_text, 'Guarantee paths')
+        self.checkpoint_paths = {}
+        for text in (self.six_text, self.seven_text):
+            self.required.extend(paths(text, 'Protected inputs', allow_none=True))
+        for p, path in self.pxx.items():
+            text = self.text(path)
+            require(metadata_field(text, 'Gate') == self.gate and metadata_field(text, 'Package') == p, 'Pxx identity mismatch')
+            require(normalize_token(metadata_field(text, 'Self-containment')) == 'MUST' and normalize_token(metadata_field(text, 'Information isolation')) == 'MUST', 'Pxx isolation metadata missing')
+            self.package_required[p] = [path, *paths(text, 'Protected inputs', allow_none=True)]
+            self.checkpoint_paths[p] = paths(text, 'Checkpoint paths')
+            refs = parse_dependencies(metadata_field(text, 'Depends on'))
+            self.deps[p] = {r.identifier for r in refs if r.kind == 'package'}
+            require(self.deps[p] <= set(self.packages) - {p}, 'unknown or self package dependency')
+            self.package_gate_deps[p] = {r.identifier for r in refs if r.kind == 'gate'}
+            require(self.gate not in self.package_gate_deps[p], 'self Gate dependency')
+        for p in self.packages:
+            self.package_closure(p, set())
+        require(self.gate not in self.gate_deps, 'self Gate dependency')
+
+    def text(self, path):
+        return read_text(self.repo, self.current, path)
+
+    def package_closure(self, p, stack):
+        require(p not in stack, 'cyclic package dependency')
+        return self.deps[p] | set().union(*(self.package_closure(q, stack | {p}) for q in self.deps[p]))
+
+    def evidence(self, kind, trial=None, package=None):
+        return report_path(self.evidence_identity, trial or self.trial, self.short_id, kind, package)
+
+    def exists(self, path):
+        return exact_path(self.repo, self.current, path)
+
+    def decision(self, trial=None):
+        trial = trial or self.trial
+        fields = header(self.repo, self.current, self.evidence('decision', trial))
+        scope_identity(fields, self.evidence_identity, trial)
+        require(fields.get('Gate decision') in {'PASS', 'FAIL', 'BLOCKED'}, 'invalid Gate decision')
+        return fields
+
+    def candidate(self, trial=None):
+        return completion_candidate(self.repo, self.current, self.evidence_identity, trial or self.trial, self.short_id)
+
+    def no_fixed_candidate(self):
+        path = self.evidence('completion')
+        if not self.exists(path):
+            return True
+        fields = header(self.repo, self.current, path)
+        scope_identity(fields, self.evidence_identity, self.trial)
+        return fields.get('Status') == 'BLOCKED' and fields.get('Fixed Trial Candidate SHA') == 'NONE'
+
+    def checkpoint(self, p):
+        sha = package_checkpoint(self.repo, self.current, self.evidence_identity, self.trial, self.short_id, p)
+        check_guarantee_identity(self.repo, sha, self.current, [self.pxx[p], *self.checkpoint_paths[p]])
+        return sha
+
+    def assembly_chain(self, candidate=None):
+        checkpoints = {p: self.checkpoint(p) for p in self.packages}
+        for p in self.packages:
+            for dep in self.deps[p]:
+                ancestor(self.repo, checkpoints[dep], checkpoints[p])
+            if candidate is not None:
+                ancestor(self.repo, checkpoints[p], candidate)
+        return checkpoints
+
+    def required_for(self, packages):
+        return [*self.required, *(path for p in packages for path in self.package_required[p])]
+
+    def verify_gate_deps(self, stack, packages):
+        require(self.gate not in stack, 'cyclic Gate dependency')
+        gates = self.gate_deps | set().union(*(self.package_gate_deps[p] for p in packages))
+        for gate in sorted(gates):
+            upstream = Readiness(self.repo, self.current, dict(self.identity, gate_id=gate), self.enhance_id, self.short_id)
+            require(gate not in stack | {self.gate}, 'cyclic Gate dependency')
+            upstream.accepted(stack | {self.gate})
+
+    def accepted(self, stack):
+        candidate = decision_candidate(self.repo, self.current, self.evidence_identity, self.trial, self.short_id, self.seven)
+        require(self.record.get('acceptance_revoked') is not True, 'upstream acceptance revoked')
+        prior = full_commit(self.repo, self.decision().get('Authority record SHA'))
+        ancestor(self.repo, prior, self.current)
+        past = Readiness(self.repo, prior, self.identity, self.enhance_id, self.short_id)
+        require(past.trial == self.trial and past.candidate() == candidate, 'historical acceptance authority mismatch')
+        past_required = past.required_for(past.packages)
+        rem = f'{past.directory}/08_{past.enhance_id}_{past.gate}_{past.trial}_Remediation_Instruction.md'
+        if past.exists(rem):
+            past_required.append(rem)
+        if not past.exists(rem):
+            past.assembly_chain(candidate)
+        approved = past.authorize('test', None, candidate, past_required)
+        protected = [path for key in approved['protected_sets'] for path in past.record['protected_sets'][key]['paths']]
+        check_guarantee_identity(self.repo, prior, self.current, protected)
+        check_guarantee_identity(self.repo, candidate, self.current, self.guarantee_paths)
+        self.verify_gate_deps(stack, self.packages)
+
+    def authorize(self, role, package, candidate, required):
+        result = validate_authority(self.repo, current=self.current, record_path=self.authority,
+                                    identity=self.identity, role=role, trial=self.trial, package=package,
+                                    required_paths=list(dict.fromkeys(required)), candidate=candidate)
+        allowed = result['allowed_paths']
+        if role == 'science':
+            grant = next(g for g in self.record['grants'] if (g.get('role'), g.get('trial'), g.get('package')) == (role, self.trial, package))
+            require(self.record['approvals'][grant['approval_id']]['target_commit'] == grant.get('registration_commit'), 'science approval must bind registration commit')
+            ancestor(self.repo, candidate, grant['registration_commit'])
+        roots = [self.root + '/10_enhance_instruction', self.root + '/40_operator_workflows']
+        sets = self.record['protected_sets']
+        for key in result['protected_sets']:
+            roots.extend(sets[key]['paths'])
+        for path in allowed:
+            require(not any(overlaps(path, root) for root in roots), 'write scope overlaps protected authority/contract')
+        report20 = f'{self.root}/20_implementation_reports/{self.gate}/Trial{self.trial}/'
+        report30 = f'{self.root}/30_test_report/{self.gate}/Trial{self.trial}/'
+        if role in {'assembly', 'test', 'science', 'orchestrator'}:
+            prefix = report20 if role == 'assembly' else report30
+            require(not allowed if role == 'orchestrator' else all(p.startswith(prefix) for p in allowed), 'role write scope invalid')
+            if role == 'assembly':
+                require(not any(overlaps(p, report20 + 'packages') for p in allowed), 'assembly cannot rewrite package evidence')
+            if role == 'science':
+                require(not any(overlaps(p, self.evidence('decision')) for p in allowed), 'science runner cannot write Gate decision')
+        elif role == 'repair':
+            roots = self.candidate_paths + [self.root + '/20_implementation_reports', self.root + '/30_test_report']
+            require(not any(overlaps(p, root) for p in allowed for root in roots), 'repair may not alter candidate or canonical reports')
+        else:
+            require(not any(overlaps(p, self.root + '/30_test_report') for p in allowed), 'coding cannot write independent evidence')
+            implementation = self.root + '/20_implementation_reports/'
+            detail = f'{implementation}{self.gate}/{self.enhance_id}_{self.gate}_implementation_report_detail.md'
+            require(all(not overlaps(p, implementation) or p.startswith(report20) or p == detail for p in allowed), 'coding cannot rewrite other Gate/Trial evidence')
+            if role == 'package':
+                package_prefix = self.evidence('package', package=package).removesuffix('__status.md')
+                require(all(not overlaps(p, report20) or p.startswith(package_prefix + '_') for p in allowed), 'package cannot rewrite other package/candidate evidence')
+            background = self.root + '/00_enhance_background/'
+            dd = background + 'Revised_requirements_definition_documents/30_detailed_design'
+            require(all(not overlaps(p, background) or p.rstrip('/') == dd + '.md' or p.rstrip('/') == dd or p.startswith(dd + '/') for p in allowed), 'coding cannot change upper planning documents')
+        return result
+
+    def evaluate(self, role, trial, package=None):
+        require(trial == self.trial, 'requested Trial is not active')
+        if role == 'single':
+            require(self.mode == 'SINGLE_EXECUTION', 'single mode mismatch')
+        if role in {'package', 'assembly'}:
+            require(self.mode == 'WORK_PACKAGE', 'package mode mismatch')
+        candidate = None
+        active_packages = self.packages
+        if role == 'package':
+            require(package in self.packages, 'unassigned package')
+            active_packages = sorted({package} | self.package_closure(package, set()))
+        elif role == 'orchestrator':
+            active_packages = ()
+        required = self.required_for(active_packages)
+        completion = self.evidence('completion')
+        decision = self.evidence('decision')
+        remediation = f'{self.directory}/08_{self.enhance_id}_{self.gate}_{trial}_Remediation_Instruction.md'
+        has_remediation = self.exists(remediation)
+        if has_remediation:
+            required.append(remediation)
+        if role in {'single', 'package', 'assembly'}:
+            require(not has_remediation and self.no_fixed_candidate() and not self.exists(decision), 'normal execution after candidate/decision or formal remediation')
+        if role == 'package':
+            require(package in self.packages, 'unassigned package')
+            status = self.evidence('package', package=package)
+            if self.exists(status):
+                fields = header(self.repo, self.current, status)
+                scope_identity(fields, self.evidence_identity, self.trial)
+                require(fields.get('Package') == package and fields.get('State') in {'PACKAGE_IN_PROGRESS', 'PACKAGE_BLOCKED', 'INTERRUPTED'}, 'completed or invalid package status')
+            for dep in sorted(self.package_closure(package, set())):
+                self.checkpoint(dep)
+        if role == 'assembly':
+            self.assembly_chain()
+        if role in {'test', 'science', 'repair'}:
+            candidate = self.candidate()
+            if not has_remediation:
+                self.assembly_chain(candidate)
+            check_guarantee_identity(self.repo, candidate, self.current, self.candidate_paths)
+            if self.exists(decision):
+                d = self.decision()
+                require(d.get('Gate decision') == 'BLOCKED' and d.get('Fixed Trial Candidate SHA') == candidate, 'terminal decision or mismatched prior candidate')
+            if role == 'repair':
+                require(self.exists(decision), 'repair needs prior BLOCKED evidence')
+                require(d.get('Blocker classification') in {'TEST_IMPLEMENTATION_DEFECT', 'TEST_ORCHESTRATION_DEFECT', 'TEST_ENVIRONMENT_DEFECT'} and d.get('Trial identity handling') == 'SAME_TRIAL', 'not authorized same-Trial test-side repair')
+            if has_remediation:
+                previous = metadata_field(self.text(remediation), 'Previous Failed Candidate SHA')
+                require(full_commit(self.repo, previous) != candidate, 'unchanged failed candidate')
+                require(any(entry(self.repo, previous, p) != entry(self.repo, candidate, p) for p in self.candidate_paths), 'no candidate-surface remediation')
+        if role == 'remediation':
+            require(has_remediation and self.no_fixed_candidate() and not self.exists(decision) and package is None, 'only consolidated single remediation supported before candidate')
+            text = self.text(remediation)
+            require(metadata_field(text, 'Gate') == self.gate and metadata_field(text, 'New Trial') == trial, '08 identity mismatch')
+            require(metadata_field(text, 'Remediation Mode') == 'CONSOLIDATED' and metadata_field(text, 'Execution Mode') == 'SINGLE_EXECUTION', 'unsupported direct remediation mode')
+            require(metadata_field(text, 'Original Gate semantic claim remains valid') == 'YES' and metadata_field(text, 'Original Acceptance Criteria remain valid') == 'YES', 'contract defect requires amendment')
+            old = metadata_field(text, 'Failed Trial')
+            require(re.fullmatch(r'0[1-9]|[1-9][0-9]', old) and int(old) < int(trial), 'invalid failed Trial')
+            prior = self.decision(old)
+            require(prior['Gate decision'] == 'FAIL' and prior.get('Fixed Trial Candidate SHA') == self.candidate(old) == metadata_field(text, 'Previous Failed Candidate SHA'), 'missing exact formal FAIL')
+        result = self.authorize(role, package, candidate, required)
+        self.verify_gate_deps(set(), active_packages)
+        return result
+
+
+def assignments(text):
     out = {}
     for key in FIXED:
-        m = re.search(rf"(?m)^\s*{re.escape(key)}\s*=\s*(.+?)\s*$", text)
-        if m:
-            out[key] = m.group(1).strip()
+        matches = re.findall(rf'(?m)^{key}=([^\r\n]+)$', text)
+        require(len(matches) == 1 and '{{' not in matches[0], f'unresolved or duplicate {key}')
+        out[key] = matches[0]
     return out
 
 
-def safe_field(text, label, failures, source):
-    try:
-        return metadata_field(text, label)
-    except MetadataAmbiguityError as exc:
-        failures.append(("CONTENT_COMPLETENESS", f"{source}: {exc}"))
-        return ""
-
-
-def known_gate_ids(work_root):
-    base = work_root / "10_enhance_instruction"
-    return {p.name.upper() for p in base.glob("G??") if p.is_dir() and re.fullmatch(r"G\d{2}", p.name, re.I)} if base.is_dir() else set()
-
-
-def known_package_ids(gate_dir):
-    ids = set()
-    if gate_dir.is_dir():
-        for p in gate_dir.glob("06_*.md"):
-            m = re.search(r"(?:^|_)(P\d{2})(?:_|\.)", p.name, re.I)
-            if m:
-                ids.add(m.group(1).upper())
-    return ids
-
-
-def resolve_gate_contracts(work_root, gate):
-    gate_dir = work_root / "10_enhance_instruction" / gate
-    if not gate_dir.is_dir():
-        return gate_dir, [], []
-    g06 = sorted(p for p in gate_dir.glob("06_*.md") if not re.search(r"(?:^|_)P\d{2}(?:_|\.)", p.name, re.I))
-    g07 = sorted(gate_dir.glob("07_*.md"))
-    return gate_dir, g06, g07
-
-
-def package_report_candidates(work_root, gate, trial):
-    base = work_root / "20_implementation_reports" / gate / f"Trial{trial}" / "packages"
-    return sorted(base.glob("*.md")) if base.is_dir() else []
-
-
-def check_package_dependency(work_root, gate, package, trial, failures):
-    matches = []
-    for report in package_report_candidates(work_root, gate, trial):
-        text = report.read_text(encoding="utf-8")
-        rg = safe_field(text, "Gate", failures, str(report))
-        rp = safe_field(text, "Package", failures, str(report))
-        rt = safe_field(text, "Trial", failures, str(report))
-        state = safe_field(text, "State", failures, str(report))
-        if normalize_token(rg) == gate and normalize_token(rp) == package and normalize_trial(rt) == trial:
-            matches.append((report, normalize_token(state)))
-    if len(matches) != 1:
-        return False, f"{package}: canonical package report resolver count={len(matches)}"
-    report, state = matches[0]
-    if state not in COMPLETE_STATES:
-        return False, f"{package}: dependency state is {state or 'missing'}, not PACKAGE_COMPLETE"
-    return True, f"{package}: complete via {report.relative_to(work_root)}"
-
-
-def gate_decision_records(work_root, gate, failures):
-    base = work_root / "30_test_report" / gate
-    records = []
-    if not base.is_dir():
-        return records
-    for trial_dir in base.glob("Trial*"):
-        m = re.fullmatch(r"Trial(\d{1,2})", trial_dir.name, re.I)
-        if not m:
-            continue
-        trial_no = int(m.group(1))
-        for report in trial_dir.glob("*999_gate_decision.md"):
-            text = report.read_text(encoding="utf-8")
-            decision = safe_field(text, "Gate decision", failures, str(report))
-            report_gate = safe_field(text, "Gate", failures, str(report))
-            if report_gate and normalize_token(report_gate) != gate:
-                continue
-            records.append((trial_no, report, normalize_token(decision)))
-    return sorted(records, key=lambda x: (x[0], x[1].name))
-
-
-def check_gate_pass_dependency(work_root, gate, failures):
-    records = gate_decision_records(work_root, gate, failures)
-    if not records:
-        return False, f"{gate} PASS evidence missing"
-    latest_trial = max(x[0] for x in records)
-    latest = [x for x in records if x[0] == latest_trial]
-    if len(latest) != 1:
-        return False, f"{gate}: latest Trial{latest_trial:02d} 999 decision count={len(latest)}"
-    _, report, decision = latest[0]
-    if decision != "PASS":
-        return False, f"{gate}: latest canonical Gate decision is {decision or 'missing'}, not PASS"
-    return True, f"{gate} PASS via {report.relative_to(work_root)}"
+def checkout(repo, branch, remote, repository, expected_remote=None):
+    require(git(repo, 'branch', '--show-current').decode().strip() == branch, 'wrong branch')
+    require(not git(repo, 'status', '--porcelain', '--untracked-files=all').strip(), 'dirty worktree')
+    url = git(repo, 'remote', 'get-url', remote).decode().strip()
+    match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+/[^/]+?)(?:\.git)?', url)
+    require(match and match.group(1).lower() == repository.lower(), 'repository remote mismatch')
+    head = git(repo, 'rev-parse', 'HEAD').decode().strip()
+    remote_ref = 'refs/heads/' + branch
+    observed = git(repo, 'ls-remote', '--exit-code', remote, remote_ref).decode().strip()
+    require(observed == (expected_remote or head) + '\t' + remote_ref, 'remote HEAD mismatch')
+    return head
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--work-root", required=True, type=Path)
-    p.add_argument("--mode", required=True, choices=sorted(RUNTIME_BY_MODE))
-    p.add_argument("--gate-id")
-    p.add_argument("--package-id")
-    p.add_argument("--trial-no")
-    p.add_argument("--remediation-package-id")
-    args = p.parse_args()
-
-    work_root = args.work_root.resolve()
-    gate = (args.gate_id or "").upper()
-    package = (args.package_id or "").upper()
-    trial = normalize_trial(args.trial_no or "")
-    prompts = work_root / "40_operator_workflows" / "agent_entry_prompts"
-    failures, warns, infos = [], [], []
-
-    if not work_root.is_dir():
-        failures.append(("EXECUTION_RESOLVABILITY", f"WORK_ROOT does not exist: {work_root}"))
-
-    if prompts.is_dir():
-        prompt_readme = readme_filename_for_directory(work_root, prompts)
-        required = set(PROMPT_BY_MODE.values()) | {"00_variable_conventions.md", prompt_readme}
-        missing = sorted(name for name in required if not (prompts / name).is_file())
-        if missing:
-            failures.append(("ARTIFACT_COMPLETENESS", "missing prompt files: " + ", ".join(missing)))
-        if (prompts / "README.md").exists():
-            failures.append(("ARTIFACT_COMPLETENESS", "nested unqualified README.md is forbidden"))
-    else:
-        failures.append(("ARTIFACT_COMPLETENESS", f"missing prompt directory: {prompts}"))
-
-    supplied = {"GATE_ID": args.gate_id, "PACKAGE_ID": args.package_id, "TRIAL_NO": args.trial_no, "REMEDIATION_PACKAGE_ID": args.remediation_package_id}
-    missing_runtime = [key for key in RUNTIME_BY_MODE[args.mode] if not supplied.get(key)]
-    if missing_runtime:
-        failures.append(("EXECUTION_RESOLVABILITY", "missing runtime values: " + ", ".join(missing_runtime)))
-    if gate and not re.fullmatch(r"G\d{2}", gate):
-        failures.append(("EXECUTION_RESOLVABILITY", f"invalid GATE_ID format: {gate}"))
-    if package and not re.fullmatch(r"P\d{2}", package):
-        failures.append(("EXECUTION_RESOLVABILITY", f"invalid PACKAGE_ID format: {package}"))
-
-    selected = prompts / PROMPT_BY_MODE[args.mode]
-    selected_text = selected.read_text(encoding="utf-8") if selected.is_file() else ""
-    assignments = fixed_assignments(selected_text)
-    for key in FIXED:
-        value = assignments.get(key, "")
-        if not value:
-            failures.append(("CONTENT_COMPLETENESS", f"selected prompt lacks explicit {key}"))
-        elif "{{" in value:
-            failures.append(("CONTENT_COMPLETENESS", f"selected prompt has unresolved {key}: {value}"))
-    for marker in UNRESOLVED_SEMANTIC_MARKERS:
-        if marker in selected_text:
-            failures.append(("CONTENT_COMPLETENESS", f"selected prompt contains unresolved semantic-body marker: {marker}"))
-
-    gids = known_gate_ids(work_root) if work_root.is_dir() else set()
-    if gate and gate not in gids:
-        failures.append(("EXECUTION_RESOLVABILITY", f"GATE_ID not derived from repository artifacts: {gate}"))
-
-    execution_mode = None
-    required_packages = ()
-    if gate and re.fullmatch(r"G\d{2}", gate):
-        gate_dir, g06, g07 = resolve_gate_contracts(work_root, gate)
-        if not gate_dir.is_dir():
-            failures.append(("ARTIFACT_COMPLETENESS", f"Gate directory missing: {gate_dir}"))
-        if len(g06) != 1:
-            failures.append(("EXECUTION_RESOLVABILITY", f"Gate 06 resolver count={len(g06)}"))
-        if len(g07) != 1:
-            failures.append(("EXECUTION_RESOLVABILITY", f"Gate 07 resolver count={len(g07)}"))
-
-        if len(g06) == 1:
-            six_text = g06[0].read_text(encoding="utf-8")
-            six_gate = safe_field(six_text, "Gate", failures, str(g06[0]))
-            status = safe_field(six_text, "Contract status", failures, str(g06[0]))
-            raw_gate_dep = safe_field(six_text, "Depends on", failures, str(g06[0]))
-            raw_mode = safe_field(six_text, "Execution mode", failures, str(g06[0]))
-            raw_packages = safe_field(six_text, "Required packages", failures, str(g06[0]))
-            if normalize_token(six_gate) != gate:
-                failures.append(("CONTENT_COMPLETENESS", f"Gate 06 Gate must be {gate}; got {six_gate or 'missing'}"))
-            if normalize_token(status) != "FROZEN":
-                failures.append(("CONTENT_COMPLETENESS", f"Gate 06 Contract status must be FROZEN; got {status or 'missing'}"))
-            try:
-                gate_deps = parse_gate_dependencies(raw_gate_dep)
-            except DependencySyntaxError as exc:
-                failures.append(("EXECUTION_RESOLVABILITY", f"Gate 06 Depends on: {exc}"))
-                gate_deps = ()
-            id_errors = validate_dependency_ids(gate_deps, known_gate_ids=gids)
-            for err in id_errors:
-                failures.append(("EXECUTION_RESOLVABILITY", err))
-            if not id_errors:
-                for ref in gate_deps:
-                    ok, evidence = check_gate_pass_dependency(work_root, ref.identifier, failures)
-                    if ok:
-                        infos.append(("GATE_DEPENDENCY_EVIDENCE", evidence))
-                    else:
-                        failures.append(("EXECUTION_RESOLVABILITY", evidence))
-            try:
-                execution_mode = parse_execution_mode(raw_mode)
-            except ExecutionModeSyntaxError as exc:
-                failures.append(("EXECUTION_RESOLVABILITY", str(exc)))
-            try:
-                required_packages = parse_required_packages(raw_packages)
-            except RequiredPackagesSyntaxError as exc:
-                failures.append(("EXECUTION_RESOLVABILITY", str(exc)))
-                required_packages = ()
-            if execution_mode == "SINGLE_EXECUTION" and required_packages:
-                failures.append(("EXECUTION_RESOLVABILITY", "SINGLE_EXECUTION requires Required packages: NONE"))
-            if execution_mode == "WORK_PACKAGE" and not required_packages:
-                failures.append(("EXECUTION_RESOLVABILITY", "WORK_PACKAGE requires one or more Required packages"))
-            existing_packages = known_package_ids(gate_dir)
-            missing_required = sorted(set(required_packages) - existing_packages)
-            if missing_required:
-                failures.append(("ARTIFACT_COMPLETENESS", "required Pxx files missing: " + ", ".join(missing_required)))
-
-        if len(g07) == 1:
-            seven_text = g07[0].read_text(encoding="utf-8")
-            status = safe_field(seven_text, "Verification contract status", failures, str(g07[0]))
-            if normalize_token(status) != "FROZEN":
-                failures.append(("CONTENT_COMPLETENESS", f"Gate 07 Verification contract status must be FROZEN; got {status or 'missing'}"))
-
-    if args.mode == "single" and execution_mode and execution_mode != "SINGLE_EXECUTION":
-        failures.append(("EXECUTION_RESOLVABILITY", f"requested single mode conflicts with Gate 06 Execution mode={execution_mode}"))
-    if args.mode in {"package", "assembly"} and execution_mode and execution_mode != "WORK_PACKAGE":
-        failures.append(("EXECUTION_RESOLVABILITY", f"requested {args.mode} mode requires Gate 06 Execution mode=WORK_PACKAGE; got {execution_mode}"))
-
-    if args.mode == "package" and gate and package and trial:
-        gate_dir = work_root / "10_enhance_instruction" / gate
-        matches = sorted(gate_dir.glob(f"06_{gate}_{package}_*.md")) if gate_dir.is_dir() else []
-        if package not in required_packages:
-            failures.append(("EXECUTION_RESOLVABILITY", f"PACKAGE_ID {package} is not in Gate 06 Required packages={list(required_packages)}"))
-        if len(matches) != 1:
-            failures.append(("EXECUTION_RESOLVABILITY", f"assigned Pxx resolver count={len(matches)}"))
-        if len(matches) == 1:
-            pxx_text = matches[0].read_text(encoding="utf-8")
-            self_contained = safe_field(pxx_text, "Self-containment", failures, str(matches[0]))
-            info_isolation = safe_field(pxx_text, "Information isolation", failures, str(matches[0]))
-            if normalize_token(self_contained) != "MUST":
-                failures.append(("INFORMATION_ISOLATION", f"Self-containment must be MUST; got {self_contained or 'missing'}"))
-            if normalize_token(info_isolation) != "MUST":
-                failures.append(("INFORMATION_ISOLATION", f"Information isolation must be MUST; got {info_isolation or 'missing'}"))
-            raw_dep = safe_field(pxx_text, "Depends on", failures, str(matches[0]))
-            if not raw_dep:
-                failures.append(("EXECUTION_RESOLVABILITY", "Pxx Depends on declaration missing or empty"))
-            else:
-                try:
-                    refs = parse_dependencies(raw_dep)
-                except DependencySyntaxError as exc:
-                    failures.append(("EXECUTION_RESOLVABILITY", str(exc)))
-                    refs = ()
-                id_errors = validate_dependency_ids(refs, known_package_ids=required_packages, known_gate_ids=gids)
-                for err in id_errors:
-                    failures.append(("EXECUTION_RESOLVABILITY", err))
-                if not id_errors:
-                    for ref in refs:
-                        if ref.kind == "package":
-                            ok, evidence = check_package_dependency(work_root, gate, ref.identifier, trial, failures)
-                        else:
-                            ok, evidence = check_gate_pass_dependency(work_root, ref.identifier, failures)
-                        if ok:
-                            infos.append(("DEPENDENCY_EVIDENCE", evidence))
-                        else:
-                            failures.append(("EXECUTION_RESOLVABILITY", evidence))
-            issuance = safe_field(pxx_text, "Status at issuance", failures, str(matches[0]))
-            infos.append(("DECLARED_PXX_STATUS", f"{issuance or 'not declared'} (diagnostic only)"))
-
-        if "assigned Pxxのみ" not in selected_text and "assigned Pxx only" not in selected_text:
-            failures.append(("INFORMATION_ISOLATION", "package prompt does not state assigned-Pxx-only authority"))
-        if "仕様補完目的で以下を読んではならない" not in selected_text:
-            failures.append(("INFORMATION_ISOLATION", "package prompt lacks explicit forbidden-read guardrail"))
-
-    branch = assignments.get("BRANCH_NAME", "")
-    if branch and "{{" not in branch:
-        rc, current, err = run(["git", "branch", "--show-current"], work_root)
-        if rc == 0:
-            if current != branch:
-                failures.append(("EXECUTION_RESOLVABILITY", f"branch mismatch: expected={branch}, current={current}"))
-        else:
-            warns.append(("REPOSITORY_BRANCH", f"git branch check unavailable: {err or 'unknown error'}"))
-
-    print("AGENT EXECUTION READINESS")
-    axes = ["ARTIFACT_COMPLETENESS", "CONTENT_COMPLETENESS", "EXECUTION_RESOLVABILITY", "INFORMATION_ISOLATION"]
-    for axis in axes:
-        msgs = [m for c, m in failures if c == axis]
-        print(f"{axis}: {'FAIL' if msgs else 'PASS'}")
-        for msg in msgs:
-            print(f"  - {msg}")
-    for name, msg in warns:
-        print(f"[WARN] {name}: {msg}")
-    for name, msg in infos:
-        print(f"[INFO] {name}: {msg}")
-
-    if failures:
-        print("OVERALL: BLOCKED")
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--work-root', type=Path, required=True)
+    parser.add_argument('--mode', choices=sorted(PROMPTS), required=True)
+    parser.add_argument('--gate-id', required=True)
+    parser.add_argument('--trial-no', required=True)
+    parser.add_argument('--package-id')
+    parser.add_argument('--check-from', help='Post-commit, before push: exact preflight START_SHA')
+    args = parser.parse_args()
+    try:
+        work = args.work_root.resolve()
+        repo = Path(git(work, 'rev-parse', '--show-toplevel').decode().strip())
+        root = work.relative_to(repo).as_posix()
+        safe_path(root)
+        require(re.fullmatch(r'G[0-9]{2}', args.gate_id), 'invalid Gate ID')
+        require(re.fullmatch(r'0[1-9]|[1-9][0-9]', args.trial_no), 'invalid Trial')
+        prompt = work / '40_operator_workflows' / 'agent_entry_prompts' / PROMPTS[args.mode]
+        fixed = assignments(prompt.read_text(encoding='utf-8'))
+        require(fixed['WORK_ROOT'] == root and fixed['WORK_DIR_NAME'] == work.name and fixed['WORKFLOW_VERSION'] == VERSION, 'instance identity/version mismatch')
+        if args.check_from:
+            full_commit(repo, args.check_from)
+        current = checkout(repo, fixed['BRANCH_NAME'], fixed['REMOTE_NAME'], fixed['REPOSITORY'], args.check_from)
+        entry(repo, current, prompt.relative_to(repo).as_posix())
+        identity = dict(workflow_version=VERSION, repository=fixed['REPOSITORY'], branch=fixed['BRANCH_NAME'], work_root=root, run_id=fixed['RUN_ID'], gate_id=args.gate_id)
+        start = args.check_from or current
+        result = Readiness(repo, start, identity, fixed['ENHANCE_ID'], fixed['ENHANCE_SHORT_ID']).evaluate(args.mode, args.trial_no, args.package_id)
+        if args.check_from:
+            result['changed_paths'] = check_write_scope(repo, start, current, result['allowed_paths'])
+            result['checked_commit'] = current
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        print('OVERALL: WRITE_SCOPE_VERIFIED' if args.check_from else 'OVERALL: READY_FOR_AGENT_EXECUTION')
+        return 0
+    except (AuthorityError, ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+        print(f'OVERALL: BLOCKED: {exc}', file=sys.stderr)
         return 2
-    print("OVERALL: READY_FOR_AGENT_EXECUTION")
-    return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

@@ -7,12 +7,12 @@
 Assigned Coding Agentが本書だけでpackageのnormative execution responsibilityを理解できること。
 
 - Gate: {{GATE_ID}}
-- Trial: {{TRIAL_NO}}
 - Package: {{PACKAGE_ID}}
 - Parent 06 (traceability): {{PATH_06}}
 - P00 Plan (traceability): {{PATH_P00}}
 - Depends on: {{DEPENDENCIES_OR_NONE}}
-- Status at issuance: READY_TO_EXECUTE / BLOCKED_BY_DEPENDENCY
+- Protected inputs: {{REPO_RELATIVE_PROTECTED_PATHS_OR_NONE}}
+- Checkpoint paths: {{REPO_RELATIVE_PACKAGE_GUARANTEE_SURFACES}}
 
 ## 1. Purpose
 {{PURPOSE}}
@@ -64,7 +64,7 @@ Package completion時:
 1. implementation-affecting changeをcommitする。
 2. implementation checkpoint full SHAを固定する。
 3. `implementation_checkpoint_report`を作成する。
-4. `*_in_progress.md`へexecution statusを記録する。
+4. canonical `{{ENHANCE_SHORT_ID}}-{{GATE_ID}}_{{TRIAL_NO}}_{{PACKAGE_ID}}__status.md`へStateとcheckpoint full SHAを記録する。
 5. report-only commitが別ならcheckpoint SHAと区別する。
 
 ## 10. Package completion criteria
@@ -80,3 +80,7 @@ source / previous checkpoint / test output / provenanceは外部参照してよ�
 - continuation不能 -> `PACKAGE_BLOCKED`
 - Gate PASS / FAILは判定しない。
 - next packageへ勝手に先行しない。
+
+## 13. Approval and checkpoint boundary
+
+05_gate_authority.jsonのactive Trialとassigned Package grantを確認する。Pxx自体はTrialのmutable stateを保持しない。Protected inputsはassigned packageの追加normative dependencies、Checkpoint pathsは後続Package/Assemblyが依存する実装面をexact repository-relative pathsで指定する。checkpoint後に保証面が変化した場合は既存完了の適用性を再評価し、必要な限定修復と新checkpointを明示的に許可する。変更しないPackageを再実装しない。

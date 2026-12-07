@@ -8,11 +8,11 @@
 - Gate: {{GATE_ID}}
 - Branch: {{BRANCH}}
 - Baseline: {{BASELINE_FULL_SHA}}
-- Contract status: DRAFT_NOT_FROZEN
 - Execution Mode: SINGLE_EXECUTION / WORK_PACKAGE
 - Depends on: {{GATE_DEPENDENCIES_OR_NONE}}
 - Required packages: {{REQUIRED_PACKAGE_IDS_OR_NONE}}
-- canonical evidence-derived state model: {{CONTROL_SHEET_PATH}}
+- Protected inputs: {{REPO_RELATIVE_PROTECTED_PATHS_OR_NONE}}
+- Candidate paths: {{REPO_RELATIVE_CANDIDATE_SURFACES}}
 
 ## 1. Gate definition / acceptance claim
 
@@ -35,7 +35,7 @@
 
 {{EFFECTIVE_CURRENT_CONTEXT}}
 
-外部requirement / design / Control Sheetはfact source / provenanceとして参照してよいが、本Gateのimplementation ruleを外部へ委譲しない。
+外部requirement / designはfact source / provenanceとして参照してよいが、本Gateのimplementation ruleを外部へ委譲しない。
 
 ## 3. Execution Mode decision
 
@@ -134,10 +134,14 @@ Trial completion時:
 - source / test / migration / runtime target
 - previous PASS evidence
 - approved requirement / design provenance
-- canonical evidence-derived state modelのverified fact
+- canonical evidence reportのverified fact
 
 参照先は本書のnormative implementation semanticsを変更・補完するauthorityとして扱わない。本書とverified factが衝突し実装判断不能な場合は推測せず`BLOCKED_CONTRACT_AMBIGUITY`として停止する。
 
 ## 15. Stop condition
 
 Coding sideは`READY_FOR_TEST`または明示的`BLOCKED_*`で停止する。Gate PASSを宣言しない。
+
+## 16. Authority and identity metadata
+
+承認・実行認可はGate-local 05_gate_authority.jsonから解決する。本書の存在や歴史的表示から承認を推論しない。Protected inputsは本書以外の全transitively normative upper contract paths（comma-separated、NONEは他に保護対象がない場合のみ）。Candidate pathsはproduction、candidate-side tests、schema、migration、dependency/lock、runtime/config等の実行同一性に必要な閉包を明示する。exact repository-relative pathまたはdirectory rootを指定し、globや可変approval/reportを含めない。未確定のpathや変更予定の新規fileは適切なdirectory rootで覆う。候補固定時点にはすべて存在すること。実質的変更は上位契約と影響範囲に従って処理し、承認の再発行は必要な範囲に限る。

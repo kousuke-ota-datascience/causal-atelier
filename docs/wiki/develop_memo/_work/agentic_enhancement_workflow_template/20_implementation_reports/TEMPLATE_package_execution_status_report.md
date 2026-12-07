@@ -7,12 +7,14 @@
 > **Evidence self-containment**: このreportだけでstatus・実施内容・observed facts・判断理由を理解できるよう記載する。external path / SHA / logはevidenceとして参照してよいが、reportの結論を参照先へ委譲しない。
 
 
+- Run ID: {{RUN_ID}}
 - Gate: {{GATE_ID}}
 - Trial: {{TRIAL_NO}}
 - Package: {{PACKAGE_ID}}
-- Execution status: PACKAGE_COMPLETE / PACKAGE_IN_PROGRESS / PACKAGE_BLOCKED / INTERRUPTED
+- State: PACKAGE_COMPLETE / PACKAGE_IN_PROGRESS / PACKAGE_BLOCKED / INTERRUPTED
 - Instruction: {{INSTRUCTION_PATH}}
 - Starting SHA: {{STARTING_SHA}}
+- Implementation checkpoint SHA: {{CHECKPOINT_FULL_SHA_OR_NONE}}
 - Latest implementation SHA: {{LATEST_IMPLEMENTATION_SHA_OR_NONE}}
 - Timestamp: {{TIMESTAMP_ISO8601_TZ}}
 

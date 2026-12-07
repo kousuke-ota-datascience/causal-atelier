@@ -6,8 +6,8 @@
 - Project: {{PROJECT_NAME}}
 - Enhancement: {{ENHANCE_ID}}
 - Gate: {{GATE_ID}}
-- Verification contract status: DRAFT_NOT_FROZEN
-- canonical evidence-derived state model (verified-fact reference): {{CONTROL_SHEET_PATH}}
+- Protected inputs: {{REPO_RELATIVE_PROTECTED_PATHS_OR_NONE}}
+- Guarantee paths: {{REPO_RELATIVE_UPSTREAM_GUARANTEE_SURFACES}}
 
 ## 1. Acceptance authority
 
@@ -41,10 +41,10 @@ PASS後にdownstreamが依存可能になるcontract:
 ## 5. Candidate identity audit — MUST FIRST
 
 1. Fixed Trial Candidate SHAを取得する。
-2. actual checkout / HEADを記録する。
-3. 相違がある場合、Fixed Candidate以降のdiffを確認する。
-4. production / automated-test / migration / dependency semantics変更の有無を判定する。
-5. candidate identityが不明なら本体testへ進まず`BLOCKED`。
+2. 管理branchでrole-aware readinessを実施し、current Authority record SHAとCandidate pathsの同一性を確認する。
+3. clean detached worktreeでexact Fixed Candidateをcheckoutし、actual tested SHAを記録する。
+4. 独立Oracle/fixture/期待値のapproved identityと環境を確認する。外部harnessが必要なら本書の事前規定で別途pinする。
+5. candidate / authority / verification identityが不明なら本体testへ進まずBLOCKED。
 
 ## 6. Acceptance Criteria
 
@@ -184,3 +184,7 @@ formal FAIL後のnext Trialでは08が存在し得る。
 - `30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/..._{{TEST_ITEM_ID}}_*.md`
 - `30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/..._999_gate_decision.md`
 - PASS / FAIL / BLOCKED後に停止
+
+## 15. Authority and guarantee metadata
+
+Gate-local 05_gate_authority.jsonが実効承認を判定する。Protected inputsには本書以外の独立Oracle、期待値、fixture、科学設定、上位契約等の固定対象をrepository-relative pathで列挙する。Guarantee pathsにはPASS後に下流工程が依存する保証を実現するsource/schema/dependency/runtime等の閉包を指定する。過小な閉包指定は承認審査で解消する。変更があれば既存999を無条件に再利用せず、影響する保証の再評価を行う。旧999、Candidate、実行証拠は保存する。

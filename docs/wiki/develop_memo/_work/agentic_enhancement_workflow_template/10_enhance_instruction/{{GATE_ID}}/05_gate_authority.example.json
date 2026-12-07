@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "workflow_version": "issue26-v1",
+  "repository": "{{REPOSITORY}}",
+  "branch": "{{BRANCH_NAME}}",
+  "work_root": "{{WORK_ROOT}}",
+  "run_id": "{{RUN_ID}}",
+  "gate_id": "{{GATE_ID}}",
+  "active_trial": "{{TRIAL_NO}}",
+  "acceptance_revoked": false,
+  "approvals": {},
+  "protected_sets": {},
+  "grants": []
+}

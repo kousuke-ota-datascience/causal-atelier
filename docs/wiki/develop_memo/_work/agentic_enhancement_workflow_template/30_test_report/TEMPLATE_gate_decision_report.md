@@ -9,13 +9,18 @@
 
 - Project: {{PROJECT_NAME}}
 - Enhancement: {{ENHANCE_ID}}
+- Run ID: {{RUN_ID}}
 - Gate: {{GATE_ID}}
 - Trial: {{TRIAL_NO}}
 - Reserved Test Item ID: 999
-- Status: PASS / FAIL / BLOCKED
+- Gate decision: PASS / FAIL / BLOCKED
 - Fixed Trial Candidate SHA: {{FIXED_TRIAL_CANDIDATE_FULL_SHA}}
 - Tested Repository State: {{TESTED_REPOSITORY_FULL_SHA}}
 - 07 Contract: {{PATH_07}}
+- Verification contract SHA: {{APPROVED_07_SOURCE_FULL_SHA}}
+- Authority record SHA: {{TEST_PREFLIGHT_START_FULL_SHA}}
+- Blocker classification: {{CLASSIFICATION_OR_NA}}
+- Trial identity handling: SAME_TRIAL / NEW_TRIAL_BY_EXPLICIT_DECISION / N/A
 - Completion report: {{COMPLETION_REPORT_PATH}}
 - Applicable 08: {{PATH_OR_NONE}}
 - Decision timestamp: {{TIMESTAMP_ISO8601_TZ}}
@@ -75,7 +80,7 @@ Test implementation / orchestration / environment defectまたはUNKNOWNによ�
 
 ## 8. Established contract after PASS
 
-Complete only when Status=PASS.
+Complete only when Gate decision=PASS.
 
 ### Established semantic claim
 {{NEWLY_ESTABLISHED_SEMANTICS_OR_NA}}
@@ -87,7 +92,7 @@ This section is the acceptance-contract consequence of Gate PASS.
 
 ## 9. Canonical Gate state consequence after PASS
 
-Complete only when Status=PASS.
+Complete only when Gate decision=PASS.
 
 - Gate state authority: this canonical 999 Gate Decision
 - Mutable state / promotion artifact update: NONE
@@ -96,7 +101,7 @@ Complete only when Status=PASS.
 
 ## 10. Failure remediation input
 
-Complete only when Status=FAIL.
+Complete only when Gate decision=FAIL.
 
 - Failure facts: {{FAILURE_FACTS_OR_NA}}
 - Browser E2E failure classification (if applicable): {{CLASSIFICATION_OR_NA}}
@@ -111,13 +116,17 @@ The Gate Decision records failure evidence. Final 08 mode selection is performed
 
 ## 11. Blocker record
 
-Complete only when Status=BLOCKED.
+Complete only when Gate decision=BLOCKED.
 
 - Blocker class: prerequisite / environment / test implementation / test orchestration / candidate identity / contract ambiguity / unsafe operation / other
 - Browser E2E failure classification (if applicable): {{CLASSIFICATION_OR_NA}}
 - Facts: {{BLOCKER_FACTS_OR_NA}}
 - Required owner/action: {{OWNER_ACTION_OR_NA}}
-- Trial identity handling: SAME_TRIAL / NEW_TRIAL_BY_EXPLICIT_DECISION / UNDECIDED
+- Trial handling rationale: {{TRIAL_HANDLING_RATIONALE}}
 
 ## 12. Final rationale
 {{FINAL_RATIONALE}}
+
+## 13. Effective upstream reliance
+
+999の判定は独立した実行事実を記録する。Authority record SHAはtest readiness時の管理branch commitであり、Fixed Candidateとは別である。Verification contract SHAはapproved 07を特定するcommit。Tested Repository Stateは実測したexact candidate SHAを記録する。承認終了だけで成立済みPASSを失効させない。active Trial、acceptance_revoked、当時の実効承認、現在のprotected/guarantee pathsの同一性を検証して下流依存の可否を決める。履歴のFAIL/BLOCKED/PASSを別Trialの証拠に読み替えない。
