@@ -15,3 +15,9 @@ WF-09 review navigation and pre-freeze authoring order/readiness metadata fixes 
 - [S03 basic design](workflow_basic_design.md) — implementation specification for approval/identity, delegated design, verification and migration.
 - 91fd77b0c3d0880520506a9e2c1c186a79fb5f4f: safe pre-freeze authoring sequence and metadata fixes. No runtime validation executed.
 - Next: coherent S04/S05 implementation; all new execution/approval rules remain NOT_RELEASED.
+
+## S04/S05 progress
+
+- edbb19467489cb675917b4799885e90da777cb56: seven design/contract/evidence templates updated for delegated DD, independent verification, regression disposition and long-running verification; manifest entries refreshed.
+- [Authority component implementation and tests](implementation_candidate/README.md): staged and developer-tested (9 tests); not integrated or released.
+- Next: canonical metadata and readiness/prompt integration, independent tests, release. Do not launch new G01 on partially migrated template.
