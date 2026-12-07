@@ -1,453 +1,8 @@
-# Independent Test / Audit Agent Prompt
+# Independent Test / Audit Agent — issue26-v1
 
-## 1. Invocation parameters
+## 1. Execution identity
 
-Human / Orchestrator は実行前に以下を確定して与える。
-
-```text
-GATE_ID={{GATE_ID}}
-TRIAL_NO={{TRIAL_NO}}
-```
-
-固定値:
-
-```text
-PROJECT_NAME={{PROJECT_NAME}}
-ENHANCE_ID={{ENHANCE_ID}}
-ENHANCE_SHORT_ID={{ENHANCE_SHORT_ID}}
-BRANCH_NAME={{BRANCH_NAME}}
-REMOTE_NAME={{REMOTE_NAME}}
-WORK_ROOT={{WORK_ROOT}}
-```
-
-本実行では、上記の `GATE_ID` および `TRIAL_NO` を以降の placeholder に代入して実行せよ。
-
----
-
-## 2. Responsibility boundary
-
-本 Agent の責務は、指定された Gate / Trial について、
-
-1. repository state を確認する
-2. freeze 済み Gate 07 を正確に1件特定する
-3. Implementation Completion Report から Fixed Trial Candidate identity を取得する
-4. Candidate identity audit を行う
-5. 07 が要求する independent verification を実行する
-6. Test Item ごとの raw evidence と判定を記録する
-7. Test Item `999_gate_decision` として Gate Decision を記録する
-8. test evidence を commit / push する
-9. `PASS` / `FAIL` / 明示的な `BLOCKED_*` 状態を報告する
-
-ことである。
-
-本 Agent は implementation を修正しない。
-
-本 Agent は PASS を得るために Acceptance Criteria、test、production code、migration、dependency 等を変更しない。
-
----
-
-## 3. Repository preflight
-
-検証開始前に以下を実行せよ。
-
-```bash
-git branch --show-current
-git status --porcelain
-git rev-parse HEAD
-```
-
-以下を確認する。
-
-* current branch が `{{BRANCH_NAME}}` であること
-* working tree が clean であること
-* Test Agent 実行開始時 HEAD を `TEST_START_SHA` として記録すること
-
-current branch が異なる場合、または開始時点で uncommitted change が存在する場合は、既存変更を reset / checkout / restore / stash / commit してはならない。
-
-その場合は verification を開始せず、`BLOCKED_REPOSITORY_STATE` として終了せよ。
-
----
-
-## 4. Normative verification contract
-
-以下 directory から、指定された `GATE_ID` に対応する freeze 済み Gate 07 を**正確に1件**特定せよ。
-
-```text
-{{WORK_ROOT}}/
-10_enhance_instruction/
-  {{GATE_ID}}/
-    07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md
-```
-
-該当 07 が存在しない、または一意に特定できない場合は verification を開始せず停止せよ。
-
-特定した **07 のみ**を normative verification contract とする。
-
-以下を Acceptance Criteria の補完・修正・解釈のために読んではならない。
-
-* 06
-* Pxx
-* 00〜30 の planning / analysis 文書
-* ADR
-* Gate decomposition
-* 他 Gate の文書
-* 過去 Enhancement の文書
-* issue
-* commit message
-* 外部 Web
-
-repository / source / automated test / runtime output は、実際の observation / evidence を取得する目的では参照してよい。
-
-ただし、それらを期待仕様の authority として扱ってはならない。
-
-> repository から観測方法を発見してよい。
-> repository や上流資料から Acceptance Criteria を発見してはならない。
-
-07 だけでは Acceptance Criteria、PASS / FAIL 条件、protected regression、Transition Debt 等を一意に判断できない場合、他資料へ探索を広げてはならない。
-
-その場合は `BLOCKED_CONTRACT_AMBIGUITY` として停止せよ。
-
----
-
-## 5. Fixed Trial Candidate identity
-
-以下の current Trial Implementation Completion Report を確認せよ。
-
-```text
-{{WORK_ROOT}}/
-20_implementation_reports/
-  {{GATE_ID}}/
-    Trial{{TRIAL_NO}}/
-      {{ENHANCE_SHORT_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__implementation_completion.md
-```
-
-Implementation Completion Report は **candidate identity evidence としてのみ**参照してよい。
-
-Implementation Completion Report の内容から Acceptance Criteria を補完・変更してはならない。
-
-report から exact
-
-```text
-FIXED_TRIAL_CANDIDATE_SHA
-```
-
-を取得せよ。
-
-以下の場合は `BLOCKED_CANDIDATE_IDENTITY` として停止せよ。
-
-* Implementation Completion Report が存在しない
-* `FIXED_TRIAL_CANDIDATE_SHA` が記録されていない
-* SHA が一意でない
-* SHA に対応する commit が repository に存在しない
-* test target と candidate identity の対応を監査できない
-
-candidate commit の存在確認を行う。
-
-```bash
-git cat-file -e "{{FIXED_TRIAL_CANDIDATE_SHA}}^{commit}"
-git show --stat --oneline --decorate --no-renames "{{FIXED_TRIAL_CANDIDATE_SHA}}"
-```
-
----
-
-## 6. Candidate identity audit
-
-07 に定義された Candidate identity audit を**最初の Test Item**として実行せよ。
-
-最低限以下を記録する。
-
-* `TEST_START_SHA`
-* `FIXED_TRIAL_CANDIDATE_SHA`
-* test 実行対象の actual HEAD / repository state
-* `git status`
-* candidate と actual test target の関係
-* candidate 後に差分が存在する場合、その差分
-* test target が Fixed Trial Candidate と同一の semantic implementation state であることの根拠
-
-candidate と actual repository state が異なる場合は、07 の規定に従って diff を audit する。
-
-差分が documentation-only / non-semantic であることを証明できない場合、独自判断で test を続行してはならない。
-
-状況に応じて `BLOCKED_CANDIDATE_IDENTITY` または 07 が要求する判定とする。
-
-formal FAIL remediation Trial で current Remediation Contract に `PREVIOUS_FAILED_CANDIDATE_SHA` が定義されている場合は、product verification 開始前に以下も確認する。
-
-```text
-FIXED_TRIAL_CANDIDATE_SHA != PREVIOUS_FAILED_CANDIDATE_SHA
-```
-
-同一 candidate が再提出されている場合は `BLOCKED_CANDIDATE_IDENTITY` として停止する。
-
----
-
-## 7. Independent verification
-
-07 に記載された Test Item 計画、Acceptance Criteria、protected regression、Transition Debt audit を実行せよ。
-
-各 Test Item について最低限以下を記録する。
-
-* Test Item ID
-* 対応する Acceptance Criteria / verification purpose
-* command / input
-* test target identity
-* observed output
-* evidence
-* result
-
-  * `PASS`
-  * `FAIL`
-  * `BLOCKED`
-* 判定理由
-
-自動 assertion が実用的な箇所では自動検証を優先する。
-
-manual observation / screenshot は補助 evidence として利用してよいが、自動検証可能な事項について automation の代替としてはならない。
-
-### Browser E2E Test Item — conditional
-
-07が`BROWSER_E2E`として定義したGate blocking Test Itemのみを実行する。本Agentが詳細仕様証明のためにBrowser E2E scopeを追加しない。
-
-Browser E2Eでは、07が定義するcanonical command / environment bootstrap / semantic synchronization / observable assertionをauthorityとする。URL到達やfixed timeoutだけをworkspace readyの代替にしない。
-
-Browser E2E failure時は修正へ進まず、evidenceに基づき可能な限り次へ分類する。
-
-```text
-PRODUCT_INTEGRATION_DEFECT
-TEST_IMPLEMENTATION_DEFECT
-TEST_ORCHESTRATION_DEFECT
-TEST_ENVIRONMENT_DEFECT
-UNKNOWN
-```
-
-分類はdiagnosisでありGate Decisionそのものではない。product / contract violationをverifiedできた場合のみFAIL候補とし、test implementation / orchestration / environment defectまたはUNKNOWNのためproduct correctnessを判定できない場合はBLOCKED候補とする。
-
----
-
-## 8. Prohibited actions
-
-本 Agent は以下を変更してはならない。
-
-* production code
-* automated test code
-* migration definition
-* dependency definition
-* Package implementation
-* Acceptance Criteria
-* 06 / 07 / Pxx
-* architecture / planning contract
-
-以下も禁止する。
-
-* FAIL を回避するための test 修正
-* expected value の変更
-* assertion の弱体化
-* error suppression
-* skip / xfail の追加
-* Candidate implementation の修正
-* Acceptance Criteria の再解釈による PASS 化
-* 他資料を参照した仕様補完
-
-implementation defect を発見した場合、本 Agent は修正せず **FAIL evidence として記録する**。
-
----
-
-## 9. Test evidence reports
-
-以下 directory に current Trial の independent verification evidence を作成せよ。
-
-```text
-{{WORK_ROOT}}/
-30_test_report/
-  {{GATE_ID}}/
-    Trial{{TRIAL_NO}}/
-```
-
-07 に定義された各 Test Item について、以下の filename convention を使用する。
-
-```text
-{{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__<TEST_ITEM_ID>.md
-```
-
-例:
-
-```text
-{{ENHANCE_ID}}-G00_01__001_candidate_identity.md
-{{ENHANCE_ID}}-G00_01__999_gate_decision.md
-```
-
-各 item report は、その Test Item の raw evidence と判定を単独で追跡可能な状態にする。
-
-Browser E2E Test ItemがFAIL / BLOCKEDの場合は、利用可能な範囲で以下も保存・参照する。
-
-* Playwright trace / screenshot / video
-* browser console / page errors
-* relevant network request / response（URL / method / request body / response status / response body。secretはredact）
-* API / worker logs
-* Compose / service state
-* exact command / timestamp
-* failed synchronization point / assertion
-* failure classification
-
-HTTP status単体をroot causeとせず、intentional negative responseとactual failing assertionを区別する。
-
----
-
-## 10. Gate Decision — Test Item 999
-
-すべての必要 Test Item の実行後、07 の Gate Decision semantics に従って、
-
-```text
-999_gate_decision
-```
-
-を作成せよ。
-
-Gate Decision は以下のいずれかとする。
-
-```text
-PASS
-FAIL
-BLOCKED
-```
-
-### PASS
-
-07 が要求するすべての Mandatory Acceptance Criteria、protected regression、Transition Debt audit、candidate identity audit が PASS している場合のみ許可する。
-
-Coding Agent の、
-
-```text
-READY_FOR_TEST
-PACKAGE_READY
-self-verification PASS
-```
-
-を Gate PASS evidence として扱ってはならない。
-
-### FAIL
-
-Fixed Trial Candidate の product / contract behavior が、有効な 07 Acceptance Criteria に違反している場合。
-
-FAIL の場合、failure を implementation defect として evidence 化する。Browser E2E failureではproduct / contract violationをsupportするevidenceとdiagnostic classificationを併記する。
-
-Test Agent 自身で修正してはならない。
-
-### BLOCKED
-
-candidate identity、contract ambiguity、environment / prerequisite 等により Acceptance を判定できない場合。Browser E2Eのtest implementation / orchestration / environment defectまたはUNKNOWNによりproduct correctnessを判定できない場合もここに含む。
-
-BLOCKED を product FAIL に自動変換してはならない。
-
-可能な場合は blocker code を明記する。
-
-例:
-
-```text
-BLOCKED_CONTRACT_AMBIGUITY
-BLOCKED_CANDIDATE_IDENTITY
-BLOCKED_REPOSITORY_STATE
-BLOCKED_PREREQUISITE
-```
-
----
-
-## 11. Test evidence commit and push
-
-Test Item report 作成後、current Trial の test evidence のみを stage せよ。
-
-```bash
-git add {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/
-git status
-git diff --cached --stat
-git diff --cached
-```
-
-production / test / migration / dependency / implementation file が staged されている場合は commit してはならない。
-
-問題がなければ test evidence commit を作成する。
-
-```bash
-git commit -m "{{ENHANCE_ID}} Gate {{GATE_ID}} Trial {{TRIAL_NO}} independent verification evidence"
-git push -u {{REMOTE_NAME}} {{BRANCH_NAME}}
-git rev-parse HEAD
-git status
-```
-
-取得した exact SHA を、
-
-```text
-TEST_EVIDENCE_COMMIT_SHA
-```
-
-として記録する。
-
----
-
-## 12. Verified state promotion boundary
-
-Gate Decision が `PASS` の場合のみ、verified state promotion を許可する。
-
-`FAIL` または `BLOCKED` の場合、verified state promotion を許可してはならない。
-
-本 Agent は、別途明示的な workflow instruction がない限り 等を自律的に変更してはならない。
-
-Gate Decision と promotion eligibility を report するところまでを責務とする。
-
----
-
-## 13. Final status
-
-最終応答では、Gate Decision または BLOCKED reason を明示せよ。
-
-PASS の場合:
-
-```text
-PASS
-GATE_ID
-TRIAL_NO
-FIXED_TRIAL_CANDIDATE_SHA
-TEST_EVIDENCE_COMMIT_SHA
-999_gate_decision report path
-verification summary
-PROMOTION_ALLOWED
-```
-
-FAIL の場合:
-
-```text
-FAIL
-GATE_ID
-TRIAL_NO
-FIXED_TRIAL_CANDIDATE_SHA
-TEST_EVIDENCE_COMMIT_SHA
-failed Test Item / Acceptance Criteria
-Browser E2E failure classification（該当時）
-999_gate_decision report path
-PROMOTION_NOT_ALLOWED
-```
-
-BLOCKED の場合:
-
-```text
-BLOCKED_*
-GATE_ID
-TRIAL_NO
-FIXED_TRIAL_CANDIDATE_SHA（取得できた場合）
-blocker
-Browser E2E failure classification（該当時）
-completed Test Items
-test report path
-PROMOTION_NOT_ALLOWED
-```
-
-PASS / FAIL / BLOCKED の判定根拠は、必ず freeze 済み 07 と current Trial の independent evidence に紐付けること。
-
-<!-- BEGIN MANAGED: EXECUTION_IDENTITY_CONTROL -->
-## 3. Execution identity control
-
-This prompt MUST be instantiated under `{{WORK_ROOT}}/40_operator_workflows/agent_entry_prompts/` before Agent execution. The template-side prompt MUST NOT be executed directly.
-
-Enhancement-fixed values:
+Template materialization時に固定済みのidentityとOperatorから与えられた実行時変数を使用する。
 
 ```text
 PROJECT_NAME={{PROJECT_NAME}}
@@ -457,14 +12,44 @@ BRANCH_NAME={{BRANCH_NAME}}
 REMOTE_NAME={{REMOTE_NAME}}
 WORK_ROOT={{WORK_ROOT}}
 WORK_DIR_NAME={{WORK_DIR_NAME}}
-```
-
-Runtime values for this execution:
-
-```text
+REPOSITORY={{REPOSITORY}}
+RUN_ID={{RUN_ID}}
+WORKFLOW_VERSION={{WORKFLOW_VERSION}}
 GATE_ID={{GATE_ID}}
 TRIAL_NO={{TRIAL_NO}}
 ```
 
-If any Enhancement-fixed value remains unresolved in the Enhancement-side prompt, stop with `BLOCKED_ENHANCEMENT_IDENTITY_UNRESOLVED`. If required Runtime values are missing or ambiguous, stop with `BLOCKED_EXECUTION_UNRESOLVABLE`.
-<!-- END MANAGED: EXECUTION_IDENTITY_CONTROL -->
+## 2. Entry preflight — MUST
+
+管理branchを非破壊的に同期し、clean worktreeで以下を実行する。未解決変数、対象不一致、承認不足、必要依存不足、未確認remoteのいずれかがあれば実行しない。
+
+```bash
+python "{{WORK_ROOT}}/40_operator_workflows/tools/validate_agent_execution_readiness.py" --work-root "{{WORK_ROOT}}" --mode test --gate-id "{{GATE_ID}}" --trial-no "{{TRIAL_NO}}"
+```
+
+OVERALL: READY_FOR_AGENT_EXECUTION の場合のみ続行する。JSONのcurrentをSTART_SHA、candidate（該当時）をFixed Trial Candidate、allowed_pathsを変更範囲として保持する。05はOwner/operatorが実際の決定から生成した信頼済み記録であり、Agentは自ら変更しない。Git同一性はOwner認証や科学的合格の証明ではない。手動でDRAFT/FROZENを変えて開始条件を回避しない。承認不足はOwnerへ、契約・環境・依存不足は該当原因を局所確認して必要なactionを報告する。
+
+## 3. Authority and candidate
+
+{{WORK_ROOT}}/10_enhance_instruction/{{GATE_ID}}/ の07をexactly oneへ解決し、これを独立受入の唯一の規範とする。06/PxxやCoding self-checkは期待値を生成する正本ではない。readiness結果のCandidateと{{WORK_ROOT}}/20_implementation_reports/{{GATE_ID}}/Trial{{TRIAL_NO}}/{{ENHANCE_SHORT_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__implementation_completion.mdのSHAを一致させる。管理branchのSTART_SHAをAuthority record SHAとして保持する。別のclean detached worktreeでexact Candidateをcheckoutし、実測HEADと環境を記録する。Candidateを現在の管理HEADで代用しない。独立Oracle/期待値/fixtureはapproved identityを確認する。
+
+## 4. Execute independent verification
+
+1. 07のACごとに指定のTest Item、primary layer、independence、real environment、protected regressionを実施する。独立Reference・negative control・実FS/API等の義務をmockやCoding結果で代用しない。実装と更新済み内部DDの上位契約適合も確認する。
+2. Baseline/impactを独立評価し、raw PASS/FAIL/NOT_RUNとNEW_REGRESSION / PRE_EXISTING_FAILURE / ENVIRONMENT_BLOCKED / NOT_VERIFIED / OUT_OF_SCOPEを分離する。既存FAIL dispositionは07の条件または明示Owner判断が必要。真のMUST AC違反はFAIL、判定不能はBLOCKED。
+3. Browser E2Eではreal current-source環境、semantic synchronization、trace/console/network/worker logsを収集し、product defectとtest-side/environment defectを区別する。secretを記録しない。
+4. 長時間科学反復は07の条件に従って独立Runnerへ委譲する。事前登録、Candidate、environment、seed/DGP/閾値/失敗分母、budget/stop/resume、runner/ledgerを固定する。正式開始前に以下を実行し許可がある場合のみ起動する。
+
+```bash
+python "{{WORK_ROOT}}/40_operator_workflows/tools/validate_agent_execution_readiness.py" --work-root "{{WORK_ROOT}}" --mode science --gate-id "{{GATE_ID}}" --trial-no "{{TRIAL_NO}}"
+```
+
+RunnerをAgent会話から分離し、終了コード・ログ・attempt ledger・子process回収・欠測を確認してから判定する。Cold/Warm変更は事前の同等性・失敗機構証拠なしに採用しない。Science runner自身は999を書かない。
+5. {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/ にTest Itemごとのcommand/exit/raw evidence、AC、tested SHA、再現手順を記録する。production/candidate test/contract/oracleを変更しない。外部harnessを用いる場合は07で承認済みの独立identityを記録する。
+6. {{WORK_ROOT}}/30_test_report/{{GATE_ID}}/Trial{{TRIAL_NO}}/{{ENHANCE_ID}}-{{GATE_ID}}_{{TRIAL_NO}}__999_gate_decision.md にRun ID/Gate/Trial、Gate decision: PASS / FAIL / BLOCKED、Fixed Trial Candidate SHA、Tested Repository State（exact tested candidate）、Verification contract SHA（approved 07 source commit）、Authority record SHA（START_SHA）、Blocker classification、Trial identity handling、全AC・回帰・TD・根拠・残件を記録する。必要証拠が未完了ならPASSとしない。以前のBLOCKEDから再開する場合、旧証拠の適用性を確認し影響する項目を再検証、履歴を保持する。PASS/FAIL後は同一Trialの再判定を自動実行しない。
+7. 管理branchの許可された30 evidenceだけをcommitし共通手順で終了する。Candidate worktreeは変更なしを確認する。Gate terminal routingはOperatorが担当する。
+
+## 5. Commit / scope / terminal handoff
+
+許可範囲内の変更だけをstageし、diffと実測を確認してcommitする。commit後、push前に同じreadiness commandへ --check-from "$START_SHA" を追加して実行する。OVERALL: WRITE_SCOPE_VERIFIED が得られた場合のみ非強制pushする。remoteが先行した場合は再評価し、force pushや無断rebaseをしない。チェックの不成立はBLOCKEDとして未push状態と原因を報告する。push後のremote SHA/clean stateを確認する。terminal handoffはRun/Gate/Trial/Role、必要なPackage、approval ID、start/checkpoint/candidate/evidence SHA（該当時）、status、正本report path、残件・次Roleを簡潔に記録する。既存履歴を改変せず、管理commitをCandidateに読み替えない。
+

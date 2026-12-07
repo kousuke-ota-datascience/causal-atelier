@@ -1,107 +1,20 @@
-# Variable規約
+# Entry Prompt variable conventions — issue26-v1
 
-実行ごとにHumanが与える値:
-- `GATE_ID` = Gate ID（例: `G00`）
-- `TRIAL_NO` = 2桁 Trial number（例: `01`）
-- `PACKAGE_ID` = Package ID（例: `P01`。Work Package coding時のみ）
+## 1. 固定値
 
-Template / Enhancement 固定値:
-- `PROJECT_NAME={{PROJECT_NAME}}`
-- `ENHANCE_ID={{ENHANCE_ID}}`
-- `ENHANCE_SHORT_ID={{ENHANCE_SHORT_ID}}`
-- `BRANCH_NAME={{BRANCH_NAME}}`
-- `REMOTE_NAME={{REMOTE_NAME}}`
-- `WORK_ROOT={{WORK_ROOT}}`
+- PROJECT_NAME = {{PROJECT_NAME}}
+- ENHANCE_ID = {{ENHANCE_ID}}
+- ENHANCE_SHORT_ID = {{ENHANCE_SHORT_ID}}
+- BRANCH_NAME = {{BRANCH_NAME}}
+- REMOTE_NAME = {{REMOTE_NAME}}
+- WORK_ROOT = {{WORK_ROOT}}
+- WORK_DIR_NAME = {{WORK_DIR_NAME}}
+- REPOSITORY = {{REPOSITORY}}
+- RUN_ID = {{RUN_ID}}
+- WORKFLOW_VERSION = {{WORKFLOW_VERSION}}
 
-Runtime-derived values:
-- `START_SHA`
-- `PACKAGE_CHECKPOINT_SHA`
-- `FIXED_TRIAL_CANDIDATE_SHA`
-- `EVIDENCE_COMMIT_SHA`
-- `TEST_START_SHA`
-- `TEST_EVIDENCE_COMMIT_SHA`
-- `PREVIOUS_FAILED_CANDIDATE_SHA`（formal FAIL remediation時）
+WORK_ROOTはrepository-relative path、RUN_IDは実行履歴を分離するunique instance identity。WORKFLOW_VERSIONはtemplate toolと一致させる。固定値を一度materializeしてGitへ記録し、過去instanceを暗黙に上書きしない。
 
-導出path:
-- `{{WORK_ROOT}}/10_enhance_instruction/$GATE_ID/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_$GATE_ID...` — directory listingから正確なfilenameを導出する。semantic matchが0件または複数ならSTOPする。
+## 2. Runtime identity
 
-SHA は実行時の repository state からのみ取得する。架空 SHA を事前生成してはならない。
-`PACKAGE_CHECKPOINT_SHA`、`FIXED_TRIAL_CANDIDATE_SHA`、`EVIDENCE_COMMIT_SHA` は意味が異なるため混同しない。
-
-Agent実行前に全variableを明示的に置換・確定する。任意のglob matchを選んではならない。
-
-<!-- BEGIN MANAGED: AGENT_ENTRY_PROMPT_CONTROL -->
-## 2. Agent Entry Prompt Variable Conventions
-
-### 2.1. Purpose
-
-`agent_entry_prompts/` は、template側のgeneric promptをEnhancement開始時に `{{WORK_ROOT}}/40_operator_workflows/agent_entry_prompts/` へinstance化して使用する。
-
-template directory上のpromptをAgent executionへ直接指定してはならない。
-
-### 2.2. Enhancement-fixed variables
-
-以下はEnhancement-specific prompt instance生成時に必ず具体値へ展開する。
-
-```text
-PROJECT_NAME
-ENHANCE_ID
-ENHANCE_SHORT_ID
-BRANCH_NAME
-REMOTE_NAME
-WORK_ROOT
-WORK_DIR_NAME
-```
-
-Enhancement-side `agent_entry_prompts/` に上記の未解決placeholderが1件でも残る場合、Agent execution readinessは `BLOCKED_ENHANCEMENT_IDENTITY_UNRESOLVED` とする。
-
-### 2.3. Runtime variables
-
-以下はexecution単位でHuman operatorまたはOrchestratorが指定する。
-
-```text
-GATE_ID
-PACKAGE_ID
-TRIAL_NO
-REMEDIATION_PACKAGE_ID
-AMENDMENT_ID
-```
-
-各promptは必要なRuntime variableだけを要求する。不要なRuntime variableを推測で補完してはならない。
-
-### 2.4. Resolution rule
-
-Enhancement identityはEnhancement-fixed variablesから、execution identityはRuntime variablesから解決する。
-
-```text
-Execution identity = Enhancement identity + Runtime identity
-```
-
-Human entryだけで対象を一意に解決できない場合は実行を開始せず `BLOCKED_EXECUTION_UNRESOLVABLE` とする。
-
-### 2.5. Template and instance distinction
-
-- template側: `agentic_enhancement_workflow_template/40_operator_workflows/agent_entry_prompts/`
-  - authoring source
-  - Enhancement-fixed placeholdersを保持してよい
-  - Agent executionへ直接使用しない
-- Enhancement側: `{{WORK_ROOT}}/40_operator_workflows/agent_entry_prompts/`
-  - execution source
-  - Enhancement-fixed placeholdersは0件でなければならない
-  - Human Quick HowToUseが参照するcanonical path
-
-### 2.6. Markdown heading numbering
-
-Markdown artifactの見出しは原則として以下に従う。
-
-```text
-#       document title: no numeric prefix
-##      1. / 2. / 3.
-###     1.1. / 1.2.
-####    1.1.1.
-#####   1.1.1.1.
-######  1.1.1.1.1.
-```
-
-コードフェンス内の `#` は対象外とする。
-<!-- END MANAGED: AGENT_ENTRY_PROMPT_CONTROL -->
+HumanはGate（Gxx）、Trial（01–99）、Package（P01–P99、packageのみ）と対象Entry Promptを指定する。roleはPrompt/--modeで決まる。SHA、承認ID、正本pathはreadinessとGitから導出する。REMEDIATION_PACKAGE_IDはRxx専用経路が定義された場合のみ用いる。現direct 40はconsolidated singleのみ。実行不能は推測せずBLOCKED。

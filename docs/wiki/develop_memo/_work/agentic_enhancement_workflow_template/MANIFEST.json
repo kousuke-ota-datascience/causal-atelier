@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
-  "file_count": 77,
+  "file_count": 80,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -142,6 +142,12 @@
       "lines": 36
     },
     {
+      "path": "10_enhance_instruction/GATE_AUTHORITY_RECORD.md",
+      "sha256": "eae0a5eaaa9df1a7620ddf04ba21707b7108c57444fb05bd316699e89d55171b",
+      "bytes": 5577,
+      "lines": 37
+    },
+    {
       "path": "10_enhance_instruction/README_10.md",
       "sha256": "19a577849e20e12f454395160ee9967cefbf81d048b55becedc751bba632d508",
       "bytes": 11837,
@@ -227,51 +233,57 @@
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/00_variable_conventions.md",
-      "sha256": "db0548657e7ad5fa441d572b3962b6f440c508fd40d705aeaf2111d780330326",
-      "bytes": 3586,
-      "lines": 107
+      "sha256": "08866cbbee09ad17bd5315d7e70afe8b83d18ebec6775133aad60fb12d655455",
+      "bytes": 1065,
+      "lines": 20
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/10_normal_execution_01_single_execution_coding_agent_prompt.md",
-      "sha256": "a269f835a280d87288cae71aca6c2bf00b4e98c311e74950f9d935fa656263de",
-      "bytes": 10029,
-      "lines": 344
+      "sha256": "7e865d8c9366193c6f5dd52f092db8eca665016482d2c3f4c480c5900a6c0f47",
+      "bytes": 4646,
+      "lines": 48
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/10_normal_execution_02_work_package_coding_agent_prompt.md",
-      "sha256": "dd44b60f27d41af3e845e86161e38e0e6c2a422d7836f4e4ccbd6a806c785c00",
-      "bytes": 11933,
-      "lines": 400
+      "sha256": "6859e3a08a1c5bc1b08924bce2da1dd309ca2434561005768ba04e19052d2d25",
+      "bytes": 4895,
+      "lines": 49
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/20_candidate_assembly_01_work_package_candidate_assembly_agent_prompt.md",
-      "sha256": "bc31c8fea9d5168dac3f2fd7972d947124f89255381cc7df952c7967bee875c1",
-      "bytes": 20849,
-      "lines": 729
+      "sha256": "f59818a8be1f60e5a3caae439ec2ea0d62de596b79e0e106e4cf0b04569f0dab",
+      "bytes": 3899,
+      "lines": 46
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/30_independent_verification_01_test_agent_prompt.md",
-      "sha256": "25a79625ec6ac753312087bd92b9f7ddeecfc0044df1b9dec09439a66658bbf6",
-      "bytes": 13807,
-      "lines": 470
+      "sha256": "28e764bb00e5c5879da299757c9268a6e4655f93f92266ff39b67957a259128a",
+      "bytes": 5928,
+      "lines": 55
+    },
+    {
+      "path": "40_operator_workflows/agent_entry_prompts/31_blocked_test_repair_01_test_infrastructure_agent_prompt.md",
+      "sha256": "c030373b3a61a2e915226c0e660e646e85c40146694118f5e80200c6a240dacd",
+      "bytes": 4226,
+      "lines": 46
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/40_fail_remediation_01_fail_rework_coding_agent_prompt.md",
-      "sha256": "ac6fbed2bc811fcaeb1d0b4e25a2941388b4a23cd8cac3af7625fb17f2897eb5",
-      "bytes": 6432,
-      "lines": 217
+      "sha256": "09cbecd4e08592e9a7d1f21add9319263998992b6b96a12793a3e7794a702146",
+      "bytes": 4455,
+      "lines": 45
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/50_orchestration_01_gate_orchestrator_prompt.md",
-      "sha256": "991fa044e003c54da92e5f81939414c9a06edbeab3cb06fa64dc6e1252d2a149",
-      "bytes": 4538,
-      "lines": 140
+      "sha256": "da873a3cd343db0e20cab17646d0ea4d8d32ed7b00374c007e10f909e38a69dd",
+      "bytes": 3145,
+      "lines": 46
     },
     {
       "path": "40_operator_workflows/agent_entry_prompts/README_40_agent_entry_prompts.md",
-      "sha256": "33fbc03ac504a828baec82e62eaf79a8ad618791114b1ee585c3be0926287b76",
-      "bytes": 6532,
-      "lines": 136
+      "sha256": "85634ec798cff28f3eeaa3a9879a70b8a12e7af91f5ee6c31d11d650102c6399",
+      "bytes": 1575,
+      "lines": 16
     },
     {
       "path": "40_operator_workflows/architecture_review/01_architecture_discovery_prompt.md",
@@ -329,9 +341,9 @@
     },
     {
       "path": "40_operator_workflows/preflight/AGENT_EXECUTION_READINESS.md",
-      "sha256": "522e11cd9796c4e31341474d76e65940947a732e2fe561df33294a77792b2512",
-      "bytes": 4662,
-      "lines": 143
+      "sha256": "4d2338726a9eb62d7210e948d9ce47bcca846576b98ef0dc9975602c6adcbd00",
+      "bytes": 3704,
+      "lines": 33
     },
     {
       "path": "40_operator_workflows/preflight/README_40_preflight.md",
@@ -365,9 +377,9 @@
     },
     {
       "path": "40_operator_workflows/tools/instantiate_agent_entry_prompts.py",
-      "sha256": "d2bd25b5781c7a9eca2de421bc9427e92fc6808d8f536328c5a086a2bfac451f",
-      "bytes": 3112,
-      "lines": 84
+      "sha256": "fee11adb052ebd147c8e248cd539bdbaca3c255e20fa6fcaa8b2682075a4e8df",
+      "bytes": 4541,
+      "lines": 91
     },
     {
       "path": "40_operator_workflows/tools/readme_naming.py",
@@ -380,6 +392,12 @@
       "sha256": "4a3fc82e1310f317e7cc78a96fe6af2d101fe27695e66063dcc2afba58f4a1ce",
       "bytes": 4784,
       "lines": 106
+    },
+    {
+      "path": "40_operator_workflows/tools/test_prompt_materialization.py",
+      "sha256": "5305c44947bdbf03d9fedb9fbcbaf252e4638f7c552a9ca54744b502577b0f71",
+      "bytes": 2785,
+      "lines": 58
     },
     {
       "path": "40_operator_workflows/tools/test_readiness_integration.py",

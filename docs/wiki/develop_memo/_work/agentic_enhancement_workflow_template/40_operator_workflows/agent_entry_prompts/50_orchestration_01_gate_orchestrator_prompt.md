@@ -1,103 +1,8 @@
-# Gate Orchestrator Prompt
+# Gate Orchestrator — issue26-v1
 
-この文書は、通常 `WORK_PACKAGE` Gate 全体を Human が `GATE_ID + TRIAL_NO` で起動するための control-plane entry prompt である。
+## 1. Execution identity
 
-Gate Orchestrator は実装内容を決めない。各 Agent の normative contract を増やさない。
-
-## 1. Invocation parameters
-
-```text
-GATE_ID={{GATE_ID}}
-TRIAL_NO={{TRIAL_NO}}
-```
-
-固定値は `00_variable_conventions.md` に従う。
-
-## 2. Responsibility boundary
-
-責務:
-
-1. repository preflight を行う。
-2. Gate の execution mode と required Package list を一意に解決する。
-3. required Package を規定順に1つずつ Work Package Coding Agent へ割り当てる。
-4. `PACKAGE_READY` / `BLOCKED_*` を監視する。
-5. Package failure / BLOCKED 時に無条件で次 Package へ進まない。
-6. retry / stop / Human escalation を行う。
-7. 全 required Package 完了後、Candidate Assembly Agent を起動する。
-8. `READY_FOR_TEST` または blocker を Human へ報告する。
-
-責務外:
-
-- Package implementation
-- Package checkpoint の意味変更
-- candidate semantic validation
-- independent verification
-- Gate PASS / FAIL Decision
-- formal FAIL remediation の通常 Work Package route への差し戻し
-
-## 3. Execution flow
-
-```text
-P01 Coding Agent
-  -> PACKAGE_READY
-P02 Coding Agent
-  -> PACKAGE_READY
-...
-Pn Coding Agent
-  -> PACKAGE_READY
-Candidate Assembly Agent
-  -> READY_FOR_TEST
-```
-
-各 Package は1回の Agent execution につき1 Package とする。
-
-## 4. Stop / retry rule
-
-`PACKAGE_READY` 以外の場合、次 Package へ進んではならない。
-
-同一 Package の retry が適切か、Human escalation が必要かを blocker evidence に基づき判断する。
-contract ambiguity、repository state、仕様 authority 不足を Orchestrator 自身が補完してはならない。
-
-## 5. formal FAIL guard
-
-current Trial が `FORMAL_FAIL_REMEDIATION` の場合、本 Orchestrator の通常 Work Package sequence を開始しない。
-`40_fail_remediation_01_fail_rework_coding_agent_prompt.md` route を要求する。
-
-## 6. Final status
-
-正常時:
-
-```text
-READY_FOR_TEST
-GATE_ID
-TRIAL_NO
-completed Package list
-FIXED_TRIAL_CANDIDATE_SHA
-Implementation Completion Report path
-Candidate Assembly evidence commit SHA
-```
-
-停止時:
-
-```text
-BLOCKED_*
-GATE_ID
-TRIAL_NO
-current PACKAGE_ID（該当する場合）
-blocker
-last completed Package
-report / evidence path
-required Human action
-```
-
-Gate Orchestrator は `PASS` / `FAIL` を出してはならない。
-
-<!-- BEGIN MANAGED: EXECUTION_IDENTITY_CONTROL -->
-## 3. Execution identity control
-
-This prompt MUST be instantiated under `{{WORK_ROOT}}/40_operator_workflows/agent_entry_prompts/` before Agent execution. The template-side prompt MUST NOT be executed directly.
-
-Enhancement-fixed values:
+Template materialization時に固定済みのidentityとOperatorから与えられた実行時変数を使用する。
 
 ```text
 PROJECT_NAME={{PROJECT_NAME}}
@@ -107,34 +12,35 @@ BRANCH_NAME={{BRANCH_NAME}}
 REMOTE_NAME={{REMOTE_NAME}}
 WORK_ROOT={{WORK_ROOT}}
 WORK_DIR_NAME={{WORK_DIR_NAME}}
-```
-
-Runtime values for this execution:
-
-```text
+REPOSITORY={{REPOSITORY}}
+RUN_ID={{RUN_ID}}
+WORKFLOW_VERSION={{WORKFLOW_VERSION}}
 GATE_ID={{GATE_ID}}
 TRIAL_NO={{TRIAL_NO}}
 ```
 
-If any Enhancement-fixed value remains unresolved in the Enhancement-side prompt, stop with `BLOCKED_ENHANCEMENT_IDENTITY_UNRESOLVED`. If required Runtime values are missing or ambiguous, stop with `BLOCKED_EXECUTION_UNRESOLVABLE`.
-<!-- END MANAGED: EXECUTION_IDENTITY_CONTROL -->
+## 2. Entry preflight — MUST
 
-<!-- BEGIN MANAGED: V004_CONTRACT_SIMPLIFICATION -->
-## 4. v0.04 Gate routing authority
+管理branchを非破壊的に同期し、clean worktreeで以下を実行する。未解決変数、対象不一致、承認不足、必要依存不足、未確認remoteのいずれかがあれば実行しない。
 
-Normal-path routing authorityを次に固定する。
-
-```text
-Gate dependency declaration -> Gate 06 `Depends on`
-Gate dependency evidence    -> upstream canonical 999
-Execution mode              -> Gate 06 `Execution mode`
-Required package set        -> Gate 06 `Required packages`
-Package dependency          -> each Pxx `Depends on` + canonical package reports / 999
-Verification authority      -> Gate 07
-Final Gate route            -> current canonical 999
+```bash
+python "{{WORK_ROOT}}/40_operator_workflows/tools/validate_agent_execution_readiness.py" --work-root "{{WORK_ROOT}}" --mode orchestrator --gate-id "{{GATE_ID}}" --trial-no "{{TRIAL_NO}}"
 ```
 
-Gate local README / P00 / planning / Architecture Review artifactをexecution eligibilityのauthorityにしない。これらはHuman traceability / optional authoring inputとして扱う。
+OVERALL: READY_FOR_AGENT_EXECUTION の場合のみ続行する。JSONのcurrentをSTART_SHA、candidate（該当時）をFixed Trial Candidate、allowed_pathsを変更範囲として保持する。05はOwner/operatorが実際の決定から生成した信頼済み記録であり、Agentは自ら変更しない。Git同一性はOwner認証や科学的合格の証明ではない。手動でDRAFT/FROZENを変えて開始条件を回避しない。承認不足はOwnerへ、契約・環境・依存不足は該当原因を局所確認して必要なactionを報告する。
 
-Phase Fではcurrent Gateのcanonical `999_gate_decision`だけを読み、PASSならcurrent Gateをcompleteとして終了する。next Gateの06/07/freeze/preflightは読まず、downstream Gateを開始する場合はそのGateのPhase Aへ遷移する。Phase Fでstate / transition / promotion artifactを書かない。
-<!-- END MANAGED: V004_CONTRACT_SIMPLIFICATION -->
+## 3. Read-only routing
+
+Gate 06のExecution mode、Required packages、Depends onとcurrent 05 authority record、canonical 20/30 evidenceで現在地を解決する。P00/README/旧Handoffを進捗正本にしない。Orchestrator自身はcode/contract/evidenceを編集しない。
+
+## 4. Route
+
+- 999 PASS/FAIL/BLOCKEDが存在する場合は正本判定に従う。PASSはcurrent Gateの終了であり、次Gateのreadinessは次Gateで判定する。FAILならOperatorが08または09と新Trialのgrantを確定する。BLOCKEDなら原因局所化と許可済みのrepair/resumeを選ぶ。未確定のgrantを推測しない。
+- current Trialに正式08があれば40 direct remediation（CONSOLIDATED + SINGLE_EXECUTIONのみ）。Candidate READY_FOR_TESTなら30 Independent Test。
+- SINGLE_EXECUTIONなら10 single。WORK_PACKAGEなら未完了かつ依存成立のassigned Packageを一つ選び10 package、全完了後20 Assembly。
+- 各Roleを別のreadinessで確認し、実行者へGate/Trial/必要なPackage IDと該当Entry Promptのみを渡す。独立Roleを実際に分離できない場合、Orchestrator自ら結果を独立PASSとして代用せずOperatorへ次のRoleを報告する。
+- Agent結果から正本Reportを再取得し、clean/synchronized repositoryで次Roleを判定する。承認・実装・判定を自ら発行しない。追加のprogress/control sheetを作らない。
+
+## 5. Terminal output
+
+現在のRun/Gate/Trial、根拠の正本、実行済みRole、次RoleまたはBLOCKED理由のみを報告する。書込みは行わない。
