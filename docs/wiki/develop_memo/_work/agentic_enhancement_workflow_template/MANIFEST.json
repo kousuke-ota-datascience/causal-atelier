@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
-  "file_count": 82,
+  "file_count": 83,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -410,6 +410,12 @@
       "sha256": "78e10e5d62f5a0aab996a89541853689204782fe4db8f7b640e6a8a3d888036d",
       "bytes": 15755,
       "lines": 283
+    },
+    {
+      "path": "40_operator_workflows/tools/test_runner_lifecycle.py",
+      "sha256": "77e99399f5c5a86ae82e92a492ac422cff232ed6c79b2ac054e4b928a99b3127",
+      "bytes": 8366,
+      "lines": 195
     },
     {
       "path": "40_operator_workflows/tools/test_workflow_evidence.py",

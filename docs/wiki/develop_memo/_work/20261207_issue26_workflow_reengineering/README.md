@@ -27,3 +27,8 @@ WF-09 review navigation and pre-freeze authoring order/readiness metadata fixes 
 ## Unified implementation migration
 
 The integrated candidate is now located in the common template, not a parallel toolchain. Intermediate code/schema and prompt commits: 5bfa8eb149c5dd3b27e6ee46df064aa043ab46d4, fac8dc72eaa4e4cfa48e5a60b216d8c37b599176. They are published together with the aligned root guides. Staging source copies removed from current tree; exact tested history is retained. [Developer evidence](implementation_candidate/README.md). Developer suite 38 PASS, no independent acceptance. New workflow version candidate issue26-v1 NOT_RELEASED; no new G01 grant, trial or product changes. Next S06: independent review, actual instance/remote and normal/exception routes, role separation, A/B, regression dispositions, runner exit/disconnect/recovery, AC traceability. S07 release and G01 handoff remain pending.
+
+## S06 continued verification
+
+- 7c9d45f8d711f5e094020b2e15db88961a14c1d8: five adversarial findings corrected; 10 added tests.
+- [S06 verification record](s06_verification.md): baseline 38 + adversarial 10 + POSIX runner fixture 6 = 54/54 PASS; no independent acceptance or real formal G01 execution. NOT_RELEASED.

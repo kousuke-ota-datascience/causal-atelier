@@ -1,0 +1,46 @@
+# S06 — Verification and adversarial review (in progress)
+
+State: DEVELOPER_VERIFIED_PARTIAL / NOT_RELEASED. This report is not independent acceptance and does not authorize ENH-E11 execution. Starting integrated candidate 40f043969b6f8012c363a7135de364229c635575. Actual local Python 3.13.5, Git 2.47.3. Baseline integrated source matched repository blobs; baseline command python -m unittest -q ran 38 tests, all PASS (6.106 s).
+
+## 1. Findings and implemented corrections
+
+| Finding | Impact / observation | Fix | Verification |
+|---|---|---|---|
+| S06-F01 | Registered science input was not necessarily excluded from grant output; directory/empty registration accepted mechanically | Require nonempty regular file, protect current Trial registration from role write scope | registration/output conflict and narrowed scope cases |
+| S06-F02 | Fetch URL checked, push URL and multiplicity unchecked | Require exactly one fetch and one push URL, both matching declared repository | Real Git remote config mismatch and multiple push URLs |
+| S06-F03 | PACKAGE_COMPLETE resolved from status alone, missing/mismatched mandatory checkpoint detail report not detected | Exact canonical checkpoint report + Run/Gate/Trial/Package, state and checkpoint SHA equality | Missing and conflicting detail report |
+| S06-F04 | Empty duplicate header or case-variant duplicate could be ignored | Reject empty/unresolved and casefold-duplicate header declarations | Blank and case-conflicting header |
+| S06-F05 | Selected Owner approval source could overlap grant write scope | Add decision paths of selected approvals to prohibited roots | Broad owner write grant rejected |
+
+Fix commit 7c9d45f8d711f5e094020b2e15db88961a14c1d8. Six exact locally tested file SHA-256 values recorded in manifest. Additional actual Git mode change/deletion/symlink rejection, A/B synthetic delegated design creation/revision and upper-contract change rejection tested. A/B uses a toy function and actual Git diff; it does not evaluate a separate Coding Agent's scientific design ability. No new Owner decision, no product changes.
+
+## 2. Runner lifecycle fixture
+
+The new test_runner_lifecycle.py is a POSIX **test-only fixture**, not a generic production science runner. It uses a fixed synthetic registration, exclusive file lock, per-attempt durable file records, actual subprocess exit/wait, independent process session, and deterministic missing-ID resume. No formal G01 simulation or real DGP/threshold was run.
+
+| Test | Observed outcome |
+|---|---|
+| Normal | exit 0, COMPLETED, all three IDs |
+| Child failure | exit 7, FAILED, only completed ID 0 retained |
+| Controller exit | detached worker continues; duplicate launch while active exit 73; completion after pause removed |
+| SIGTERM | exit 75, INTERRUPTED; resume only missing IDs, existing ID record mtime unchanged |
+| SIGKILL at paused boundary | exit -9, stale RUNNING not success, only ID 0; resume missing IDs |
+| Registration or ledger mismatch | exit 74, no further attempts |
+
+Test source SHA-256 77e99399f5c5a86ae82e92a492ac422cff232ed6c79b2ac054e4b928a99b3127, Git blob dc9a66cd2487819a96407dc0e035950dd0165c51. The test is not copied to runtime instances. Limitations: process separation and restart tested on this POSIX environment; no actual VM/session service, host reboot, storage power-loss, abrupt kill during a live child, resource-budget enforcement or formal science runner was tested. Fixture stop/failure injections are synthetic; actual runner must satisfy 07 and the approved registration, including incomplete/failure denominator and child cleanup. No claim that Warm is equivalent to Cold or that batch/persistent/parallel should be enabled.
+
+## 3. Reproduction and results
+
+At common template /40_operator_workflows/tools, run python -m unittest -q. Local exact code under /tmp/wf26:
+- Integrated baseline: 38/38 PASS.
+- Additional adversarial tests: 10/10 PASS (1.878 s).
+- Runner fixture: 6/6 PASS (20.171 s).
+- First combined invocation reached tool wall-time limit after completing the six lifecycle tests; not a complete suite result.
+- Fresh full combined run: **54 tests, 54 PASS, 0 failures, 0 errors, 0 skips (29.382 s)**.
+
+Existing CLI fixture mocks GitHub network response; new remote URL mismatch tests use actual local Git config and reject before contacting GitHub. Actual Git content/commit/ancestry tests are not mocked. Current branch state read using authenticated connector, not a real local clone of private repository.
+
+## 4. Remaining verification
+
+Actual-template prompt materialization and contract/report cross-document audit, regression disposition contrast cases, complete Issue #26 AC-to-evidence matrix, and genuinely separate reviewer review remain. The direct formal FAIL route is CONSOLIDATED + SINGLE_EXECUTION; DELTA/Rxx must be explicitly designed before use. Protected closure, independent oracle and Owner provenance are reviewed/operator trust boundaries, not proven by Git syntax. Formal method runner feasibility, resource budget and any Cold/Warm replacement belong to the new G01 planning and authorization; none approved here. Maintain NOT_RELEASED until mandatory workflow acceptance requirements are satisfied.
+
