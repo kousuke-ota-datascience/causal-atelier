@@ -306,7 +306,7 @@ architecture / ownership / persistence等を変更する場合は、必要に応
 
 mutable state sheetは作成しない。Package dependencyはpackage execution report、Gate dependencyはcanonical 999 Gate Decision、Gate readinessはGate 06 + Gate 07 + 06-declared prerequisite evidence + blocking preflight、candidate readinessはImplementation Completion Reportから導出する。
 
-### Step 4 — Gateごとの06 / 07を作成してfreezeする
+### Step 4 — Gateごとの06 / 07を作成する（draft）
 
 `10_enhance_instruction/{{GATE_ID}}/`へ以下を作成する。
 
@@ -317,7 +317,7 @@ mutable state sheetは作成しない。Package dependencyはpackage execution r
 
 Browser E2E共通authoring / operational policyは`40_operator_workflows/BROWSER_E2E_GATE_POLICY.md`を参照する。Gate固有のblocking journey、canonical command、environment、synchronization、assertion、failure evidence、decision semanticsは07本文へ具体化してfreezeする。
 
-Gate実行開始後に、implementation都合やtest failureを理由として06/07の意味論を書き換えない。
+この段階では06/07はdraftとする。Execution Mode、required Pxx、上位契約との整合性をStep 5〜6で確定した後にfreezeする。Gate実行開始後は、implementation都合やtest failureを理由として06/07の意味論を変更しない。
 
 ### Step 5 — Execution Modeを選択する
 
@@ -338,16 +338,16 @@ WORK_PACKAGE
 - packageごとのfocused verificationが必要。
 - Agent interruption / restart resilienceが必要。
 
-### Step 6 — Work Packageを使う場合はP00 / Pxxを作成する
+### Step 6 — 実行契約をmaterializeし、審査・freezeする
 
 `WORK_PACKAGE` modeでは以下を作る。
 
-- `P00` — Work Package Plan / execution control
-- `P01-P99` — planned implementation package
+- `P01-P99` — required planned implementation package。06に宣言した全Packageをmaterializeする。
+- `P00` — optional authoring / audit plan。必要な場合にpackage list、dependency、entry / exit criteria、focused verification、checkpoint rule、Candidate Assembly方法を記載する。runtime authorityは06/assigned Pxxに置く。
 
-P00にはpackage list、dependency、entry / exit criteria、focused verification、checkpoint rule、Candidate Assembly方法を記載する。
+Pxxは1回のbounded Coding Agent executionとして実行可能なscopeにする。SINGLE_EXECUTIONでは06のRequired packagesをNONEにする。
 
-Pxxは1回のbounded Coding Agent executionとして実行可能なscopeにする。
+Freeze前に、(1) 必要なArchitecture ReviewとOwnerの要件・設計方針承認、(2) 承認済みdeltaのeffective snapshotへの反映（canonical product文書への昇格がAcceptance後と定められる場合はその順序を維持）、(3) 05のtraceability / compatibility review、(4) 06/07およびrequired Pxxの実体化・依存解決・独立受入条件の整合性、(5) 未決事項と必要な実行権限を確認する。未確定の必須契約があればdraftのままauthoringを継続する。Ownerの実際のFreeze決定を得た後にfreezeを記録し、readinessを確認して次工程へ進む。テンプレートの表示やファイルの存在を承認とみなさない。
 
 ### Step 7 — Coding Agentを起動する
 
@@ -850,9 +850,9 @@ UNKNOWN   : 取得を試みたが確定不能
 4. Gate decompositionを確定する。
 5. canonical evidence authorityとdependencyを確認する。
 6. Gateごとに`{{GATE_ID}}` directoryを作る。
-7. Gate開始前に06/07をfreezeする。
-8. Execution Modeを選択する。
-9. Work Package ModeならP00を作成し、P01+ instructionを作る。
+7. 06/07のdraftを作成してExecution Modeと依存関係を確定する。
+8. Work Package Modeなら全required Pxxをmaterializeし、必要に応じてP00を作成する。
+9. 承認済み上位契約・traceability・06/07/Pxx整合・独立受入条件を確認し、Ownerの決定に基づきfreezeする。
 10. Trial開始時に`20/30`のTrial directoryを作る。
 11. parameterized operator promptのidentity variablesを設定する。
 12. 未解決meta variableがないことを確認してAgentを起動する。

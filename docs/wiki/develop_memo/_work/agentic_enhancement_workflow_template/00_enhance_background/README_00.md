@@ -58,7 +58,7 @@
 - migration strategy変更
 - 複数subsystemを跨ぐcanonical source-of-truth変更
 
-architecture reviewの結論は00層の正式な背景・要件・設計へ反映する。Coding / Test Agentへ必要なnormative semanticsは、後続の06 / 07へeffective formで記載する。
+architecture reviewの結論はOwnerの必要な判断を得て00層の正式な背景・要件・設計のeffective snapshotへ反映する。canonical product文書への昇格時期は既存の受入・昇格契約に従う。05のtraceability / compatibility reviewで承認済みsnapshotとGate契約を照合した後にfreezeする。Coding / Test Agentへ必要なnormative semanticsは、後続の06 / 07へeffective formで記載する。
 
 ## 5. Completion checklist
 

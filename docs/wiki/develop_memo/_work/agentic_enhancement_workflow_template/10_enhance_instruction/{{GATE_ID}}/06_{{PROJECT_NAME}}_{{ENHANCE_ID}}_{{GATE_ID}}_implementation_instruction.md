@@ -5,11 +5,13 @@
 
 - Project: {{PROJECT_NAME}}
 - Enhancement: {{ENHANCE_ID}}
-- Active Gate: {{GATE_ID}}
+- Gate: {{GATE_ID}}
 - Branch: {{BRANCH}}
 - Baseline: {{BASELINE_FULL_SHA}}
-- Contract status: FROZEN
+- Contract status: DRAFT_NOT_FROZEN
 - Execution Mode: SINGLE_EXECUTION / WORK_PACKAGE
+- Depends on: {{GATE_DEPENDENCIES_OR_NONE}}
+- Required packages: {{REQUIRED_PACKAGE_IDS_OR_NONE}}
 - canonical evidence-derived state model: {{CONTROL_SHEET_PATH}}
 
 ## 1. Gate definition / acceptance claim

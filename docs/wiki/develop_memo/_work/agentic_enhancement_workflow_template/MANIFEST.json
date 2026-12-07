@@ -41,8 +41,8 @@
     },
     {
       "path": "00_enhance_background/README_00.md",
-      "sha256": "9b2b91521110f9cc1b22a6173153269b6c3fb6fb3591db5e1892eb12565d48fa",
-      "bytes": 4316,
+      "sha256": "252b15713a2ff1722afc42e0e48b0097886f29a53bfd47f9390cfc16a6db60d7",
+      "bytes": 4567,
       "lines": 78
     },
     {
@@ -89,8 +89,8 @@
     },
     {
       "path": "10_enhance_instruction/README_10.md",
-      "sha256": "a8aa15eacded4de2a4758bd9ad337925b3bea918805414ae743798cd3034b476",
-      "bytes": 11298,
+      "sha256": "19a577849e20e12f454395160ee9967cefbf81d048b55becedc751bba632d508",
+      "bytes": 11837,
       "lines": 232
     },
     {
@@ -101,20 +101,20 @@
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md",
-      "sha256": "f99519f7cdd7ad9109c4b4fd611182ffb543b3bcc9e5a0a81cfb8fb88afdf624",
-      "bytes": 2143,
-      "lines": 68
+      "sha256": "36671b9cab3904f6c059f51bcb18057e3b7d519750ed75c2621853c4d62d08b2",
+      "bytes": 2172,
+      "lines": 71
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_implementation_instruction.md",
-      "sha256": "708646a85bdfc23f9df82c6ee0710ed54e4f11267cfeedd5fd320409a9bd3322",
-      "bytes": 4809,
-      "lines": 130
+      "sha256": "3bc9b5c28087dfd8a601a82954532e9ebab5874132e12ff552403aaf614c1cb5",
+      "bytes": 4910,
+      "lines": 132
     },
     {
       "path": "10_enhance_instruction/{{GATE_ID}}/07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md",
-      "sha256": "44e00b84471bf50d79ee41124311bfd495de1ccdc2382bb85db17e29a779b4a7",
-      "bytes": 7834,
+      "sha256": "1ff0bb1e613daf2b90c9c77e0e5543f83f923d40e85bda0204e13b59f4624434",
+      "bytes": 7837,
       "lines": 170
     },
     {
@@ -407,8 +407,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "8ea5714db4cb86f0b67ea7942b52549a92dd00837ce104f52d714d1b2dd7023d",
-      "bytes": 49267,
+      "sha256": "f5ce7730863e67a43ff8d94969cf72238a8bca57ec2314c60c71856e4bbdda0a",
+      "bytes": 50473,
       "lines": 1225
     },
     {

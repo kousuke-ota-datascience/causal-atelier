@@ -1,7 +1,10 @@
 # {{ENHANCE_ID}} {{GATE_ID}} {{PACKAGE_ID}} — {{PACKAGE_TITLE}}
 
 **Document class:** Primary Execution Contract  
-**Self-containment:** MUST — Assigned Coding Agentが本書だけでpackageのnormative execution responsibilityを理解できること。
+**Self-containment:** MUST
+**Information isolation:** MUST
+
+Assigned Coding Agentが本書だけでpackageのnormative execution responsibilityを理解できること。
 
 - Gate: {{GATE_ID}}
 - Trial: {{TRIAL_NO}}

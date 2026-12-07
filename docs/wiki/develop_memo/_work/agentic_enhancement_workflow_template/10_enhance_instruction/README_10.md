@@ -128,7 +128,7 @@ PxxはAssigned Agentへ直接渡せる状態にする。Parent 06 / P00 pathはt
 
 ## 7. 06 / 07 freeze
 
-06 / 07はGate execution開始前にfreezeする。implementation failure、package都合、Test FAILを理由に、過去Trialが依拠したcontractをsilent rewriteしない。
+06 / 07はdraftとして作成し、Execution Mode・Gate dependency・Required packagesを確定する。WORK_PACKAGEでは全required Pxxの実体化とdependencyの解決可能性を確認する。SINGLE_EXECUTIONではRequired packagesをNONEとする。P00は必要に応じて作成するauthoring / audit資料であり、runtime routingの正本ではない。承認済み上位契約との整合性、独立受入条件、必須の未決事項を審査した後、Ownerの実際の決定に基づいて06 / 07 / required Pxxをfreezeし、実行権限とreadinessを確認する。implementation failure、package都合、Test FAILを理由に、過去Trialが依拠したcontractをsilent rewriteしない。
 
 ## 8. 08 Trial Remediation Contract — formal FAIL後のみ
 
