@@ -7,4 +7,11 @@ Branch: prototype/ariadne_mvp. State: IN_PROGRESS / NOT_RELEASED. No new G01 exe
 - [Combined review index](combined_review_index.md): generated archive navigation.
 - [Workflow design candidate](workflow_design_candidate.md): proposed target process and regression cases.
 
-WF-09 review navigation authoring rule has been added to the current template; other runtime and contract rules remain unchanged pending coherent migration. Issue #26 remains OPEN. No formal Enhancement ID assigned.
+WF-09 review navigation and pre-freeze authoring order/readiness metadata fixes have been added to the current template. New authority/runtime rules are NOT ACTIVE pending coherent migration and verification. Issue #26 remains OPEN. No formal Enhancement ID assigned.
+
+## Continued work
+
+- [S02 detailed audit](detailed_audit.md) — current rules, concrete mismatches, prior Seeds 0002–0005, disposition.
+- [S03 basic design](workflow_basic_design.md) — implementation specification for approval/identity, delegated design, verification and migration.
+- 91fd77b0c3d0880520506a9e2c1c186a79fb5f4f: safe pre-freeze authoring sequence and metadata fixes. No runtime validation executed.
+- Next: coherent S04/S05 implementation; all new execution/approval rules remain NOT_RELEASED.
