@@ -12,10 +12,11 @@ def header(repo, commit, path):
     for line in text.splitlines():
         if line.startswith('## '):
             break
-        match = re.fullmatch(r'- ([A-Za-z][A-Za-z0-9 /_-]*): (.+)', line)
+        match = re.fullmatch(r'- ([A-Za-z][A-Za-z0-9 /_-]*):[ \t]*(.*)', line)
         if match:
             key, value = match.groups()
-            require(key not in fields, f'duplicate report header: {key}')
+            require(key.casefold() not in {k.casefold() for k in fields}, f'duplicate report header: {key}')
+            require(bool(value.strip()) and '{{' not in value, f'empty or unresolved report header: {key}')
             fields[key] = value.strip()
     return fields
 
@@ -31,9 +32,10 @@ def report_path(identity, trial, short_id, kind, package=None):
     root = safe_path(identity['work_root'])
     gate = identity['gate_id']
     require(re.fullmatch(r'G[0-9]{2}', gate), 'invalid gate')
-    if kind == 'package':
+    if kind in {'package', 'checkpoint'}:
         require(isinstance(package, str) and re.fullmatch(r'P(?:0[1-9]|[1-9][0-9])', package), 'invalid package')
-        return f'{root}/20_implementation_reports/{gate}/Trial{trial}/packages/{short_id}-{gate}_{trial}_{package}__status.md'
+        suffix = '__status.md' if kind == 'package' else '_implementation_checkpoint_report.md'
+        return f'{root}/20_implementation_reports/{gate}/Trial{trial}/packages/{short_id}-{gate}_{trial}_{package}{suffix}'
     if kind == 'completion':
         return f'{root}/20_implementation_reports/{gate}/Trial{trial}/{short_id}-{gate}_{trial}__implementation_completion.md'
     require(kind == 'decision', 'invalid report kind')
@@ -49,6 +51,10 @@ def package_checkpoint(repo, current, identity, trial, short_id, package):
     require(fields.get('Package') == package and fields.get('State') == 'PACKAGE_COMPLETE', 'package not complete')
     checkpoint = full_commit(repo, fields.get('Implementation checkpoint SHA'))
     ancestor(repo, checkpoint, current)
+    detail = header(repo, current, report_path(identity, trial, short_id, 'checkpoint', package))
+    scope_identity(detail, identity, trial)
+    require(detail.get('Package') == package and detail.get('Package status') == 'PACKAGE_COMPLETE', 'checkpoint report not complete')
+    require(detail.get('Implementation checkpoint SHA') == checkpoint, 'checkpoint report identity mismatch')
     return checkpoint
 
 

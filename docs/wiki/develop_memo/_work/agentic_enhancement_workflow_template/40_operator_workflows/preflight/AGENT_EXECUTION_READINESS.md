@@ -31,3 +31,5 @@ exit 0 + OVERALL: READY_FOR_AGENT_EXECUTIONのみ対象Roleを開始できる。
 ## 6. Verification
 
 Developer checks: tools directoryでpython -m unittest -v。synthetic Git fixtureはOwner承認真正性、実GitHub remote、実独立環境、科学的保証を証明しない。release/instance authoring reviewで必要な運用確認を行う。
+
+Package dependency requires canonical status **and** canonical implementation checkpoint report with matching Run/Gate/Trial/Package/complete checkpoint SHA. Empty/unresolved or duplicate report headers are blocked. Fetch/push URLs must each be unique and identify the declared repository. Approved decision sources and current Trial science registration are outside all role write scopes; separate registration from writable raw output.

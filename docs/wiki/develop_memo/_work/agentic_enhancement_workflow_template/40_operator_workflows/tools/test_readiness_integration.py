@@ -97,6 +97,7 @@ class IntegrationTests(unittest.TestCase):
         self.write(f'src/{p.lower()}.py', f'implemented {p}')
         cp = self.commit(p)
         self.write(self.path('package', package=p), self.common() + f'- Package: {p}\n- State: PACKAGE_COMPLETE\n- Implementation checkpoint SHA: {cp}\n')
+        self.write(self.path('checkpoint', package=p), self.common() + f'- Package: {p}\n- Package status: PACKAGE_COMPLETE\n- Implementation checkpoint SHA: {cp}\n')
         self.commit('package report')
         return cp
 

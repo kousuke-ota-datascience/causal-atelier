@@ -132,7 +132,10 @@ def validate_authority(repo, *, current, record_path, identity, role, trial, pac
             registration = safe_path(grant.get('registration_path'))
             registration_commit = full_commit(repo, grant.get('registration_commit'))
             ancestor(repo, registration_commit, current)
-            require(entry(repo, registration_commit, registration) == entry(repo, current, registration), 'registration changed')
+            registered = entry(repo, registration_commit, registration)
+            require(registered[1] == 'blob', 'registration must be a regular file')
+            require(bool(git(repo, 'show', f'{registration_commit}:{registration}').strip()), 'empty registration')
+            require(registered == entry(repo, current, registration), 'registration changed')
     else:
         require(policy == 'NONE' and candidate is None, 'unexpected candidate policy')
     roots = []

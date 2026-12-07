@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "manifest_policy": "MANIFEST.json is excluded from its own hash set to avoid self-reference. Regenerate after all template changes are final.",
-  "file_count": 81,
+  "file_count": 82,
   "files": [
     {
       "path": "00_enhance_background/01_enhancement_concept_and_requirement_revision_plan.md",
@@ -143,8 +143,8 @@
     },
     {
       "path": "10_enhance_instruction/GATE_AUTHORITY_RECORD.md",
-      "sha256": "eae0a5eaaa9df1a7620ddf04ba21707b7108c57444fb05bd316699e89d55171b",
-      "bytes": 5577,
+      "sha256": "a94b9e41a037d0555ad09ca413024d4cffcda59b500f511c7b9c4526c2a2d450",
+      "bytes": 5803,
       "lines": 37
     },
     {
@@ -341,9 +341,9 @@
     },
     {
       "path": "40_operator_workflows/preflight/AGENT_EXECUTION_READINESS.md",
-      "sha256": "4d2338726a9eb62d7210e948d9ce47bcca846576b98ef0dc9975602c6adcbd00",
-      "bytes": 3704,
-      "lines": 33
+      "sha256": "360468ab34488c58d01fbaa83e0fcae5b70b6f5275a62ad1bf237d69c25c2688",
+      "bytes": 4143,
+      "lines": 35
     },
     {
       "path": "40_operator_workflows/preflight/README_40_preflight.md",
@@ -371,9 +371,9 @@
     },
     {
       "path": "40_operator_workflows/tools/gate_authority.py",
-      "sha256": "447f1b17da9427af4a59cb31ed4393ad090dfab78c11644a5557cf2ed2142035",
-      "bytes": 8667,
-      "lines": 165
+      "sha256": "26b3d9253cf46b0b583837c4609c09c5f96bb6b8ba29793c2c3cea9475e2e34a",
+      "bytes": 8903,
+      "lines": 168
     },
     {
       "path": "40_operator_workflows/tools/instantiate_agent_entry_prompts.py",
@@ -394,6 +394,12 @@
       "lines": 106
     },
     {
+      "path": "40_operator_workflows/tools/test_issue26_s06.py",
+      "sha256": "7291a3cab78a5078a6f4e7ec3ce2d22f25827d27dba34b579555ca7652164ba7",
+      "bytes": 6730,
+      "lines": 140
+    },
+    {
       "path": "40_operator_workflows/tools/test_prompt_materialization.py",
       "sha256": "5305c44947bdbf03d9fedb9fbcbaf252e4638f7c552a9ca54744b502577b0f71",
       "bytes": 2785,
@@ -401,15 +407,15 @@
     },
     {
       "path": "40_operator_workflows/tools/test_readiness_integration.py",
-      "sha256": "636ac489c7d61fb45f2d18a9ad4d5ae16d78c2b6dae89067882257064730af6c",
-      "bytes": 15588,
-      "lines": 282
+      "sha256": "78e10e5d62f5a0aab996a89541853689204782fe4db8f7b640e6a8a3d888036d",
+      "bytes": 15755,
+      "lines": 283
     },
     {
       "path": "40_operator_workflows/tools/test_workflow_evidence.py",
-      "sha256": "c0d0d6f7613a608402c8841b874c957f331961388a28e13ea4ad3e38b25ca3be",
-      "bytes": 4429,
-      "lines": 90
+      "sha256": "1307ad5de4bbc6a490e1636b561b6677b675209e557261d62876658aa792db1e",
+      "bytes": 4602,
+      "lines": 91
     },
     {
       "path": "40_operator_workflows/tools/test_workflow_metadata.py",
@@ -419,15 +425,15 @@
     },
     {
       "path": "40_operator_workflows/tools/validate_agent_execution_readiness.py",
-      "sha256": "bc33655f2789d2999510c83f6d22c21188f51480816016a3e50f52b4be7f78da",
-      "bytes": 22409,
-      "lines": 359
+      "sha256": "dc86ab50ceddf495aad8e8932581b9391da06ddcbc9ab7ded312e38ae4221121",
+      "bytes": 23043,
+      "lines": 368
     },
     {
       "path": "40_operator_workflows/tools/workflow_evidence.py",
-      "sha256": "84b915614f74113c0103977cf646d0c6bc7159acf33861acc58fc69ff6f28b04",
-      "bytes": 6230,
-      "lines": 124
+      "sha256": "608119e3a980b9a088a05173ad6aa2583d1cd8d00960923fe131db9e9ad8c6dd",
+      "bytes": 6874,
+      "lines": 130
     },
     {
       "path": "40_operator_workflows/tools/workflow_metadata.py",
@@ -467,8 +473,8 @@
     },
     {
       "path": "README_Appendix_HowToUse.md",
-      "sha256": "39fe495eb218c1feabbfcf1f453e9a65e092c1d6504772a9eabb292da2e98492",
-      "bytes": 7053,
+      "sha256": "440a175544a1672c86fded8b36f65a226ed322bccaea7d4597065081f06d940b",
+      "bytes": 7332,
       "lines": 76
     },
     {

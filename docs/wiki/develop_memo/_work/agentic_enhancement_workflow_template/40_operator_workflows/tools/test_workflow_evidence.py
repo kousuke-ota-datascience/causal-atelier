@@ -29,6 +29,7 @@ class EvidenceTests(unittest.TestCase):
         self.write(self.completion, self.common + f'- Status: READY_FOR_TEST\n- Fixed Trial Candidate SHA: {self.candidate}\n')
         self.write(self.decision, self.common + f'- Gate decision: PASS\n- Fixed Trial Candidate SHA: {self.candidate}\n- Tested Repository State: {self.candidate}\n- Verification contract SHA: {self.candidate}\n')
         self.write(self.status, self.common + f'- Package: P01\n- State: PACKAGE_COMPLETE\n- Implementation checkpoint SHA: {self.candidate}\n')
+        self.write(self.path('checkpoint', 'P01'), self.common + f'- Package: P01\n- Package status: PACKAGE_COMPLETE\n- Implementation checkpoint SHA: {self.candidate}\n')
         self.commit('reports')
 
     def git(self, *args):
@@ -78,7 +79,7 @@ class EvidenceTests(unittest.TestCase):
 
     def test_write_scope_and_guarantee(self):
         report_commit = self.git('rev-parse', 'HEAD')
-        self.assertEqual(len(check_write_scope(self.repo, self.candidate, report_commit, ['work/20_implementation_reports/', 'work/30_test_report/'])), 3)
+        self.assertEqual(len(check_write_scope(self.repo, self.candidate, report_commit, ['work/20_implementation_reports/', 'work/30_test_report/'])), 4)
         check_guarantee_identity(self.repo, self.candidate, report_commit, ['src'])
         self.write('src/feature.py', 'modified')
         current = self.commit('source change')

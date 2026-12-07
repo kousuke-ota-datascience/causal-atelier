@@ -204,8 +204,15 @@ class Readiness:
             ancestor(self.repo, candidate, grant['registration_commit'])
         roots = [self.root + '/10_enhance_instruction', self.root + '/40_operator_workflows']
         sets = self.record['protected_sets']
+        approval_ids = {result['approval_id']}
         for key in result['protected_sets']:
             roots.extend(sets[key]['paths'])
+            approval_ids.add(sets[key]['approval_id'])
+        roots.extend(self.record['approvals'][key]['decision_path'] for key in approval_ids)
+        # Registration is frozen management evidence, not writable raw output.
+        for grant in self.record['grants']:
+            if grant.get('role') == 'science' and grant.get('trial') == self.trial:
+                roots.append(safe_path(grant.get('registration_path')))
         for path in allowed:
             require(not any(overlaps(path, root) for root in roots), 'write scope overlaps protected authority/contract')
         report20 = f'{self.root}/20_implementation_reports/{self.gate}/Trial{self.trial}/'
@@ -308,9 +315,11 @@ def assignments(text):
 def checkout(repo, branch, remote, repository, expected_remote=None):
     require(git(repo, 'branch', '--show-current').decode().strip() == branch, 'wrong branch')
     require(not git(repo, 'status', '--porcelain', '--untracked-files=all').strip(), 'dirty worktree')
-    url = git(repo, 'remote', 'get-url', remote).decode().strip()
-    match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+/[^/]+?)(?:\.git)?', url)
-    require(match and match.group(1).lower() == repository.lower(), 'repository remote mismatch')
+    for options in (('--all',), ('--push', '--all')):
+        urls = git(repo, 'remote', 'get-url', *options, remote).decode().splitlines()
+        require(len(urls) == 1, 'ambiguous fetch/push remote')
+        match = re.fullmatch(r'(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+/[^/]+?)(?:\.git)?', urls[0])
+        require(match and match.group(1).lower() == repository.lower(), 'repository fetch/push remote mismatch')
     head = git(repo, 'rev-parse', 'HEAD').decode().strip()
     remote_ref = 'refs/heads/' + branch
     observed = git(repo, 'ls-remote', '--exit-code', remote, remote_ref).decode().strip()
