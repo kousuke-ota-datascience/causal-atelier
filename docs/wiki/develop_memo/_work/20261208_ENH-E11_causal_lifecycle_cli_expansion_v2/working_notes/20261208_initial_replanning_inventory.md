@@ -76,3 +76,22 @@ S07 Owner actual decision on exact target SHA and grant, new 05. Freeze+grantは
 - 未認可: 製品実装、科学計算、Gate acceptance、正本promotion。
 
 本メモは作業記録であり、権限・進捗のruntime sourceではない。
+
+## 6. S03 additional baseline comparison (2026-12-08)
+
+Current product canonical `docs/wiki/requirement_definition/` at a87334ba9736a2e039bdcb47f4b3ca476da1f7f5 and archived pre-revision `Revised_requirements_definition_documents/_source_snapshots/` at b19f685d8f464a06dadbc2afd976c108b491bc38 have identical Git blob SHA for all six product documents:
+
+| File | Git blob SHA (both) |
+|---|---|
+| 00_product_concept_memo.md | da8d10b1f1631893529a92c8a45373e55aa9f005 |
+| 10_requirements_definition.md | 40b83f29c67b4a39f6db5393be7534c5e892d656 |
+| 21_logical_data_design.md | 72903b9ad48b5b7edabaa7bb1c2cace42aa46ce7 |
+| 22_product_basic_design.md | 87196f2f03a7f3367724bc05fb254d1a4d98109e |
+| 23_api_interface_design.md | 131467f02222f105a49e6dfdbcec0f49cadb0f41 |
+| 30_detailed_design.md | 04d83541e55ab0364500afb4b92ef55c10785a0c |
+
+READMEも同一blob。したがって正本変更に伴う全面再ベースラインは不要。旧改訂版の既存粒度を活用し、最新意味への差分照合を優先する。ただしsource/testsの一致、旧改訂の正しさ、承認の有効性はこの比較から推論しない。
+
+旧03/04には後発判断により無効となった提案・記載（顧客SI納入前提、Combined必須、旧Product GraphVersionを用いる設計など）が残る。単純コピーせず、旧03/04の科学・設計知識と最新stock/承認を照合する。旧01/02の再構成draftはcommit 9526c02516b2c6cda198013bce4b87e8ad45e151。次に03/04/05とG01関連stock、公開Schema、17 AMDの意味・承認範囲を再構成し、詳細設計の候補と保護対象を切り分ける。IFの261ファイルのうち240はschema_drafts配下。全てが新Runの実効公開契約ではない。
+
+Instance生成の公式Python CLIによる検証は未実行。GitHub上の実行可能権限とOwner Linux環境へのアクセスは同一ではない。現段階では文書authoringを妨げないが、Freezeまでに実環境の確認を要する。Remote Name=originは暫定運用設定。
