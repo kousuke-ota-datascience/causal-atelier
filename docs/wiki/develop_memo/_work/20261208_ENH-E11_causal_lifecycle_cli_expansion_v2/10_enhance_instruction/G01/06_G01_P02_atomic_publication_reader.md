@@ -1,6 +1,6 @@
 # ENH-E11 G01 P02 — TrustedRoot / actual reference I/O / Publisher / Reader / Privacy
 
-Document class: Primary Execution Contract (AUTHOR PREPARED; exact Freeze/authorization pending)
+Document class: Primary Execution Contract (author-prepared; authority resolved exclusively by 05)
 - Self-containment: MUST
 - Information isolation: MUST
 - Gate: G01
@@ -12,7 +12,7 @@ Document class: Primary Execution Contract (AUTHOR PREPARED; exact Freeze/author
 - Checkpoint paths: src/ariadne/shared/local_fs.py, src/ariadne/capabilities/causal/ports/content_ref.py, src/ariadne/capabilities/causal/ports/local_io.py, src/ariadne/capabilities/causal/ports/local_privacy.py, src/ariadne/interfaces/cli/local_causal/content_io.py, src/ariadne/interfaces/cli/local_causal/publication.py, src/ariadne/interfaces/cli/local_causal/manifest_reader.py, src/ariadne/interfaces/cli/local_causal/privacy.py, src/ariadne/scientific/ports/artifacts.py, src/ariadne/scientific/ports/__init__.py, src/ariadne/capabilities/causal/ports/__init__.py, tests/enhancement/enh_e11/g01/publication
 
 ## Purpose and constraints
-G01 is a new Local-only DISCOVER pipeline. Existing Product v2/Scientific Core behavior is protected; no new UI/API/Worker/DB integration, other Method or row output. Scientific target, wire, privacy, architecture, compatibility and independent acceptance are fixed constraints; no false success or fallback. Draft authoring only: no 05, no grant, no product implementation. Assigned implementation contract will be self-contained; protected inputs are identity/fact sources, not an instruction to read independent assets. Coding never reads 07 or independent expectations for implementation, never changes them.
+G01 is a new Local-only DISCOVER pipeline. Existing Product v2/Scientific Core behavior is protected; no new UI/API/Worker/DB integration, other Method or row output. Scientific target, wire, privacy, architecture, compatibility and independent acceptance are fixed constraints; no false success or fallback. Execution is permitted only by the actual active 05 grant and successful role readiness. This assigned contract is self-contained; protected inputs are identity/fact sources, not an instruction to read independent assets. Coding never reads 07 or independent expectations for implementation, never changes them.
 ## In scope / explicit boundaries
 Source scope: src/ariadne/shared/local_fs.py, src/ariadne/capabilities/causal/ports/content_ref.py, src/ariadne/capabilities/causal/ports/local_io.py, src/ariadne/capabilities/causal/ports/local_privacy.py, src/ariadne/interfaces/cli/local_causal/content_io.py, src/ariadne/interfaces/cli/local_causal/publication.py, src/ariadne/interfaces/cli/local_causal/manifest_reader.py, src/ariadne/interfaces/cli/local_causal/privacy.py, src/ariadne/scientific/ports/artifacts.py, src/ariadne/scientific/ports/__init__.py, src/ariadne/capabilities/causal/ports/__init__.py.
 DD input/output candidates: docs/wiki/develop_memo/_work/20261208_ENH-E11_causal_lifecycle_cli_expansion_v2/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_60_cli_adapters.md, docs/wiki/develop_memo/_work/20261208_ENH-E11_causal_lifecycle_cli_expansion_v2/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_62_local_execution_publication.md.

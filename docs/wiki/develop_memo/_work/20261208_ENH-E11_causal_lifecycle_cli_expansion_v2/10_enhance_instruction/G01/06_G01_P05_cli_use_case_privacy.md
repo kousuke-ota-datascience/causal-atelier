@@ -1,6 +1,6 @@
 # ENH-E11 G01 P05 — Local Application / CLI composition / legacy mapping
 
-Document class: Primary Execution Contract (AUTHOR PREPARED; exact Freeze/authorization pending)
+Document class: Primary Execution Contract (author-prepared; authority resolved exclusively by 05)
 - Self-containment: MUST
 - Information isolation: MUST
 - Gate: G01
@@ -12,7 +12,7 @@ Document class: Primary Execution Contract (AUTHOR PREPARED; exact Freeze/author
 - Checkpoint paths: src/ariadne/capabilities/causal/local_execution.py, src/ariadne/capabilities/causal/ports/manifest_factory.py, src/ariadne/interfaces/cli/local_causal/command.py, src/ariadne/interfaces/cli/local_causal/manifest_factory.py, pyproject.toml, tests/product/test_enh_e4_g07_p03_cli_boundary.py, tests/enhancement/enh_e11/g01/cli
 
 ## Purpose and constraints
-G01 is a new Local-only DISCOVER pipeline. Existing Product v2/Scientific Core behavior is protected; no new UI/API/Worker/DB integration, other Method or row output. Scientific target, wire, privacy, architecture, compatibility and independent acceptance are fixed constraints; no false success or fallback. Draft authoring only: no 05, no grant, no product implementation. Assigned implementation contract will be self-contained; protected inputs are identity/fact sources, not an instruction to read independent assets. Coding never reads 07 or independent expectations for implementation, never changes them.
+G01 is a new Local-only DISCOVER pipeline. Existing Product v2/Scientific Core behavior is protected; no new UI/API/Worker/DB integration, other Method or row output. Scientific target, wire, privacy, architecture, compatibility and independent acceptance are fixed constraints; no false success or fallback. Execution is permitted only by the actual active 05 grant and successful role readiness. This assigned contract is self-contained; protected inputs are identity/fact sources, not an instruction to read independent assets. Coding never reads 07 or independent expectations for implementation, never changes them.
 ## In scope / explicit boundaries
 Source scope: src/ariadne/capabilities/causal/local_execution.py, src/ariadne/capabilities/causal/ports/manifest_factory.py, src/ariadne/interfaces/cli/local_causal/command.py, src/ariadne/interfaces/cli/local_causal/manifest_factory.py, pyproject.toml, tests/product/test_enh_e4_g07_p03_cli_boundary.py.
 DD input/output candidates: docs/wiki/develop_memo/_work/20261208_ENH-E11_causal_lifecycle_cli_expansion_v2/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_60_cli_adapters.md, docs/wiki/develop_memo/_work/20261208_ENH-E11_causal_lifecycle_cli_expansion_v2/00_enhance_background/Revised_requirements_definition_documents/30_detailed_design/30_62_local_execution_publication.md.

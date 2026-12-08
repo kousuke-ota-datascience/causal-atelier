@@ -28,4 +28,4 @@ Common released authoring/runtime source: [issue26-v1 README](https://github.com
 
 ## G01 contract authoring drafts
 
-- [G01 06 / 07 / Pxx index](10_enhance_instruction/G01/README_10_G01.md). Draft contracts and independent assets; no 05, not ready for implementation. C new-Run policy adopted; author contract/scope review in 00/05; exact Freeze/grant and actual independent verification remain pending.
+- [G01 06 / 07 / Pxx index](10_enhance_instruction/G01/README_10_G01.md). Author-prepared contracts and independent assets; no 05, not authorized for implementation. C new-Run policy adopted; author contract/scope review in 00/05; exact Freeze/grant and actual independent verification remain pending.
