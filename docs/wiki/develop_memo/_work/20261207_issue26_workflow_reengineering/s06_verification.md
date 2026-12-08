@@ -66,3 +66,53 @@ Actual GitHub-source static check of all seven role prompts at 03fdd483aa1dc4660
 ## 8. Published-template execution and continuation defect correction
 
 See [S06 published-template execution](s06_published_template_verification.md) for exact source, local real-bare-remote integration, 3 reproduced negative defects and the 9/9 fixed-version test result. Historical 81-case pass is not a current aggregate result. Independent acceptance and actual authenticated remote remain pending.
+
+## 9. Complete developer-side regression of the current candidate (2026-12-08 JST)
+
+Verified against HEAD 8907732ff5f30720a06448d9d4114744d7f977a2 (implementation 58a627ae34dbce83133b34a3a412fb52752532f9). All 31 local executable input files (5 runtime modules, 8 test modules, 9 prompt/support docs, 5 contract/schema templates, 4 report templates) match current manifest SHA-256. Python 3.13.5, Git 2.47.3, local disposable Git repositories. Commands used PYTHONDONTWRITEBYTECODE=1 python -m unittest with explicit modules/cases.
+
+| Test modules | Result | Time (s) |
+|---|---|---:|
+| test_gate_authority, test_workflow_evidence, test_workflow_metadata, test_prompt_materialization | 43/43 PASS | 0.913 |
+| test_readiness_integration | 18/18 PASS | 5.632 |
+| test_issue26_s06 | 13/13 PASS | 6.579 |
+| test_runner_lifecycle | 7/7 observed PASS, split | see below |
+| test_published_template_integration | 9/9 PASS | 16.735 |
+
+Runner suite invocation reached tool timeout after five OK results (abrupt exit, child failure, controller exit, normal completion, watchdog); registration/ledger mismatch and SIGTERM resume were re-run together: 2/2 PASS, 7.904 s. Process inspection after those tests found no remaining fixture worker. All eight current test modules represented; **90 distinct test cases passed in bounded separate invocations**, no failed assertions in completed runs, no claim of one uninterrupted full run. Local reconstruction of test_issue26_s06 initially differed by one blank line; corrected and reran with exact manifest hash. The suite still uses synthetic approvals and local fixture transport. Not an independent review or actual authenticated target GitHub checkout. The prior 81-case regression gap is closed. No product or G01 execution.
+
+### Exact tested source inventory (SHA-256 / template-relative path)
+
+```text
+97f3250cad49162d3e5a9bd2dccf070468cfe09a609779f51b0a7dae7b5963c6  10_enhance_instruction/{{GATE_ID}}/05_gate_authority.example.json
+5f7dac74aa782c4c77b47664a55a791eaaba9071abb9d178ac03bbd8323354c6  10_enhance_instruction/{{GATE_ID}}/06_{{GATE_ID}}_{{PACKAGE_ID}}_{{PACKAGE_SLUG}}.md
+0fcb54f93b057366b0f2c512c63593ad0035a27a4532f5af7966947e3eec6878  10_enhance_instruction/{{GATE_ID}}/06_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_implementation_instruction.md
+89a270ca7fe09539631ea0860e0a332cd60be9186014db9b9a3346e942cf1d3c  10_enhance_instruction/{{GATE_ID}}/07_{{PROJECT_NAME}}_{{ENHANCE_ID}}_{{GATE_ID}}_test_instruction.md
+135e8878ba8563f51b562bf69b008647738cd60bc76f0922c2260b32fe2515dc  10_enhance_instruction/{{GATE_ID}}/08_{{ENHANCE_ID}}_{{GATE_ID}}_{{TRIAL_NO}}_Remediation_Instruction.md
+f5eac311118aec13aaf5287a5533aa5191a1339a3ce2cf8f1bbd23c01850c662  20_implementation_reports/TEMPLATE_implementation_checkpoint_report.md
+c68ed4c8e0aa2e1a97b7667478eefb851c20c5430ce163c082ac31106aeb7feb  20_implementation_reports/TEMPLATE_implementation_completion_report.md
+aa87a2ce2a754c4a07a86d16245d1d08151bacf1fbb40c46a5a29d4e8cffce5b  20_implementation_reports/TEMPLATE_package_execution_status_report.md
+6cf20cd4f0c9e24eb6a0c27dc7ed096afa617cf608c08dda335e66e0253ebd49  30_test_report/TEMPLATE_gate_decision_report.md
+08866cbbee09ad17bd5315d7e70afe8b83d18ebec6775133aad60fb12d655455  40_operator_workflows/agent_entry_prompts/00_variable_conventions.md
+7e865d8c9366193c6f5dd52f092db8eca665016482d2c3f4c480c5900a6c0f47  40_operator_workflows/agent_entry_prompts/10_normal_execution_01_single_execution_coding_agent_prompt.md
+6859e3a08a1c5bc1b08924bce2da1dd309ca2434561005768ba04e19052d2d25  40_operator_workflows/agent_entry_prompts/10_normal_execution_02_work_package_coding_agent_prompt.md
+f59818a8be1f60e5a3caae439ec2ea0d62de596b79e0e106e4cf0b04569f0dab  40_operator_workflows/agent_entry_prompts/20_candidate_assembly_01_work_package_candidate_assembly_agent_prompt.md
+39e396d9e110a3de3940f00106b77690b3af1bcb2f232aa54d75563b4a2d19a6  40_operator_workflows/agent_entry_prompts/30_independent_verification_01_test_agent_prompt.md
+c030373b3a61a2e915226c0e660e646e85c40146694118f5e80200c6a240dacd  40_operator_workflows/agent_entry_prompts/31_blocked_test_repair_01_test_infrastructure_agent_prompt.md
+09cbecd4e08592e9a7d1f21add9319263998992b6b96a12793a3e7794a702146  40_operator_workflows/agent_entry_prompts/40_fail_remediation_01_fail_rework_coding_agent_prompt.md
+da873a3cd343db0e20cab17646d0ea4d8d32ed7b00374c007e10f909e38a69dd  40_operator_workflows/agent_entry_prompts/50_orchestration_01_gate_orchestrator_prompt.md
+85634ec798cff28f3eeaa3a9879a70b8a12e7af91f5ee6c31d11d650102c6399  40_operator_workflows/agent_entry_prompts/README_40_agent_entry_prompts.md
+26b3d9253cf46b0b583837c4609c09c5f96bb6b8ba29793c2c3cea9475e2e34a  40_operator_workflows/tools/gate_authority.py
+fee11adb052ebd147c8e248cd539bdbaca3c255e20fa6fcaa8b2682075a4e8df  40_operator_workflows/tools/instantiate_agent_entry_prompts.py
+4a3fc82e1310f317e7cc78a96fe6af2d101fe27695e66063dcc2afba58f4a1ce  40_operator_workflows/tools/test_gate_authority.py
+22d9bfa23800b85d7c1acc2a429c9ebfcd02f6ec82795c609a478ffeb9c383d0  40_operator_workflows/tools/test_issue26_s06.py
+5305c44947bdbf03d9fedb9fbcbaf252e4638f7c552a9ca54744b502577b0f71  40_operator_workflows/tools/test_prompt_materialization.py
+a6d4ce303b6a0c4f7e526cd71c035122b8ae93ea022ecfd2ca5f33a3d89339d5  40_operator_workflows/tools/test_published_template_integration.py
+78e10e5d62f5a0aab996a89541853689204782fe4db8f7b640e6a8a3d888036d  40_operator_workflows/tools/test_readiness_integration.py
+a8a5c66f20be9d019a0661f73005a936ce7559020d5c912791816803c0a2dc69  40_operator_workflows/tools/test_runner_lifecycle.py
+1307ad5de4bbc6a490e1636b561b6677b675209e557261d62876658aa792db1e  40_operator_workflows/tools/test_workflow_evidence.py
+0858b2b75d0b24d9f560feedb2b666148e414632af8c36215f80e4ad5c580c03  40_operator_workflows/tools/test_workflow_metadata.py
+9e2f90650fbd3f706b837657fb1cb5a21cd35e09cbf4f311f5d328a9f88254c8  40_operator_workflows/tools/validate_agent_execution_readiness.py
+608119e3a980b9a088a05173ad6aa2583d1cd8d00960923fe131db9e9ad8c6dd  40_operator_workflows/tools/workflow_evidence.py
+c4f65a9fa1530d781ab7e252ec75e4e06a9eacfa4b30c33f20d5ee622852d5a7  40_operator_workflows/tools/workflow_metadata.py
+```
