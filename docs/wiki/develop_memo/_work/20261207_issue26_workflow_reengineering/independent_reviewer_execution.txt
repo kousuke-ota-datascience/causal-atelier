@@ -1,0 +1,301 @@
+Issue #26 S06 independent reviewer execution, 2026-12-08 JST
+Linux 6.18.58.1 WSL2; Git 2.53.0
+Clone: /tmp/issue26-independent-8feb9127
+Source: 8feb9127af1d7ed58bdbad142c33b1f05c470731
+Author-side implementation baseline: 58a627ae34dbce83133b34a3a412fb52752532f9
+
+$ git ls-remote --exit-code origin refs/heads/prototype/ariadne_mvp refs/heads/archive/ariadne_mvp_e11
+Initial restricted shell: SSH configuration permission error (exit 128).
+Authenticated approved shell (exit 0):
+b19f685d8f464a06dadbc2afd976c108b491bc38 refs/heads/archive/ariadne_mvp_e11
+8feb9127af1d7ed58bdbad142c33b1f05c470731 refs/heads/prototype/ariadne_mvp
+$ git clone --single-branch --branch prototype/ariadne_mvp git@github.com:kousuke-ota-datascience/causal-atelier.git /tmp/issue26-independent-8feb9127
+exit 0
+$ git status --porcelain --untracked-files=all
+exit 0, empty
+$ git rev-parse HEAD
+8feb9127af1d7ed58bdbad142c33b1f05c470731
+$ git log --oneline 58a627ae34dbce83133b34a3a412fb52752532f9..HEAD
+8feb9127 docs(workflow): confirm E11 branch name and reviewer execution entry
+e201a4fc docs(workflow): complete developer regression and record approved E11 branch boundary
+8907732f docs(workflow): record current-template reproduction and refresh reviewer baseline
+$ git diff --name-status 58a627ae34dbce83133b34a3a412fb52752532f9 HEAD
+M docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering/README.md
+M docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering/acceptance_traceability.md
+M docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering/independent_reviewer_handoff.md
+M docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering/s06_published_template_verification.md
+M docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering/s06_verification.md
+
+$ PYTHONDONTWRITEBYTECODE=1 python3 - <<'REVIEW_CHECKOUT'
+import sys
+from pathlib import Path
+root = Path.cwd()
+sys.path.insert(0, str(root / 'docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools'))
+from validate_agent_execution_readiness import checkout
+print('CHECKOUT_VERIFIED', checkout(root, 'prototype/ariadne_mvp', 'origin', 'kousuke-ota-datascience/causal-atelier'))
+REVIEW_CHECKOUT
+CHECKOUT_VERIFIED 8feb9127af1d7ed58bdbad142c33b1f05c470731
+exit 0
+
+First five test runs cwd: clone/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools
+Reviewer probe cwd: clone root. All source files and tests taken from the pinned clone.
+
+PROJECT=/mnt/wsl/workspace/repositories/causal-atelier
+REPORTDIR=/mnt/wsl/workspace/repositories/causal-atelier/docs/wiki/develop_memo/_work/20261207_issue26_workflow_reengineering
+Python 3.14.4 (python3), Python 3.12.16 (venv python)
+All six commands use PYTHONDONTWRITEBYTECODE=1.
+
+$ python3 -m unittest -v test_gate_authority test_workflow_evidence test_workflow_metadata test_prompt_materialization
+test_draft_valid_grant_and_report_only (test_gate_authority.AuthorityTests.test_draft_valid_grant_and_report_only) ... ok
+test_duplicate_grant (test_gate_authority.AuthorityTests.test_duplicate_grant) ... ok
+test_exact_candidate (test_gate_authority.AuthorityTests.test_exact_candidate) ... ok
+test_frozen_display_without_grant (test_gate_authority.AuthorityTests.test_frozen_display_without_grant) ... ok
+test_new_file_in_protected_tree (test_gate_authority.AuthorityTests.test_new_file_in_protected_tree) ... ok
+test_protected_change (test_gate_authority.AuthorityTests.test_protected_change) ... ok
+test_revoked (test_gate_authority.AuthorityTests.test_revoked) ... ok
+test_uncovered_dependency (test_gate_authority.AuthorityTests.test_uncovered_dependency) ... ok
+test_wrong_trial_run_and_package (test_gate_authority.AuthorityTests.test_wrong_trial_run_and_package) ... ok
+test_canonical_reports (test_workflow_evidence.EvidenceTests.test_canonical_reports) ... ok
+test_duplicate_header (test_workflow_evidence.EvidenceTests.test_duplicate_header) ... ok
+test_stale_pass_candidate (test_workflow_evidence.EvidenceTests.test_stale_pass_candidate) ... ok
+test_stale_pass_contract (test_workflow_evidence.EvidenceTests.test_stale_pass_contract) ... ok
+test_write_scope_and_guarantee (test_workflow_evidence.EvidenceTests.test_write_scope_and_guarantee) ... ok
+test_wrong_run (test_workflow_evidence.EvidenceTests.test_wrong_run) ... ok
+test_compatibility_single_reference (test_workflow_metadata.DependencyTests.test_compatibility_single_reference) ... ok
+test_empty_fails (test_workflow_metadata.DependencyTests.test_empty_fails) ... ok
+test_gate_pass (test_workflow_metadata.DependencyTests.test_gate_pass) ... ok
+test_multiple (test_workflow_metadata.DependencyTests.test_multiple) ... ok
+test_noncanonical_ids_fail (test_workflow_metadata.DependencyTests.test_noncanonical_ids_fail) ... ok
+test_none (test_workflow_metadata.DependencyTests.test_none) ... ok
+test_package (test_workflow_metadata.DependencyTests.test_package) ... ok
+test_repository_identity_validation (test_workflow_metadata.DependencyTests.test_repository_identity_validation) ... ok
+test_unclear_fails (test_workflow_metadata.DependencyTests.test_unclear_fails) ... ok
+test_execution_modes (test_workflow_metadata.Gate06MetadataTests.test_execution_modes) ... ok
+test_gate_dependencies_gate_only (test_workflow_metadata.Gate06MetadataTests.test_gate_dependencies_gate_only) ... ok
+test_required_packages_invalid (test_workflow_metadata.Gate06MetadataTests.test_required_packages_invalid) ... ok
+test_required_packages_list (test_workflow_metadata.Gate06MetadataTests.test_required_packages_list) ... ok
+test_required_packages_none (test_workflow_metadata.Gate06MetadataTests.test_required_packages_none) ... ok
+test_conflicting_duplicate_is_rejected (test_workflow_metadata.MetadataFieldTests.test_conflicting_duplicate_is_rejected) ... ok
+test_depends_on_bold (test_workflow_metadata.MetadataFieldTests.test_depends_on_bold) ... ok
+test_depends_on_bullet (test_workflow_metadata.MetadataFieldTests.test_depends_on_bullet) ... ok
+test_depends_on_plain (test_workflow_metadata.MetadataFieldTests.test_depends_on_plain) ... ok
+test_duplicate_same_value_is_tolerated (test_workflow_metadata.MetadataFieldTests.test_duplicate_same_value_is_tolerated) ... ok
+test_empty_is_not_repaired (test_workflow_metadata.MetadataFieldTests.test_empty_is_not_repaired) ... ok
+test_gate_dependency_bold (test_workflow_metadata.MetadataFieldTests.test_gate_dependency_bold) ... ok
+test_missing_is_not_inferred (test_workflow_metadata.MetadataFieldTests.test_missing_is_not_inferred) ... ok
+test_other_labels_use_same_tolerance (test_workflow_metadata.MetadataFieldTests.test_other_labels_use_same_tolerance) ... ok
+test_conditional_repair (test_prompt_materialization.MaterializationTests.test_conditional_repair) ... ok
+test_copied_skeleton_excluded (test_prompt_materialization.MaterializationTests.test_copied_skeleton_excluded) ... ok
+test_default_excludes_repair (test_prompt_materialization.MaterializationTests.test_default_excludes_repair) ... ok
+test_refuses_overwrite (test_prompt_materialization.MaterializationTests.test_refuses_overwrite) ... ok
+test_wrong_root (test_prompt_materialization.MaterializationTests.test_wrong_root) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.572s
+
+OK
+PROCESS EXIT 0
+
+$ python3 -m unittest -v test_readiness_integration test_issue26_s06
+test_active_trial_makes_old_pass_inapplicable (test_readiness_integration.IntegrationTests.test_active_trial_makes_old_pass_inapplicable) ... ok
+test_assembly_cannot_overwrite_package_evidence (test_readiness_integration.IntegrationTests.test_assembly_cannot_overwrite_package_evidence) ... ok
+test_checkpoint_stale (test_readiness_integration.IntegrationTests.test_checkpoint_stale) ... ok
+test_cli_checkout_and_delta (test_readiness_integration.IntegrationTests.test_cli_checkout_and_delta) ... ok
+test_draft_no_grant (test_readiness_integration.IntegrationTests.test_draft_no_grant) ... ok
+test_package_and_assembly (test_readiness_integration.IntegrationTests.test_package_and_assembly) ... ok
+test_package_cannot_overwrite_other_evidence (test_readiness_integration.IntegrationTests.test_package_cannot_overwrite_other_evidence) ... ok
+test_protected_write_grant_rejected (test_readiness_integration.IntegrationTests.test_protected_write_grant_rejected) ... ok
+test_remediation_route (test_readiness_integration.IntegrationTests.test_remediation_route) ... ok
+test_repair_route (test_readiness_integration.IntegrationTests.test_repair_route) ... ok
+test_revoked_acceptance (test_readiness_integration.IntegrationTests.test_revoked_acceptance) ... ok
+test_science_registration_bound (test_readiness_integration.IntegrationTests.test_science_registration_bound) ... ok
+test_scientific_fail_not_upstream_pass (test_readiness_integration.IntegrationTests.test_scientific_fail_not_upstream_pass) ... ok
+test_scope_post_commit (test_readiness_integration.IntegrationTests.test_scope_post_commit) ... ok
+test_test_candidate_and_management_update (test_readiness_integration.IntegrationTests.test_test_candidate_and_management_update) ... ok
+test_transient_scope_violation (test_readiness_integration.IntegrationTests.test_transient_scope_violation) ... ok
+test_upstream_pass_and_revoked_grant (test_readiness_integration.IntegrationTests.test_upstream_pass_and_revoked_grant) ... ok
+test_wrong_trial_and_package (test_readiness_integration.IntegrationTests.test_wrong_trial_and_package) ... ok
+test_a_b_design_and_upper_boundary (test_issue26_s06.AdversarialTests.test_a_b_design_and_upper_boundary) ... ok
+test_actual_git_fetch_push_url_mismatch (test_issue26_s06.AdversarialTests.test_actual_git_fetch_push_url_mismatch) ... ok
+test_blank_conflicting_header (test_issue26_s06.AdversarialTests.test_blank_conflicting_header) ... ok
+test_case_duplicate_header (test_issue26_s06.AdversarialTests.test_case_duplicate_header) ... ok
+test_checkpoint_report_mismatch (test_issue26_s06.AdversarialTests.test_checkpoint_report_mismatch) ... ok
+test_checkpoint_report_missing (test_issue26_s06.AdversarialTests.test_checkpoint_report_missing) ... ok
+test_decision_source_is_not_writable (test_issue26_s06.AdversarialTests.test_decision_source_is_not_writable) ... ok
+test_local_reopen_before_candidate (test_issue26_s06.AdversarialTests.test_local_reopen_before_candidate) ... ok
+test_nonselected_owner_decision_source_is_not_writable (test_issue26_s06.AdversarialTests.test_nonselected_owner_decision_source_is_not_writable) ... ok
+test_protected_deletion_and_symlink (test_issue26_s06.AdversarialTests.test_protected_deletion_and_symlink) ... ok
+test_protected_mode_change (test_issue26_s06.AdversarialTests.test_protected_mode_change) ... ok
+test_regression_contrast_raw_evidence (test_issue26_s06.AdversarialTests.test_regression_contrast_raw_evidence) ... ok
+test_science_registration_is_not_output (test_issue26_s06.AdversarialTests.test_science_registration_is_not_output) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 12.180s
+
+OK
+PROCESS EXIT 0
+
+$ python3 -m unittest -v test_runner_lifecycle
+test_abrupt_exit_does_not_imply_completion (test_runner_lifecycle.RunnerLifecycleTests.test_abrupt_exit_does_not_imply_completion) ... ok
+test_child_failure_preserves_partial_evidence (test_runner_lifecycle.RunnerLifecycleTests.test_child_failure_preserves_partial_evidence) ... ok
+test_controller_exit_worker_continues (test_runner_lifecycle.RunnerLifecycleTests.test_controller_exit_worker_continues) ... ok
+test_normal_completion (test_runner_lifecycle.RunnerLifecycleTests.test_normal_completion) ... ok
+test_pause_watchdog_fails_without_controller (test_runner_lifecycle.RunnerLifecycleTests.test_pause_watchdog_fails_without_controller) ... ok
+test_registration_or_ledger_mismatch_blocks_resume (test_runner_lifecycle.RunnerLifecycleTests.test_registration_or_ledger_mismatch_blocks_resume) ... ok
+test_sigterm_and_resume_missing_ids (test_runner_lifecycle.RunnerLifecycleTests.test_sigterm_and_resume_missing_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 13.959s
+
+OK
+PROCESS EXIT 0
+
+$ python3 -m unittest -v test_published_template_integration
+test_blocked_repair_actual_templates (test_published_template_integration.PublishedTemplateTests.test_blocked_repair_actual_templates) ... ok
+test_blocked_resume_requires_historical_test_grant (test_published_template_integration.PublishedTemplateTests.test_blocked_resume_requires_historical_test_grant) ... ok
+test_formal_fail_actual_templates (test_published_template_integration.PublishedTemplateTests.test_formal_fail_actual_templates) ... ERROR
+test_normal_route_actual_templates (test_published_template_integration.PublishedTemplateTests.test_normal_route_actual_templates) ... ERROR
+test_real_prompt_materialization (test_published_template_integration.PublishedTemplateTests.test_real_prompt_materialization) ... ok
+test_remediation_requires_exact_tested_candidate (test_published_template_integration.PublishedTemplateTests.test_remediation_requires_exact_tested_candidate) ... ok
+test_remediation_requires_historical_test_grant (test_published_template_integration.PublishedTemplateTests.test_remediation_requires_historical_test_grant) ... ok
+test_remote_ref_and_write_scope (test_published_template_integration.PublishedTemplateTests.test_remote_ref_and_write_scope) ... ok
+test_test_grant_needs_decision_scope (test_published_template_integration.PublishedTemplateTests.test_test_grant_needs_decision_scope) ... ok
+
+======================================================================
+ERROR: test_formal_fail_actual_templates (test_published_template_integration.PublishedTemplateTests.test_formal_fail_actual_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/issue26-independent-8feb9127/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools/test_published_template_integration.py", line 260, in test_formal_fail_actual_templates
+    self.assertNotEqual(self.oracle(candidate),0)
+                        ~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/issue26-independent-8feb9127/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools/test_published_template_integration.py", line 222, in oracle
+    result = subprocess.run(['python','-B','-m','oracle.check'],cwd=wt,capture_output=True)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python'
+
+======================================================================
+ERROR: test_normal_route_actual_templates (test_published_template_integration.PublishedTemplateTests.test_normal_route_actual_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/issue26-independent-8feb9127/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools/test_published_template_integration.py", line 246, in test_normal_route_actual_templates
+    self.assertEqual(self.oracle(candidate),0)
+                     ~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/issue26-independent-8feb9127/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools/test_published_template_integration.py", line 222, in oracle
+    result = subprocess.run(['python','-B','-m','oracle.check'],cwd=wt,capture_output=True)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python'
+
+----------------------------------------------------------------------
+Ran 9 tests in 14.206s
+
+FAILED (errors=2)
+PROCESS EXIT 1
+
+$ PATH=$PROJECT/.venv/bin:$PATH python -m unittest -v test_published_template_integration
+test_blocked_repair_actual_templates (test_published_template_integration.PublishedTemplateTests.test_blocked_repair_actual_templates) ... ok
+test_blocked_resume_requires_historical_test_grant (test_published_template_integration.PublishedTemplateTests.test_blocked_resume_requires_historical_test_grant) ... ok
+test_formal_fail_actual_templates (test_published_template_integration.PublishedTemplateTests.test_formal_fail_actual_templates) ... ok
+test_normal_route_actual_templates (test_published_template_integration.PublishedTemplateTests.test_normal_route_actual_templates) ... ok
+test_real_prompt_materialization (test_published_template_integration.PublishedTemplateTests.test_real_prompt_materialization) ... ok
+test_remediation_requires_exact_tested_candidate (test_published_template_integration.PublishedTemplateTests.test_remediation_requires_exact_tested_candidate) ... ok
+test_remediation_requires_historical_test_grant (test_published_template_integration.PublishedTemplateTests.test_remediation_requires_historical_test_grant) ... ok
+test_remote_ref_and_write_scope (test_published_template_integration.PublishedTemplateTests.test_remote_ref_and_write_scope) ... ok
+test_test_grant_needs_decision_scope (test_published_template_integration.PublishedTemplateTests.test_test_grant_needs_decision_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 17.690s
+
+OK
+PROCESS EXIT 0
+
+$ PATH=$PROJECT/.venv/bin:$PATH python $REPORTDIR/independent_reviewer_probe.py /tmp/issue26-independent-8feb9127 -v
+test_manifest_and_materialization_in_authenticated_clone (__main__.MaterializationProbe.test_manifest_and_materialization_in_authenticated_clone) ... MANIFEST active=84 historical_excluded=14
+INSTANCE repair=False run=ISSUE26-REVIEW-a23093e0759246f9a3afb65a86240083 prompts/support=8 tools=5
+INSTANCE repair=True run=ISSUE26-REVIEW-062c603636dc4bfaa46332cd04cbe48a prompts/support=9 tools=5
+LITERAL_TEMPLATE_COPY exit=0 historical_retained=14 repair=omitted
+ok
+test_regression_disposition_contrast (__main__.MaterializationProbe.test_regression_disposition_contrast) ... DISPOSITION pre_existing=[1,1]; new_regression=[0,1]; environment_blocked=1 ModuleNotFoundError; required not executed=NOT_VERIFIED/BLOCKED; outside reviewed impact and common-critical set=OUT_OF_SCOPE; last two have no exit
+ok
+test_delegated_design_and_protected_verification (__main__.RouteProbe.test_delegated_design_and_protected_verification) ... SYNTHETIC run=ISSUE26-REVIEW-326c11343f5b43dcac9fad3f473ca5c0 baseline=53920e615e3dffd1f3d5749e7edb818d8f544cf7 contracts=2415083cc2ad224b735b0f4a22c31eaddb97b4b3
+A=61f82a61a2c7efe4afddfb94c294fcc94ecbb1b7 B=d633c7942df1afdfb61dc2f628c5d47d5aedca57 both public assertions exit=0 oracle_read=yes fixture_only; oracle_change=efcc54582e7eea3b17ca9491d522eecb8ffb1a09 post_scope=2 new_entry=2
+ok
+test_science_grant_fail_routing_and_stale_upstream (__main__.RouteProbe.test_science_grant_fail_routing_and_stale_upstream) ... SYNTHETIC run=ISSUE26-REVIEW-2c5a32746f39474fafbe633ff349b4c8 baseline=5d49c8bb00619499ac78754078fb32d8b0934f7d contracts=f7b7346303fa34cbd30f72d008a95282b60e5cc9
+SCIENCE candidate=3cfe121b27e0cd4348461fb0ade4ea2123356f6d prereg=ef5c825440b20e285003f43c3596985b2ed5a2d6 oracle=1 upstream=2; direct DELTA=2 WORK_PACKAGE=2 old-Pxx fallback=2; new_trial_candidate=f7273d7a934468910c2483f4dc6cb21ebe6a5978 oracle=0 upstream=0; stale=7359b6cf614f0826fc9a183ac1ec6784578904d0 upstream=2
+ok
+test_upper_contract_stops_existing_grant (__main__.RouteProbe.test_upper_contract_stops_existing_grant) ... SYNTHETIC run=ISSUE26-REVIEW-27a3a0206f06425093af5471f786ad96 baseline=957e53d9b3dfa34ee40cb8bdb43901eee0a33259 contracts=df1defdbeb08951978a48f45a5320f0fce6da3ea
+UPPER changed=7359cc7210fcb32474e8d0e11d5800b2d015fb54 post_scope=2 new_entry=2 route=Owner/09
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.920s
+
+OK
+PROCESS EXIT 0
+
+Tests used disposable repositories and local bare transport substitution, as specified in the report.
+Reviewer probe SHA-256 cf56bce3a5b8cd3721db3955bc7d6a4275e963f25b64b8fba8e81ae08860c21a.
+Common template MANIFEST Git blob 978877739dc121c9c98a41e62c147fd73dfa46f0.
+Archive G01 Candidate ancestor check: git merge-base --is-ancestor ae40ab9e7a942a4aa97d7cde3c8ea34ba3686c96 b19f685d8f464a06dadbc2afd976c108b491bc38 exit 0.
+
+Archive digest reproduction from the original worktree:
+$ PYTHONDONTWRITEBYTECODE=1 python3 - <<'ARCHIVE_DIGESTS'
+import hashlib, json, subprocess
+from pathlib import PurePosixPath
+archive = 'b19f685d8f464a06dadbc2afd976c108b491bc38'
+def git(*args):
+    return subprocess.check_output(['git', *args])
+paths = git('ls-tree', '-r', '--name-only', archive).decode().splitlines()
+path = next(p for p in paths if 'G01_Trial01_T3_v1_archive_20261206/integrity_manifest.json' in p)
+manifest = json.loads(git('show', f'{archive}:{path}'))
+root = PurePosixPath(path).parent
+for filename, expected in manifest['files'].items():
+    assert hashlib.sha256(git('show', f'{archive}:{root / filename}')).hexdigest() == expected, filename
+ledger = git('show', f'{archive}:{root / "G01_Trial01_T3_v1_formal/attempts.jsonl"}')
+print(len(manifest['files']), len(ledger.splitlines()), hashlib.sha256(ledger).hexdigest())
+ARCHIVE_DIGESTS
+50 4633 94bbfa5430961c399e69fcbe5009f42e2237b6c4333669b9baddf864f70ba2d7
+07 Git blob 88482fe1f1517a20875657d14011209985cb296f
+Completion Git blob 8c782120a4edd06af2e5fce7b26915ab2d9cfc26
+999 Git blob 9bb5edf713f2625d9b8a02682cdca7a2a2cc8295
+
+$ loginctl show-user $(id -u) -p Linger -p State; systemctl --user is-system-running
+State=active
+Linger=no
+degraded
+combined exit 1 (systemctl reports degraded)
+
+$ systemd-run --user --quiet --unit=issue26-review-runner-8feb9127 --property=Type=exec /usr/bin/python3 -c 'from pathlib import Path; import os,time; time.sleep(3); Path("/tmp/issue26-independent-8feb9127-service.json").write_text(str((os.getpid(),os.getppid(),os.getsid(0),0)))'
+launcher exit 0, retrieved after launcher exit:
+(245191, 606, 245191, 0)
+Last field is the fixture completion marker. It is not an independently collected service exit status.
+
+Cleanup: checked clean pinned clone, a single checkout and no remaining fixture
+worker/launcher process or user service probe PID. Disposable clone removed.
