@@ -1,32 +1,59 @@
-# {{ENHANCE_ID}} 要件・設計整合性およびトレーサビリティ確認
+# ENH-E11 要件・設計整合性とTraceability review
 
-> **Document class:** Planning / Decision Artifact  
-> **Self-containment:** MUST for own subject — 当該artifactの結論・effective contentを本文内に持つ。
+Document class: Planning / Review Artifact
+Status: AUTHOR_INITIAL_CROSSWALK / NOT_COMPLETE / NOT_INDEPENDENT_VERDICT
 
+## 1. Scope and baseline
 
-> **作成原則**: このartifactの結論・変更内容・判断理由は本文内に記載する。source document / issue / code等はprovenanceとして参照してよいが、「詳細は参照先を読むこと」で本文の意味を省略しない。
+新Runの03/04・旧改訂版5群を候補として配置した。旧Source snapshotの6文書は現製品正本と一致。旧Archiveの09全17件の本文を読み、意味と新Workflowでの拘束粒度を以下に分類した。旧承認・再Freeze・S11を継承しない。旧headerがpendingでも後続Owner記録と照合する。以下はAuthor初期照合であり、個別条文/Schemaの全差分検証や独立判定ではない。
 
+## 2. Amendment crosswalk
 
-## 1. Traceability matrix
-| Requirement / Invariant | Design realization | Gate | Acceptance Criterion |
+| 旧09 (固定Archive) | 意味 | 対応候補 | 新Run disposition | 07への保証 |
+|---|---|---|---|---|
+| [P01-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-001_Gate_Contract_Amendment.md) | Manifest evidence / descriptor 6 keys、実ContentRef join、pure/physical split | RD NFR-029/FR-201、IF23_42、DD30_62 | WHAT保護、内部factory型は委譲 | G01 contract + real Reader |
+| [P01-002](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-002_Gate_Contract_Amendment.md) | SCI_NO_ADMISSIBLE_PAG singleton、技術error混同禁止 | RD10_17、IF23_42 | WHAT保護、真正producer延期はAcceptance優先 | synthetic envelopeと実誤分類拒否 |
+| [P01-003](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P01-003_Gate_Contract_Amendment.md) | RFC8785 number context独立、旧修正再現 | NFR-029、LDD21_25、DD30_60 | WHAT保護、数値実装委譲 | 独立golden、context/roundtrip/digest |
+| [P02-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-001_Gate_Contract_Amendment.md) | same run/hash/root/UID/inventory、trusted Policy再評価 | NFR-030/031、IF23_41/42、DD30_62 | WHAT保護 | FS/publication/Reader |
+| [P02-002](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-002_Gate_Contract_Amendment.md) | private value structural equality、issuer/identity不要 | RD10_22/91、LDD21_23/40、IF23_41/42 | WHAT保護、型実装委譲 | 同値再構成positive、mismatch negative |
+| [P02-003](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P02-003_Gate_Contract_Amendment.md) | typed diagnostics四key、exact join | RD10_17/91、IF23_42、internal schema | WHAT保護 | strict decode/physical readback |
+| [P03-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P03-001_Gate_Contract_Amendment.md) | typed GraphProvenance、source/parent bytes、wire互換 | FR-186/196、LDD21_12、IF23_42、graph schema | 公開WHAT保護 | PAG/hash/source join |
+| [P04-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-001_Gate_Contract_Amendment.md) | 全CI組合せ、適格性前置、未完了fail closed | AR-028、IF23_41、DD30_63 | 科学WHAT保護 | independent eligibility/oracle |
+| [P04-002](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-002_Gate_Contract_Amendment.md) | 完全宣言カテゴリdomain、整数token/全support | IF23_41、P1-M06 design profile、DD30_63 | 科学/入力WHAT保護 | declared unobserved/support/coercion negatives |
+| [P04-003](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-003_Gate_Contract_Amendment.md) | full-sample R、float64 kappa/residual/partial r | IF23_41、DD30_63、03 §3 | 科学WHAT保護 | independent boundary checks |
+| [P04-004](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P04-004_Gate_Contract_Amendment.md) | 単一Local policy、Product bridge deferred | BD22、IF23_41、DD30_61/62/63 | 重要Architecture保護 | G01 legacy isolation/G10 bridge |
+| [P05-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-001_Gate_Contract_Amendment.md) | Application依存逆転とactual manifest evidence | BD22、IF23_41、DD30_62 | WHAT保護、Factory/constructor HOW委譲 | no reverse dependency、actual descriptor join |
+| [P05-002](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-002_Gate_Contract_Amendment.md) | prepublish abort、no foreign/final mutation | IF23_41、DD30_62 | WHAT保護、Port HOW委譲 | fault/lifecycle tests |
+| [P05-003](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-003_Gate_Contract_Amendment.md) | 独立attempt/session binding | IF23_41、DD30_62 | WHAT保護、token class/内部署名HOW委譲 | same/cross attempt tests |
+| [P05-004](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-P05-004_Gate_Contract_Amendment.md) | 5旧CLI mappings+local entry、分類test限定例外 | IF23_40/41、NFR-036 | 公開WHAT保護、test expectation独立 | legacy regression/entry classification |
+| [ACCEPTANCE-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-ACCEPTANCE-001_Gate_Contract_Amendment.md) | bridge G10、BK-positive/真正negative別Enhancement | IF23_41、DD30_61/62/63、03/04 | Owner採用Scope保持 | G01拒否/合成、G10 bridge |
+| [T3-001](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-T3-001_Gate_Contract_Amendment.md) | C政策、IUT、4500 fresh attempts候補 | NFR-035、AR-044、03 §4 | 正式07未成立、独立検討 | G01科学AC、後続Gate一般化なし |
+
+上記のinternal HOW委譲は既存公開wire/ABI・科学意味・重要依存方向・独立ACを緩和しない。旧内部型や署名はB案入力として参照する。正確な編集/保護範囲は各Pxxで明示する。
+
+## 3. Requirement → design → Gate → acceptance plan
+
+| Requirements | Design | Gate候補 | Acceptance claim / Evidence |
 |---|---|---|---|
-| {{REQ_OR_INV}} | {{DESIGN}} | {{GATE_ID}} | {{AC_ID_OR_TEXT}} |
+| FR-185/186/201/203, AR-028, NFR-029/030/031/032/036 | 21 Local ref/Graph; 22 Local authority; 23 Local v1; 30 local/DD | G01 | strict input/Graph/FCI eligible; atomic publish/readback; independent known PAG/quant science; legacy protection |
+| FR-187/188, AR-029/030/043 | Identification proof/FD-A, estimand and lineage | G02 | Native/DoWhy truth/negative, FD-A estimation, no unauthorized estimation |
+| FR-189–192, AR-031–033/044 | existing estimation/diagnostics and refutation/NC/sensitivity | G03 | known truth/bias/inference, negative/support/weight semantics |
+| FR-193/194, AR-034/035 | CATE/DRIV adapters & typed results | G04 | distinct estimands, pointwise coverage/negative |
+| FR-195,NFR-031 | bounded local row artifact / HTE diagnostics | G05 | privacy early deny, actual Parquet/Reader, support/calibration |
+| FR-196, AR-036 | temporal Graph/Method profiles | G06 | lag and orientation fidelity, independent science |
+| FR-197, AR-037 | DiD2×2/Event/ITS | G07 | known effect/assumptions/covariance, deferred staggered refusal |
+| FR-198/199, AR-038–040 | RD/IV/LATE and AR set | G08 | local estimand/weak IV, exact set topology and reference |
+| FR-200, AR-041 | SCM/SDID | G09 | donor design, point-only SCM, method-specific inference |
+| NFR-029/032/033/035/036, AR-044 | replay/registry/bridge | G10 | all accepted claims retained, unchanged closure reuse, cross-Gate integration and legacy |
 
-## 2. Consistency checks
-- Requirement vs design: PASS / FAIL
-- Design vs Gate decomposition: PASS / FAIL
-- Gate boundaries mutually coherent: PASS / FAIL
-- Transition Debt exits defined: PASS / FAIL / N/A
-- Public API/Schema, migration and protected passed-Gate compatibility: PASS / FAIL / N/A
-- Scientific meaning, assumptions, independent AC and Oracle/expected-value authority consistency: PASS / FAIL / N/A
-- Delegated internal DD boundary and editable paths; protected upper rules extracted from existing DD: PASS / FAIL
-- All required 06/07/Pxx and transitive protected/candidate/checkpoint/guarantee path closure reviewed: PASS / FAIL
-- Package/Gate dependency graph and mode consistency: PASS / FAIL
+## 4. Known residuals
 
-各checkについて対象path/full commit、review根拠、判断理由、必要修正を記載する。実装依存の実測・独立科学試験は未実施をPASSとせず07/999のmandatory obligationに残す。事前判定可能な未解決上位契約矛盾・互換性・権限・AC不備はfreeze前に解消する。05 review自体はGate-local 05 authority recordやexecution grantではない。
+1. 旧stockの過去approval/phase記載・内部署名と新Runの委譲粒度を区別する。本文内の実効意味を一意化し、規範的な参照先を実在させる。レビューへの旧相対参照はArchive provenanceとして扱い、必要なlinkを修正する。
+2. 公開Schema/Method profileの依存閉包、全条文の一対一対応、Owner後発判断との不整合の残有無は未完。G01/commonを優先し、後続Gate個別詳細は必要時に完成。
+3. 旧NFR-035/10_91のFWER記述とT3 C政策の適用範囲：G01のconjunction IUTと同時比較保証は異なる。新07正式化前にOwner採用範囲・独立推論評価・旧v1 exposureを明確化。その他Gateに一般化しない。
+4. Architecture conditional reviewとS04の実効Gate DAG、実装Packageの依存境界を確定する。
+5. 実環境（Python3.12/FS/Backend/独立Oracle/Runner）とformal science registrationは適切な段階の必須証拠。現在は未実行、旧実績をPASSにしない。
 
-## 3. Unresolved issues
-{{UNRESOLVED_OR_NONE}}
+## 5. Current conclusion
 
-## 4. Conclusion
-{{CONCLUSION}}
+上位契約の再構成候補は作成済み。G01/commonの個別契約整合性を進める。正式effective snapshot、06/07/Pxx Freeze、05実行grant、独立受入は未成立。新規の必須審査Gateを追加しない。

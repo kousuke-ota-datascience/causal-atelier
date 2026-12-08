@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ariadne:e11:prep04-1:p3-m06:output_profile:draft1",
+  "title": "P3-M06 output_profile strict Method profile — DRAFT",
+  "description": "PREP-04.1 internal Method output profile DRAFT. P3-M06 LEVEL emits a scalar level-change point; LEVEL_AND_SLOPE emits a non-scalar target with Result nested point.availability=NOT_AVAILABLE and typed its_components.json. Mandatory separate ITS artifact carries β_L, optional β_S and only predeclared post-horizon effects. HAC validity, covariance, scalar Result/Status and cross-file hashes are separate semantic checks, not proven by this JSON Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "method_id",
+    "operation",
+    "positive_artifacts",
+    "forbidden_artifacts",
+    "portable_result_schema",
+    "upstream_hashes_verified"
+  ],
+  "properties": {
+    "method_id": {
+      "const": "P3-M06"
+    },
+    "operation": {
+      "const": "ESTIMATE"
+    },
+    "positive_artifacts": {
+      "const": [
+        "result.json",
+        "its_components.json"
+      ]
+    },
+    "forbidden_artifacts": {
+      "const": []
+    },
+    "portable_result_schema": {
+      "const": "e11-local-effect-result/1"
+    },
+    "upstream_hashes_verified": {
+      "const": true
+    }
+  }
+}
