@@ -67,3 +67,7 @@ Execution status as of this handoff: independent reviewer session NOT_STARTED; a
 ## Superseding continuation scope (Owner approved 2026-12-08 JST)
 
 The full independent review has already been performed (independent_reviewer_report.md). For continuation, use [scoped_closure.md](scoped_closure.md) **instead of repeating the full review above**. Recheck only the changed standard instance copy/materializer flow, Python Oracle launch and scoped escalation-report requirement; confirm the recorded R2-R5 disposition. No new G01 calculation, ACL audit, human-triage proof, or all-suite rerun. Preserve historical review. Report focused independent result and examined SHA; Operator completes release and branch after accepted result.
+
+## Closed review continuation (2026-12-08 JST)
+
+No additional independent Agent invocation required for the limited corrections, following Owner's suggestion to perform local self-check and the approved scoped closure. See [release_handoff.md](release_handoff.md) for actual focused observations, residual boundaries and release disposition. Do not execute the earlier pending reviewer instructions. Original independent FAIL remains historical.

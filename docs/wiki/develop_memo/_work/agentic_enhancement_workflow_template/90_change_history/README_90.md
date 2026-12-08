@@ -22,4 +22,4 @@
 
 現行workflowの使い方はtemplate root `README.md`をauthorityとする。Change Historyは現行contractをoverrideしない。
 
-- schema_issue26_v1.md — Issue #26 redesign candidate and migration notes (not a release decision).
+- schema_issue26_v1.md — Issue #26 redesign, released workflow version issue26-v1 and migration notes.

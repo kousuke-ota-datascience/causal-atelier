@@ -1,6 +1,6 @@
 # Operator HowToUse — issue26-v1
 
-**NOT_RELEASED until independent verification and release decision.** This guide describes operation of a new versioned instance, not migration of historic executions.
+**Released version: issue26-v1 (2026-12-08 JST).** This guide describes operation of a new versioned instance, not migration of historic executions.
 
 ## 1. Instance preparation (once per Run)
 

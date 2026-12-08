@@ -28,3 +28,7 @@ Separate Reviewer in the authenticated existing development environment: verify 
 ## Post-release boundary
 
 Use fresh Run ID and work root on feature/ariadne_mvp_e11_v2; inspect old requirements and basic design as input, preserve valid content, re-author necessary G01 contracts and grant/verification closure. Old G01 history and failed/incomplete evidence remain archived. No G01 execution authorized here.
+
+## Superseding closing disposition (2026-12-08 JST)
+
+At Owner's suggestion the remaining mechanical checks were performed here as a self-check instead of launching an additional independent Agent. See [release_handoff.md](release_handoff.md) for executed local tests, source identity, limitations, revised AC disposition and restart handoff. This supersedes the earlier separate-Reviewer continuation requirement without changing the original independent report. Proceed with formal release, Issue Close, and exact release branch creation under approved sequencing.

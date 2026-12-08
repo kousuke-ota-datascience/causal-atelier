@@ -1,6 +1,6 @@
 # Issue #26 — Workflow reengineering
 
-Branch: prototype/ariadne_mvp. State: IN_PROGRESS / NOT_RELEASED. No new G01 execution or product changes authorized by this record.
+Branch: prototype/ariadne_mvp. State: RELEASED (issue26-v1). No new G01 execution or product changes authorized by this record.
 
 - [Initial audit and disposition](initial_audit.md): WF-01–15 and next steps.
 - [Archive reference](g01_archive_reference.md): pinned historical evidence.
@@ -52,3 +52,7 @@ Execution order: (1) finish S06 current-version regression, independent Reviewer
 ## Scoped closure (Owner approved 2026-12-08 JST)
 
 [Scoped closure decision and focused verification](scoped_closure.md) is the current continuation instruction; the original independent review is retained. Correct R1 and the Python portability defect; use the approved R2-R5 scope, reuse unaffected independent evidence, and run only affected independent checks. Release remains pending those checks and routine closing.
+
+## Release disposition (2026-12-08 JST)
+
+[Release and ENH-E11 restart handoff](release_handoff.md) supersedes prior pending release/independent recheck status. Owner-approved scoped closure plus focused author-side checks complete; original independent FAIL remains historical, with no new independent verdict. Release version issue26-v1. Issue #26 records the full release SHA and closure; new feature branch is created from that exact release commit only after Issue Close. No G01 coding/science authorization.

@@ -1,6 +1,6 @@
 # Agentic Enhancement Workflow — issue26-v1
 
-**Version candidate: NOT_RELEASED.** Issue #26の改善実装を反映した共通authoring/runtime source。独立検証とrelease判断を完了するまで新G01等の正式実行に使用しない。既存Enhancementと旧Gate/Trialは過去の契約・証拠を維持し、暗黙の移行を行わない。
+**Released version: issue26-v1 (2026-12-08 JST).** Issue #26の独立審査、Owner承認済みの受入範囲の明確化、局所修正とセルフチェックに基づく共通authoring/runtime source。新規Enhancementの計画・instance生成に使用できる。各Gateの実行は固有の契約・承認・独立検証を別途確立する。既存Enhancementと旧Gate/Trialは過去の契約・証拠を維持し、暗黙の移行を行わない。
 
 ## 1. Purpose and semantics
 

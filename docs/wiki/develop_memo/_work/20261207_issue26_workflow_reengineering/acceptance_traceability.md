@@ -61,3 +61,7 @@ Owner confirmed the exact branch name `feature/ariadne_mvp_e11_v2` on 2026-12-08
 ## Owner-approved scoped closure (2026-12-08 JST)
 
 Original independent matrix 24 PASS / 2 FAIL / 6 BLOCKED retained in independent_reviewer_report.md. [scoped_closure.md](scoped_closure.md) records the current dispositions: AC08 escalation stop/report, AC09 procedural write/role boundary, AC25 independent lifecycle evidence, AC27 deferred adoption, AC28/29 focused copy correction, AC31/32 closing actions. No blanket rerun or product science test. Current status NOT_RELEASED pending targeted independent correction review and closing; unaffected independent PASS evidence remains applicable.
+
+## Final operator disposition under revised acceptance scope (2026-12-08 JST)
+
+See [release_handoff.md](release_handoff.md). Independent 24 PASS retained; 08/09/25/27 accepted under clarified scope and evidence; 28/29 accepted by limited correction tests; 31/32 established by release and restart handoff. All 32 accepted for Issue closure, not as a new independent PASS. Historical 24/2/6 preserved. Actual per-run scientific acceptance/deployment/authorization remains required. No new G01 executed.
