@@ -8,6 +8,7 @@ import io
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -219,7 +220,7 @@ class PublishedTemplateTests(unittest.TestCase):
         self.git('worktree','add','--detach',str(wt),candidate)
         try:
             self.assertEqual(subprocess.check_output(['git','-C',str(wt),'rev-parse','HEAD'], text=True).strip(),candidate)
-            result = subprocess.run(['python','-B','-m','oracle.check'],cwd=wt,capture_output=True)
+            result = subprocess.run([sys.executable,'-B','-m','oracle.check'],cwd=wt,capture_output=True)
             return result.returncode
         finally:
             self.git('worktree','remove',str(wt))

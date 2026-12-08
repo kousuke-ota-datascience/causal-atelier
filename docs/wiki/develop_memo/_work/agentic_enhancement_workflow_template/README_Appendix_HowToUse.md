@@ -4,7 +4,27 @@
 
 ## 1. Instance preparation (once per Run)
 
-Choose unique work root and Run ID, repository/branch and enhancement IDs. Copy template into the new root; materialize Gate directories and required 00/10 contracts/reports as appropriate. Use exact repo-relative work root. Remove authoring-only skeletons not required for the instance; required execution contract semantic placeholders must be resolved. Preserve original history rather than editing old instance. After copying, from repository root run:
+Choose unique work root and Run ID, repository/branch and enhancement IDs. From repository root, use the manifest of the selected workflow version to copy **only active template files** into a new, nonexistent repository-relative work root. The template's own MANIFEST.json and historical _bkup/ are not instance inputs; keep them in the template. Use the intended Python environment (substitute python3 if that is its executable).
+
+```bash
+python - "$TEMPLATE_ROOT" "$WORK_ROOT" <<'PY'
+import json
+import shutil
+import sys
+from pathlib import Path
+
+src, dst = map(Path, sys.argv[1:])
+manifest = json.loads((src / 'MANIFEST.json').read_text(encoding='utf-8'))
+dst.mkdir(parents=True, exist_ok=False)
+for item in manifest['files']:
+    rel = Path(item['path'])
+    target = dst / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src / rel, target)
+PY
+```
+
+Materialize Gate directories and required 00/10 contracts/reports as appropriate. Remove authoring-only skeletons not required for the instance; required execution contract semantic placeholders must be resolved. Preserve original history rather than editing old instance. After the selective copy, from repository root run:
 
 ```bash
 python "$TEMPLATE_ROOT/40_operator_workflows/tools/instantiate_agent_entry_prompts.py" \

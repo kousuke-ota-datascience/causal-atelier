@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Gate-local 05_gate_authority.jsonは実効Freeze/role authorizationの唯一のruntime管理元である。06/07/Pxxはnormative content、20/30はexecution evidence、09/80はamendment history。05は進捗集約台帳ではなく、active Trialと許可の対象・範囲を参照する。Owner本人または実際のOwner決定を確認したOperatorだけが作成・更新する。Coding/Test Agentは自分のgrantを発行しない。Git SHAは内容同一性であり、Owner認証は権限管理・決定原文により確保する。署名/ACLがない場合は手続的分離である。
+Gate-local 05_gate_authority.jsonは実効Freeze/role authorizationの唯一のruntime管理元である。06/07/Pxxはnormative content、20/30はexecution evidence、09/80はamendment history。05は進捗集約台帳ではなく、active Trialと許可の対象・範囲を参照する。Owner本人または実際のOwner決定を確認したOperatorだけが作成・更新する。Coding/Test Agentは自分のgrantを発行しない。Git SHAは内容同一性であり、Owner認証は権限管理・決定原文により確保する。署名/ACLがない場合は手続的分離である。本Workflowは信頼済みOperatorと分離したRoleを前提とし、独立Oracle/期待値/受入条件のCoding grantへの混入を禁止し、保護面とpost-commit scopeを検証する。独立期待値をCodingの規範入力にせず、変更は独立審査とOwner判断に結び付ける。共有checkoutの読取り可能性自体をセキュリティ欠陥と扱わない。
 
 ## 2. Issuance and update
 
