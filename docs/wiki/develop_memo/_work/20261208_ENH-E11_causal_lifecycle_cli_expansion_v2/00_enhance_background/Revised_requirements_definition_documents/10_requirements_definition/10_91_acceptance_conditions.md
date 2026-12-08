@@ -1,6 +1,6 @@
 # 10_91_acceptance_conditions
 
-> **New Run authoring status:** 旧受入要件候補。G01 T3のC policyはOwner採用済みだが正式07未成立。IUTによるGate conjunctionのfalse acceptance制御と旧比較別FWERは同一でない。G01限定の適用範囲・旧v1 exposure・独立妥当性を新07で明確化するまで旧記載を自動改訂/一般化しない。旧独立結果は新Runの証拠でない。
+> **New Run authoring status:** DEC-E11-V2-G01-01によりG01限定C policy採用。G01 T3は以下の一般FWER条項の限定例外として、18比較のIUT（全比較PASSの conjunction、片側.05）を使用する。個別比較の同時保証・campaign通算保証ではない。他Methodへ一般化しない。07/独立Reference/正式登録・実測は必要。旧独立結果は新Runの証拠でない。
 
 
 ---
@@ -31,7 +31,7 @@
 1. 承認範囲の68 Scope行をR/Q/N/Dの処遇で追跡し、D（将来提供）を現行必須機能に算入しない。
 2. 対象41 MethodのEstimand、適格条件、推論可用性、実効Backend／Library版、既知真値、負例、参照比較についてMethod別の独立検証証拠を求める。
 3. 10 UCから正式FR/NFR/科学的ARとMethod契約・受入Evidenceを追跡可能にする。
-4. 科学的受入はfamilywise error rate `FWER=0.05`の承認方針と、Method別の事前指定K/R/MC・計算資源上限・coverage・Monte Carlo誤差を満たす必要がある。計画のみをPASSとして扱わない。
+4. 科学的受入はfamilywise error rate `FWER=0.05`の承認方針（新Run G01 T3のみDEC-E11-V2-G01-01のIUT例外）と、Method別の事前指定K/R/MC・計算資源上限・coverage・Monte Carlo誤差を満たす必要がある。計画のみをPASSとして扱わない。
 5. 旧`causal-analysis-spec/2`、既存Product Web/API/Worker/DB、CLI、既存FR/NFR/ARへの互換性を保護する。
 6. 個票CATEやLocal Artifactのプライバシー、部分保存の正常公開防止、Optional Backend不在の隔離を受入条件とする。顧客納入／受領者別License承認・SBOM/Legal Release WorkflowはENH-E11初期受入対象外。
 
@@ -49,7 +49,7 @@
 1. 既存Product全体の§12は保持するが、新E11の実装対象は§12.1に列挙されたLocal Scientific CLIに限定する。変更影響が及ぶProductの回帰、および最終候補での旧v2互換性検証を実施する。
 2. `FR-195/NFR-031`：Study単一明示opt-in、default拒否、実効UID/private ext4/XFS Root、Method別Schema/caps、個票生成前のdeny、aggregate/manifest/logへの値漏洩禁止、再利用Study時の毎回の適格性再検証をPositive/Negativeで確認する。
 3. `NFR-030`：G01実OS上でatomic no-clobber、stage/rename/marker/Reader、失敗時のfalse-success防止と不定状態を確認する。全故障組合せや未検証の電源断耐久性を主張しない。
-4. `NFR-035/AR-044`：独立DGP/NEG/REFと定量推論・FWERについて全41 Methodに有効証拠を必要とする。G10再利用にはMethod・共有Kernel・依存Lock・Fixture・Reference・Backend・評価契約を含む推移的影響閉包の不変性を検証し、変化/不明ならMethod再試験またはBLOCK。最終候補の横断統合/旧Product互換性は実測する。
+4. `NFR-035/AR-044`：独立DGP/NEG/REFと承認された定量推論・多重性制御（G01 T3のみ上記IUT例外）について全41 Methodに有効証拠を必要とする。G10再利用にはMethod・共有Kernel・依存Lock・Fixture・Reference・Backend・評価契約を含む推移的影響閉包の不変性を検証し、変化/不明ならMethod再試験またはBLOCK。最終候補の横断統合/旧Product互換性は実測する。
 5. 共有Method Schema/RowSchema/Graph/Portsは各Methodの科学的区別、厳格Positive/Negative parityとPrivacyを保持して初めて利用可能とする。設計承認はMethod/Profile/Backend実測やGate PASSを意味しない。
 
 

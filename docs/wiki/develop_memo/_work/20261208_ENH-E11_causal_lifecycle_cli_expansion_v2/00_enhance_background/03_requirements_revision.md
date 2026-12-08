@@ -43,10 +43,10 @@ Status: RECONSTRUCTED_DRAFT / EFFECTIVE_SNAPSHOT_PENDING (Run ENH-E11-20261208-v
 
 既存Product要件を廃止しない。旧E11未公開の署名/二重opt-in/policy_ref・不必要な運用機構は既採用判断に従い実装対象から除外。外販・Phase4・新規Web統合・未採用MethodはScope外。NFR-034とSTAGGEREDはDEFERREDでRETIREDでない。
 
-T3 C policyはOwner採用済みだが正式07の改訂は未完。G01のみの候補として9×500、EP≥.80、F≤.15、18 hard comparisonのIUT、R/Aはreport-only。旧FWER同時比較保証と同一ではない。C案は他Methodへ自動適用せず、正式受入設計は07で独立検討（旧結果のexposure/全campaign推論scopeを含む）。旧部分試行は新Run証拠にしない。採用済みの科学的意味・exact契約は維持する。
+DEC-E11-V2-G01-01 (2026-12-08 JST) により新Run G01限定C policyをOwner採用。9×500、EP≥.80、F≤.15、18 hard comparisonのIUT、R/Aはreport-only。旧FWER同時比較保証と同一ではない。C案は他Methodへ自動適用せず、正式受入設計は07に反映し、独立検証では旧結果exposureの未確認状態とcampaign単位の推論scopeを明示する。新Runについての条件付きIUT誤受入制御のみを主張し、過去との通算保証は主張しない。旧部分試行は新Run証拠にしない。採用済みの科学的意味・exact契約は維持する。
 
 ## 5. 残件
 
-旧改訂候補の全条文・Schema・Methodごとの正確な対応、現sourceとの整合性、Architectureの重要境界、Gate配分とACを05/04およびS04/S05で確認する。後続Methodの実測をG01起動前の一律前提にしない。新Runの承認/Freezeなし。
+旧改訂候補の全条文・Schema・Methodごとの正確な対応、現sourceとの整合性、Architectureの重要境界、Gate配分とACを05/04およびS04/S05で確認する。後続Methodの実測をG01起動前の一律前提にしない。新RunのC方針のみ採用済み。上位Snapshot/Freeze/grantなし。
 
 Provenance: [旧03](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/03_requirements_revision.md), [旧S02](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/00_enhance_background/Revised_requirements_definition_documents/combined_review/137_20261122_dec_s02_eight_simplifications_owner_approval.md), [旧AMD scope](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-ACCEPTANCE-001_Gate_Contract_Amendment.md), [T3](https://github.com/kousuke-ota-datascience/causal-atelier/blob/b19f685d8f464a06dadbc2afd976c108b491bc38/docs/wiki/develop_memo/_work/20261024_ENH-E11_causal_lifecycle_cli_expansion/10_enhance_instruction/G01/09_ENH-E11_G01_AMD-E11-G01-T3-001_Gate_Contract_Amendment.md).
