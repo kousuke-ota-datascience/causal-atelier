@@ -33,17 +33,17 @@ Working plan A preserves prior G01 semantic scope. P1-M06 uses BK=null and reser
 
 ## 4. G01 execution partition (WORK_PACKAGE)
 
-Retain five bounded packages and prior IDs, change dependency of P02 to require P03. Rationale: old P02 Reader was implemented before P03 typed GraphProvenance was fully specified; actual P03 amendment needed P02 Reader compatibility repair. A pure Graph validator can use ContentRef values without opening physical files; physical source verification belongs to P02. P04 consumes verified data values, not arbitrary paths. P05 integrates the real paths.
+Retain five bounded packages and prior IDs, change dependency of P02 to require P03. Rationale: old P02 Reader was implemented before P03 typed GraphProvenance was fully specified; actual P03 amendment needed P02 Reader compatibility repair. A pure Graph validator can use ContentRef values without opening physical files; physical source verification belongs to P02. P04 consumes verified data values and neutral abstract artifact contracts supplied by P02, not arbitrary paths. P05 integrates the real paths.
 
 | Package | Responsible guarantee | Depends on | Key focused checks |
 |---|---|---|---|
 | P01 | pure Study/ContentRef/codec/Manifest value and canonical identity | NONE | strict inputs, wire, golden bytes/hash, caller context independence |
 | P03 | pure Graph semantics, typed provenance, PAG endpoints and digest | P01 | all endpoint pairs, source/parent refs, malformed/invalid graph refusal |
 | P02 | actual TrustedRoot/ref I/O, publication/Reader and privacy | P01,P03 | real FS/atomic/no-clobber, graph-aware readback, same-attempt abort, independent Policy recheck |
-| P04 | Local Method eligibility, FCI capability and output normalization | P01,P03 | all CI eligibility, numeric/support negatives, pinned API, PAG mapping, non-null BK refusal; coding self-check only |
+| P04 | Local Method eligibility, FCI capability and output normalization | P01,P03,P02 | all CI eligibility, numeric/support negatives, pinned API, PAG mapping, non-null BK refusal; coding self-check only |
 | P05 | actual Local Application/CLI composition and protected v2 entry | P02,P03,P04 | real CLI positive/negative, --check-only, exit classifications, stdout/privacy, legacy mapping |
 
-P01→P03→P02 and P03→P04; P02/P04→P05. P00 optional authoring plan, no new runtime source. P04 does not author independent Oracle/threshold. Package completion only checkpoint. Same-attempt lifecycle interface needs to support P05 from P02 design; P05 must not bypass P02 to patch storage. Within approved scope, affected checkpoint/descendant re-verification and limited repair use new Workflow, no automatic new Owner decision. Shared DD updates are section-bounded; protect published contracts separately. Freeze before candidate according to issue26-v1.
+P01→P03→P02→P04→P05. P02 owns neutral content/artifact contracts; capability-bound DiscoveryRequest belongs to P04, not pure P03. This follows the actual historical import dependency without requiring its internal types. P00 optional authoring plan, no new runtime source. P04 does not author independent Oracle/threshold. Package completion only checkpoint. Same-attempt lifecycle interface needs to support P05 from P02 design; P05 must not bypass P02 to patch storage. Within approved scope, affected checkpoint/descendant re-verification and limited repair use new Workflow, no automatic new Owner decision. Shared DD updates are section-bounded; protect published contracts separately. Freeze before candidate according to issue26-v1.
 
 ## 5. Subsequent action
 
