@@ -55,3 +55,5 @@ At implementation commit 58a627ae34dbce83133b34a3a412fb52752532f9, actual publis
 ## Current candidate regression and approved branch boundary (2026-12-08 JST)
 
 The earlier 81-case regression gap is closed; all 90 current cases have passing developer observations, with 31 tested executable inputs matched to the current manifest. See s06_verification.md §9 for command groups and limitations. Independent review and authenticated checkout remain outstanding. AC31/32 release/handoff boundary: complete and close Issue #26 on prototype/ariadne_mvp before creating feature/ariadne_mvp_e11_v2 from exact release SHA. New ENH-E11 authoring occurs on that feature branch only, with distinct Run/work root. No branch has been created and no acceptance checklist is changed.
+
+Owner confirmed the exact branch name `feature/ariadne_mvp_e11_v2` on 2026-12-08 JST. Independent Reviewer execution remains NOT_STARTED; actual authenticated target checkout NOT_VERIFIED. See Reviewer execution entry in independent_reviewer_handoff.md. No change to AC or release status.

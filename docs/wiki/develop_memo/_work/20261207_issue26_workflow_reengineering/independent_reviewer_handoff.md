@@ -24,6 +24,42 @@ Record reviewer identity/role separation, examined commit, test commands/actual 
 
 ## Owner-approved branch boundary (2026-12-08 JST)
 
-Owner accepted completing Issue #26 before branching for ENH-E11 replanning. Keep common workflow/template changes on `prototype/ariadne_mvp`. Preserve `archive/ariadne_mvp_e11` at b19f685d8f464a06dadbc2afd976c108b491bc38. Planned new branch name: `feature/ariadne_mvp_e11_v2` (the previously proposed name, not yet created). This is a branch/sequencing decision, not a waiver of independent review or authorization of G01 execution.
+Owner accepted completing Issue #26 before branching for ENH-E11 replanning. Keep common workflow/template changes on `prototype/ariadne_mvp`. Preserve `archive/ariadne_mvp_e11` at b19f685d8f464a06dadbc2afd976c108b491bc38. Owner-confirmed new branch name: `feature/ariadne_mvp_e11_v2` (name fixed on 2026-12-08 JST; branch not yet created). This is a branch/sequencing decision, not a waiver of independent review or authorization of G01 execution.
 
 Execution order: (1) finish S06 current-version regression, independent Reviewer and authenticated checkout evidence; (2) resolve mandatory findings, establish accepted workflow release and record exact full release SHA on prototype; (3) Close Issue #26 after acceptance and release/handoff readiness; (4) create the new feature branch from that exact release SHA (never from archive or a moving unverified HEAD); verify the new ref; (5) on feature only, establish distinct Run ID/work root and re-evaluate reuse of historical requirements/basic design; re-author ENH-E11-specific contracts and independent verification conditions as needed before new G01 approval. Subsequent common-template defects are handled on prototype and incorporated after impact review; no silent instance migration. Do not create the new branch or write new G01 contracts while Issue #26 remains NOT_RELEASED. Existing archive grants and candidate evidence remain historical.
+
+## Reviewer execution entry (approved name confirmed 2026-12-08 JST)
+
+The Reviewer must be a separate session from the implementation author, with access to an authenticated Git checkout in the existing development environment. This chat has no mechanism to launch that session or execute on that environment. A new reviewer session is not a new enhancement or G01 trial.
+
+Use a clean disposable clone of the repository at branch `prototype/ariadne_mvp` (do not overwrite an existing worktree or push synthetic data). Check the exact remote HEAD before review; compare with implementation baseline 58a627ae34dbce83133b34a3a412fb52752532f9. Confirm later commits are records only. The branch name for the eventual post-release ENH-E11 work is fixed as `feature/ariadne_mvp_e11_v2`.
+
+From the clean clone's root, with its authenticated origin (if another configured remote is used, explicitly verify it and substitute its name), run the real unmodified checkout function:
+
+```bash
+git status --porcelain --untracked-files=all
+git rev-parse HEAD
+git ls-remote --exit-code origin refs/heads/prototype/ariadne_mvp
+PYTHONDONTWRITEBYTECODE=1 python - <<'PY'
+import sys
+from pathlib import Path
+root = Path.cwd()
+sys.path.insert(0, str(root / 'docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools'))
+from validate_agent_execution_readiness import checkout
+print('CHECKOUT_VERIFIED', checkout(root, 'prototype/ariadne_mvp', 'origin', 'kousuke-ota-datascience/causal-atelier'))
+PY
+```
+
+Then execute current template tests from the tools directory (not a copied or old instance):
+
+```bash
+cd docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/40_operator_workflows/tools
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_gate_authority test_workflow_evidence test_workflow_metadata test_prompt_materialization
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_readiness_integration test_issue26_s06
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_runner_lifecycle
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_published_template_integration
+```
+
+Record actual commands, exit statuses, observed case counts and cleanup. Split bounded invocations when needed; 90/90 is the previously recorded developer-side result, not a presumed independent result. The actual checkout function verifies target Git transport/identity; the test modules exercise synthetic role grants and candidates in temporary repositories. Neither substitutes for the semantic review in Required independent actions. Verify all 32 Issue acceptance criteria, explicitly distinguishing method-specific obligations deferred to actual ENH-E11 execution from unmet Workflow requirements. Do not edit implementation while acting as independent Reviewer. Record the independent review report in this work root (or return it to the operator for publication if write access is unavailable). Do not close Issue #26, create the new feature branch, or authorize new G01 in this reviewer role. Report exact reviewed SHA and release recommendation to the operator.
+
+Execution status as of this handoff: independent reviewer session NOT_STARTED; authenticated target checkout NOT_VERIFIED. Local git ls-remote in the chat environment failed with exit 128 / Could not resolve host: github.com. No independent verdict is inferred from the developer evidence.
