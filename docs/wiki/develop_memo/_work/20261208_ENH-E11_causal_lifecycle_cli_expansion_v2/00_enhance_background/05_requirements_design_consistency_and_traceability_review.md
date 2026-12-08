@@ -44,6 +44,7 @@ Status: AUTHOR_INITIAL_CROSSWALK / NOT_COMPLETE / NOT_INDEPENDENT_VERDICT
 | FR-197, AR-037 | DiD2×2/Event/ITS | G07 | known effect/assumptions/covariance, deferred staggered refusal |
 | FR-198/199, AR-038–040 | RD/IV/LATE and AR set | G08 | local estimand/weak IV, exact set topology and reference |
 | FR-200, AR-041 | SCM/SDID | G09 | donor design, point-only SCM, method-specific inference |
+| FR-202/203, AR-042/043, NFR-036 | typed result/negative, immutable revision, legacy boundary | Cross-cutting / relevant Gate | independent result/status/lineage and compatibility according to actual scope |
 | NFR-029/032/033/035/036, AR-044 | replay/registry/bridge | G10 | all accepted claims retained, unchanged closure reuse, cross-Gate integration and legacy |
 
 ## 4. Known residuals
@@ -57,3 +58,10 @@ Status: AUTHOR_INITIAL_CROSSWALK / NOT_COMPLETE / NOT_INDEPENDENT_VERDICT
 ## 5. Current conclusion
 
 上位契約の再構成候補は作成済み。G01/commonの個別契約整合性を進める。正式effective snapshot、06/07/Pxx Freeze、05実行grant、独立受入は未成立。新規の必須審査Gateを追加しない。
+
+## 6. Additional baseline/ID and architecture checks
+
+- Actual archived stock rows: FR-185–203 (19), NFR-029–036 (8), AR-028–044 (17), all 44 IDs found in expected RD files with no missing IDs in these ranges. This is ID coverage, not full semantic parity of every old requirement.
+- Source trees compared: 30 source files new in old candidate vs release; zero modifications/removals to existing source blobs. Product baseline read-only inspection confirms new Local entry absent, old Product causal workflow and legacy policy present.
+- [Architecture discovery](../40_operator_workflows/architecture_review/01_architecture_discovery.md), [ADR](../40_operator_workflows/architecture_review/02_target_architecture_decision_record.md), [Gate decomposition](../40_operator_workflows/architecture_review/03_gate_decomposition.md) capture current author review. Recommend old ten semantic Gates with P02 requiring completed P03, because Reader must consume GraphProvenance. No change to product/scientific acceptance boundary.
+- All 17 AMD topics explicitly allocated to current 03/04 and future 06/Pxx/07. Remaining exact published schema/profile validation and affected stock/link reconciliation are to be resolved for G01 before freeze; do not infer a completed independent review.
