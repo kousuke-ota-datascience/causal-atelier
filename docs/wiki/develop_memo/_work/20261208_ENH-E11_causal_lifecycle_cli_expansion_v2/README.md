@@ -25,3 +25,7 @@ This is the ENH-E11-specific planning and execution root. It is not the common t
 Use [Operator appendix](README_Appendix_HowToUse.md), materialized [entry prompts](40_operator_workflows/agent_entry_prompts/README_40_agent_entry_prompts.md), matching runtime tools. 05 is execution authority, 06/Pxx implementation, 07 independent acceptance, 20/30 actual evidence. 999 independent only. Old grant/Candidate/999 cannot be used.
 
 Common released authoring/runtime source: [issue26-v1 README](https://github.com/kousuke-ota-datascience/causal-atelier/blob/a87334ba9736a2e039bdcb47f4b3ca476da1f7f5/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template/README.md) and [release template](https://github.com/kousuke-ota-datascience/causal-atelier/tree/a87334ba9736a2e039bdcb47f4b3ca476da1f7f5/docs/wiki/develop_memo/_work/agentic_enhancement_workflow_template). Do not modify the common Workflow from this branch. The copied Appendix/structure guides remain references for this instance; active contracts will be materialized before grant. No independent test-repair prompt enabled.
+
+## G01 contract authoring drafts
+
+- [G01 06 / 07 / Pxx index](10_enhance_instruction/G01/README_10_G01.md). Draft contracts and independent assets; no 05, not ready for implementation. C new-Run scope and independent review, upper-contract and path closure remain unresolved.

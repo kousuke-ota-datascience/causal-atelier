@@ -11,9 +11,9 @@ Status: REUSE_CANDIDATE / NOT_YET_APPROVED_EFFECTIVE_SNAPSHOT. 新Runのauthorin
 | [10_requirements_definition](10_requirements_definition/) | 22 | 上位契約候補。後発判断と整合確認 |
 | [21_logical_data_design](21_logical_data_design/) | 17 | 上位契約候補。後発判断と整合確認 |
 | [22_product_basic_design](22_product_basic_design/) | 18 | 上位契約候補。後発判断と整合確認 |
-| [23_api_interface_design](23_api_interface_design/) | 261 | 公開IFと内部Port/Schema候補を分離。240 schema_drafts含む |
+| [23_api_interface_design](23_api_interface_design/) | 260 | 公開IFと内部Port/Schema候補を分離。239 schema_drafts含む |
 | [30_detailed_design](30_detailed_design/) | 27 | 内部詳細設計A/B候補。保護される意味は03/04/06/07へ明示 |
-| total | 345 | 105 Markdown stock + 240 schema-related files |
+| total | 344 | 105 Markdown stock + 239 schema-related files; one JCS independent vector file moved to G01 test-side assets |
 
 ## 2. Effective content の確立方法
 
